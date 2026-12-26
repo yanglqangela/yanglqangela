@@ -34,6 +34,24 @@
 | --- | --- | --- |
 | [#173 · Illustrated examples](https://github.com/datawhalechina/all-in-rag/pull/173) | Shows how to preview the Easy RL diagrams and recipe photos locally without changing the text used for retrieval. | [![PR #173 status](https://img.shields.io/github/issues/detail/state/datawhalechina/all-in-rag/173?label=PR&style=flat-square)](https://github.com/datawhalechina/all-in-rag/pull/173) |
 
+### [Learn Python](https://github.com/trekhleb/learn-python)
+
+| Pull request | What it does | Status |
+| --- | --- | --- |
+| [#117 · Numeric edge cases](https://github.com/trekhleb/learn-python/pull/117) | Adds runnable examples of division by zero, floating-point limits, complex arithmetic and short-circuit evaluation. | [![PR #117 status](https://img.shields.io/github/issues/detail/state/trekhleb/learn-python/117?label=PR&style=flat-square)](https://github.com/trekhleb/learn-python/pull/117) |
+
+### [JavaScript.info](https://github.com/javascript-tutorial/en.javascript.info)
+
+| Pull request | What it does | Status |
+| --- | --- | --- |
+| [#4014 · IndexedDB promises](https://github.com/javascript-tutorial/en.javascript.info/pull/4014) | Fixes the database initialization example to use `openDb` from the version of `idb` loaded by the tutorial. | [![PR #4014 status](https://img.shields.io/github/issues/detail/state/javascript-tutorial/en.javascript.info/4014?label=PR&style=flat-square)](https://github.com/javascript-tutorial/en.javascript.info/pull/4014) |
+
+### [Tornado](https://github.com/tornadoweb/tornado)
+
+| Pull request | What it does | Status |
+| --- | --- | --- |
+| [#4012 · Subdomain routing tests](https://github.com/tornadoweb/tornado/pull/4012) | Shows how to test a subdomain with the `Host` header while keeping the request on the local test server. | [![PR #4012 status](https://img.shields.io/github/issues/detail/state/tornadoweb/tornado/4012?label=PR&style=flat-square)](https://github.com/tornadoweb/tornado/pull/4012) |
+
 ## Merged pull requests in my own projects
 
 | Pull request | What changed | Merged |

@@ -15,6 +15,25 @@
 | [#1123 · Weather assistant](https://github.com/datawhalechina/hello-agents/pull/1123) | Lets the assistant list supported cities and fetch server details when the model omits tool arguments. | [![PR #1123 status](https://img.shields.io/github/issues/detail/state/datawhalechina/hello-agents/1123?label=PR&style=flat-square)](https://github.com/datawhalechina/hello-agents/pull/1123) |
 | [#1124 · NPC dialogue](https://github.com/datawhalechina/hello-agents/pull/1124) | Prevents duplicate sends in Godot, preserves the next draft and lets players retry after a timeout. | [![PR #1124 status](https://img.shields.io/github/issues/detail/state/datawhalechina/hello-agents/1124?label=PR&style=flat-square)](https://github.com/datawhalechina/hello-agents/pull/1124) |
 
+### [date-fns](https://github.com/date-fns/date-fns)
+
+| Pull request | What it does | Status |
+| --- | --- | --- |
+| [#4712 · German time formatting](https://github.com/date-fns/date-fns/pull/4712) | Formats AM and PM in German and still parses the older `vorm.` and `nachm.` abbreviations. | [![PR #4712 status](https://img.shields.io/github/issues/detail/state/date-fns/date-fns/4712?label=PR&style=flat-square)](https://github.com/date-fns/date-fns/pull/4712) |
+
+### [Self-LLM](https://github.com/datawhalechina/self-llm)
+
+| Pull request | What it does | Status |
+| --- | --- | --- |
+| [#548 · Qwen3 deployment](https://github.com/datawhalechina/self-llm/pull/548) | Updates the vLLM launch command for Qwen3-8B and explains how to separate reasoning from the final answer. | [![PR #548 status](https://img.shields.io/github/issues/detail/state/datawhalechina/self-llm/548?label=PR&style=flat-square)](https://github.com/datawhalechina/self-llm/pull/548) |
+| [#549 · BGE-M3 training data](https://github.com/datawhalechina/self-llm/pull/549) | Shows how to convert the curated MBPP dataset from JSONL to JSON so the notebook uses the intended 427 examples. | [![PR #549 status](https://img.shields.io/github/issues/detail/state/datawhalechina/self-llm/549?label=PR&style=flat-square)](https://github.com/datawhalechina/self-llm/pull/549) |
+
+### [All-in-RAG](https://github.com/datawhalechina/all-in-rag)
+
+| Pull request | What it does | Status |
+| --- | --- | --- |
+| [#173 · Illustrated examples](https://github.com/datawhalechina/all-in-rag/pull/173) | Shows how to preview the Easy RL diagrams and recipe photos locally without changing the text used for retrieval. | [![PR #173 status](https://img.shields.io/github/issues/detail/state/datawhalechina/all-in-rag/173?label=PR&style=flat-square)](https://github.com/datawhalechina/all-in-rag/pull/173) |
+
 ## Merged pull requests in my own projects
 
 | Pull request | What changed | Merged |

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$document_title</title><style>
+:root{color-scheme:light;--paper:#f5f0e7;--panel:#fffdf8;--ink:#242017;--muted:#655d4f;--line:#d8ccba;--accent:#843723;--red:#d41625;font:16px/1.6 "Instrument Sans","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink)} a{color:var(--accent);text-underline-offset:.18em} a:hover{text-decoration-thickness:2px}
+.wrap{width:min(100% - 36px,1280px);margin:0 auto} header{padding:clamp(28px,6vw,82px) 0 24px;border-bottom:1px solid var(--line)}
+header .tag{font:.86rem "IBM Plex Mono",ui-monospace,monospace;color:var(--accent)} h1{font:600 clamp(2rem,6vw,4.2rem)/1.12 "Instrument Serif","Noto Serif CJK SC","Microsoft YaHei",serif;letter-spacing:-.03em;margin:.24em 0 .4em}
+.lead{font-size:1.08rem;max-width:68ch;margin:0 0 1.25rem} .facts{display:flex;flex-wrap:wrap;gap:.45rem 1.6rem;margin:0 0 1rem}.facts div{display:flex;gap:.55rem}.facts dt,.legend{color:var(--muted)}.facts dd{margin:0;font-weight:600}
+.legend{margin:.5rem 0 0}.legend b{color:#9f1721}.toc{padding:18px 0;display:flex;flex-wrap:wrap;gap:12px 24px;border-bottom:1px solid var(--line)} h2{margin:32px 0 12px;font-size:1.5rem}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 18px;padding:clamp(12px,2vw,26px);break-inside:avoid}
+.step h3{margin:0 0 .25rem;font-size:1.16rem}.step h3 span{font:600 .85rem "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);margin-right:.55rem}.step p{margin:.2rem 0}.outcome{color:var(--muted)}
+figure{margin:14px 0 0}.zoom{display:block;max-width:100%;border:1px solid var(--line);border-radius:7px;background:white;padding:0;cursor:zoom-in;text-align:left;overflow:hidden;color:var(--ink)}
+.zoom:focus-visible,.close:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.frame{position:relative;display:block}.frame img{width:100%;height:auto;display:block}
+.marker{position:absolute;border:2px solid var(--red);outline:1px solid #fff6;pointer-events:none;min-width:3px;min-height:3px}.marker b{position:absolute;left:-2px;top:-1.25em;min-width:1.25em;text-align:center;border-radius:3px 3px 0 0;background:var(--red);color:white;font:700 .68rem/1.25 "IBM Plex Mono",ui-monospace,monospace}
+.marker[data-kind=check]{border-style:dashed}.caption{margin-top:6px;color:var(--muted);font-size:.875rem}.caption span+span::before{content:" · "}.caption b{color:#9f1721}
+dialog{width:calc(100% - 20px);max-width:1700px;max-height:calc(100% - 20px);padding:0;border:0;border-radius:10px;background:#fff;color:var(--ink)}dialog::backdrop{background:#201b15bd}
+.dialog-head{position:sticky;top:0;background:var(--panel);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:3;border-bottom:1px solid var(--line)}
+.close{font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.22rem .55rem;cursor:pointer}.dialog-image{overflow:auto;padding:8px}.dialog-image>.frame{max-width:100%;margin:auto}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted)}footer ul{padding-left:1.3rem}
+@media print{body{background:#fff}.toc,dialog{display:none}.step{border-color:#888}header{padding:8px 0}}
+</style></head>
+<body>
+<header id="top"><div class="wrap">
+$tag_html
+<h1>$title</h1>
+$lead_html
+$facts_html
+<p class="legend"><b>红色实框</b> 标记输入或点击位置，<b>红色虚框</b> 标记最后要核对的结果。点击截图可放大。</p>
+</div></header>
+<main class="wrap">
+$toc_html
+$sections_html
+</main>
+$footer_html
+<dialog aria-label="查看完整截图"><div class="dialog-head"><strong></strong><button class="close" type="button" autofocus>关闭</button></div><div class="dialog-image"></div></dialog>
+<script>
+const viewer=document.querySelector('dialog');
+const picture=viewer.querySelector('.dialog-image');
+let selected;
+document.querySelectorAll('.zoom').forEach(button=>button.addEventListener('click',()=>{
+  selected=button;
+  const frame=button.querySelector('.frame').cloneNode(true);
+  frame.style.width=frame.querySelector('img').getAttribute('width')+'px';
+  viewer.querySelector('strong').textContent=button.getAttribute('aria-label').replace('放大截图：','');
+  picture.replaceChildren(frame);
+  viewer.showModal();
+}));
+viewer.querySelector('.close').addEventListener('click',()=>viewer.close());
+viewer.addEventListener('close',()=>{picture.replaceChildren();selected?.focus()});
+</script>
+</body></html>

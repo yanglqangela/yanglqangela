@@ -1,0 +1,155 @@
+import { projects, tech, groups, byId, relations, projectsUsing, contributions, owner, all } from './data.js'
+
+export function tr(s, locale) {
+  const [cn, en] = String(s || '').split('|')
+  return locale === 'en' && en ? en : cn
+}
+export const tags = ['ai', 'work', 'life']
+export const modes = ['map', 'stack', 'open']
+export const initial = { mode: 'map', focus: 'docqa', group: 'all' }
+export function normalize(state) {
+  const item = byId.get(state.focus)
+  if (!item) return { ...initial }
+  if (item.kind === 'oss') return { mode: 'open', focus: item.id, group: 'all' }
+  if (item.kind === 'tech' || state.mode === 'stack') return { mode: 'stack', focus: item.id, group: 'all' }
+  return {
+    mode: 'map',
+    focus: item.id,
+    group: tags.includes(state.group) && state.group === item.group ? state.group : 'all',
+  }
+}
+export function search(q) {
+  const parts = q.toLowerCase().trim().split(/\s+/)
+  return all
+    .filter((n) =>
+      parts.every((k) =>
+        [
+          n.id,
+          n.title,
+          n.category,
+          groups[n.group].name,
+          n.repo,
+          ...(n.tech?.map((id) => byId.get(id).title) ?? []),
+          ...(n.requests?.map((r) => '#' + r.number + ' ' + r.label) ?? []),
+        ].some((f) => f && f.toLowerCase().includes(k)),
+      ),
+    )
+    .sort(
+      (a, b) =>
+        Number(b.title.toLowerCase().includes(parts[0])) - Number(a.title.toLowerCase().includes(parts[0])),
+    )
+}
+const hub = {
+  id: 'hub',
+  title: 'yanglqangela',
+  kind: 'hub',
+  group: 'oss',
+  icon: 'git',
+  url: owner.slice(0, -1),
+}
+const mobilePos = {
+  docqa: [-61, -59, 17],
+  offer: [-135, -184, -6],
+  radar: [-144, 58, 15],
+  research: [-110, 176, -8],
+  asset: [55, -169, 16],
+  crm: [134, -40, 4],
+  dosh: [-8, 106, 12],
+  skills: [129, 95, -3],
+  space: [61, 198, -14],
+  learn: [155, -211, -10],
+  paw: [-46, -237, 12],
+  fastapi: [20, -93, 1],
+  langgraph: [-134, -116, 1],
+  react: [-74, 30, 11],
+  ts: [56, 38, 2],
+  vue: [135, 24, -10],
+}
+export function graphFor(view, compact = false) {
+  const { mode, focus, group } = normalize(view)
+  const item = byId.get(focus)
+  const nodes = [],
+    links = [],
+    present = new Map()
+  const add = (obj, pos, big = false) => {
+    const [x, y, z] = pos
+    const node = { ...obj, x, y: -y, z, anchor: [x, -y, z], big, color: groups[obj.group].color }
+    nodes.push(node)
+    present.set(obj.id, node)
+  }
+  const link = (a, b, type) => links.push({ source: a, target: b, type })
+  function orbit(items, type, start = -Math.PI / 2, stretch = 1) {
+    items.forEach((n, i) => {
+      const angle = start + (i * Math.PI * 2) / items.length
+      const w = compact ? 149 : 357,
+        h = compact ? 206 : 225
+      const radius = (i % 2 ? 0.94 : 1.03) * stretch
+      add(n, [w * radius * Math.cos(angle), h * radius * Math.sin(angle), Math.sin(2 * angle) * 55], true)
+      link(nodes[0].id, n.id, type)
+    })
+  }
+  if (mode === 'open') {
+    add(hub, [0, 0, 65], true)
+    orbit(contributions, 'pr')
+  } else if (mode === 'stack') {
+    add(item, [0, 0, 54], true)
+    const isTool = item.kind === 'tech'
+    const items = isTool ? projectsUsing(item.id) : item.tech.map((id) => byId.get(id))
+    orbit(items, 'uses', items.length < 3 ? -0.4 : undefined, items.length === 1 ? 0.8 : 1)
+    if (isTool) for (const l of links) [l.source, l.target] = [l.target, l.source]
+  } else if (group !== 'all') {
+    const shown = projects.filter((n) => n.group === group)
+    const tools = [...new Set(shown.flatMap((n) => n.tech))]
+    tools.sort(
+      (a, b) =>
+        shown.filter((n) => n.tech.includes(b)).length - shown.filter((n) => n.tech.includes(a)).length,
+    )
+    const primary = shown.flatMap((p) => p.tech.slice(0, shown.length === 2 ? 3 : 1))
+    const outer = [...new Set([...primary, ...tools])].slice(0, compact ? 7 : 9)
+    function ring(ids, w, h, offset) {
+      ids.forEach((n, i) => {
+        const a = offset + (Math.PI * 2 * i) / ids.length
+        add(n, [w * Math.cos(a), h * Math.sin(a), 35 * Math.cos(2 * a)])
+      })
+    }
+    ring(shown, compact ? 75 : 169, compact ? 101 : 112, shown.length === 2 ? 0 : -Math.PI / 2)
+    ring(
+      outer.map((t) => byId.get(t)),
+      compact ? 156 : 374,
+      compact ? 221 : 248,
+      -Math.PI / 2 + 0.22,
+    )
+    for (const p of shown) for (const id of p.tech) if (present.has(id)) link(p.id, id, 'uses')
+  } else {
+    for (const n of [...projects, ...tech]) {
+      const pos = compact ? mobilePos[n.id] : n.pos
+      if (pos) add(n, pos)
+    }
+    for (const p of projects)
+      for (const id of p.tech) {
+        const a = present.get(p.id),
+          b = present.get(id)
+        if (b && (p.id === focus || Math.hypot(a.x - b.x, a.y - b.y) < (compact ? 230 : 460)))
+          link(p.id, id, 'uses')
+      }
+  }
+  if (mode === 'map')
+    for (const [a, b] of relations)
+      if (present.has(a) && present.has(b)) {
+        if (!compact || a === 'paw' || a === focus || b === focus || group !== 'all') link(a, b, 'theme')
+      }
+  const active = new Set([focus])
+  for (const edge of links) {
+    edge.hot = edge.source === focus || edge.target === focus
+    if (edge.hot) {
+      active.add(edge.source)
+      active.add(edge.target)
+    }
+    edge.color = present.get(edge.source === 'hub' ? edge.target : edge.source).color
+  }
+  for (const n of nodes) {
+    n.active = active.has(n.id) || n.kind === 'hub'
+    n.focus = n.id === focus
+  }
+  return { nodes, links }
+}

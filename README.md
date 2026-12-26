@@ -7,16 +7,35 @@
 </p>
 
 <p align="center">
+  <a href="https://yanglqangela.github.io/yanglqangela/">
+    <picture>
+      <source media="(max-width: 600px)" srcset="./assets/atlas-mobile.png">
+      <img src="./assets/atlas.png" width="100%" alt="Explore the 3D project atlas. See which tools connect 11 projects and trace 14 open-source contributions.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
   <a href="https://github.com/yanglqangela/kb-agent"><picture><source media="(max-width: 600px)" srcset="./assets/docqa-mobile.png"><img src="./assets/docqa.png" width="32%" alt="DocQA · Ask questions about your documents and trace each answer to its sources"></picture></a>
   <a href="https://github.com/yanglqangela/job-radar"><picture><source media="(max-width: 600px)" srcset="./assets/job-radar-mobile.png"><img src="./assets/job-radar.png" width="32%" alt="Job Radar · Daily job matches and a searchable job archive"></picture></a>
   <a href="https://github.com/yanglqangela/pawlog"><picture><source media="(max-width: 600px)" srcset="./assets/pawlog-mobile.png"><img src="./assets/pawlog.png" width="32%" alt="PawLog · A timeline for a pet’s health and daily life"></picture></a>
 </p>
 
 <p align="center">
+  <a href="https://yanglqangela.github.io/yanglqangela/"><strong>3D Atlas</strong></a> &nbsp; · &nbsp;
   <a href="https://yanglqangela.github.io/job-radar/"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
   <a href="https://yanglqangela.github.io/pawlog/">Try PawLog</a> &nbsp; · &nbsp;
   <a href="https://github.com/yanglqangela?tab=repositories&amp;type=source">Repositories</a>
 </p>
+
+## Business applications
+
+| Project | What people can do | Core technologies |
+| :--- | :--- | :--- |
+| [OfferPilot](https://yanglqangela.github.io/yanglqangela/#focus=offer) | Tailor a résumé to a job, track the application and revisit interview notes. | Spring Boot, FastAPI, LangGraph |
+| [DO&SH](https://yanglqangela.github.io/yanglqangela/#focus=dosh) | Publish catalogs for two brands and manage buyer inquiries in one place. | Next.js, TypeScript, nginx |
+| [Compute Assets](https://yanglqangela.github.io/yanglqangela/#focus=asset) | Track servers from purchase to repair and review available capacity by month. | Vue, FastAPI, Apache ECharts |
+| [TokenStock](https://yanglqangela.github.io/yanglqangela/#focus=research) | Trace claims in a company research report back to the evidence collected for it. | React, TypeScript, Vite |
 
 ## Open source
 

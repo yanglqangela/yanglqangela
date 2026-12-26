@@ -1,0 +1,21 @@
+{
+  "name": "yanglqangela-project-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test.mjs",
+    "preview": "node serve.mjs"
+  },
+  "dependencies": {
+    "3d-force-graph": "1.81.9",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

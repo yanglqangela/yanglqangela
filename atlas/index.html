@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#080d1a" />
+    <meta
+      name="description"
+      content="Explore yanglqangela’s projects, the business problems they solve, the tools they use and their open-source connections."
+    />
+    <title>项目星图 · yanglqangela</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="identity" href="https://github.com/yanglqangela" target="_blank" rel="noopener noreferrer"
+        ><img width="36" height="36" src="./mark.svg" alt="" />yanglqangela</a
+      >
+      <nav id="modes"></nav>
+      <div class="actions">
+        <button id="search"></button>
+        <button id="lang" type="button">EN</button>
+      </div>
+    </header>
+    <main>
+      <section id="map">
+        <div id="nebula"></div>
+        <div id="space"></div>
+        <div id="labels"></div>
+        <div id="heading"></div>
+        <div id="legend"></div>
+        <div id="tools"></div>
+        <div id="help"></div>
+      </section>
+      <aside id="inspector" aria-live="polite"></aside>
+    </main>
+    <dialog id="finder">
+      <div class="find-box">
+        <span></span><input id="query" autocomplete="off" spellcheck="false" /><button id="close"></button>
+      </div>
+      <div id="results"></div>
+    </dialog>
+    <noscript
+      ><p>
+        This interactive map requires JavaScript.
+        <a href="https://github.com/yanglqangela">Browse the projects on GitHub</a>.
+      </p></noscript
+    >
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

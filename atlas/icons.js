@@ -23,6 +23,8 @@ const paths = {
   reset: 'M3 9V4h5M3 9a9 9 0 1 1 0 7',
   play: 'm7 4 13 8-13 8z',
   pause: 'M8 5v14m8-14v14',
+  expand: 'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',
+  shrink: 'M9 4v5H4m11-5v5h5M4 15h5v5m11-5h-5v5',
   list: 'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',
   external: 'm10 14 11-11M14 3h7v7M10 4H4v16h16v-6',
   box: 'm12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10',

@@ -1,15 +1,18 @@
 import ForceGraph3D from '3d-force-graph'
-import { Mesh, SphereGeometry, ShaderMaterial, Color } from 'three'
+import { avoidOcclusion, orbitFit } from './layout.js'
+import { world } from './worlds.js'
+import { connect, route, stars } from './orbits.js'
 
-// Anchor forces preserve the curated composition while allowing nodes to be dragged.
+// The spring also hands the central slot to a newly selected project.
+// Bounds calculations use the stable anchors so dragging won't move the camera.
 function spring() {
   let nodes = []
   function force(alpha) {
     for (const n of nodes) {
-      const [x, y, z] = n.anchor
-      n.vx += (x - n.x) * 0.32 * alpha
-      n.vy += (y - n.y) * 0.32 * alpha
-      n.vz += (z - n.z) * 0.32 * alpha
+      const [x, y, z] = n.target ?? n.anchor
+      n.vx += (x - n.x) * 0.074 * alpha
+      n.vy += (y - n.y) * 0.074 * alpha
+      n.vz += (z - n.z) * 0.074 * alpha
     }
   }
   force.initialize = (items) => {
@@ -18,33 +21,16 @@ function spring() {
   return force
 }
 
-function sphere(node) {
-  const mesh = new Mesh(
-    new SphereGeometry(node.radius, 32, 20),
-    new ShaderMaterial({
-      uniforms: { tint: { value: new Color(node.color) }, minor: { value: node.dot ? 1 : 0 } },
-      vertexShader: `varying vec3 norm;
-    void main(){
-      norm=normalMatrix*normal;
-      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-    }`,
-      fragmentShader: `uniform vec3 tint;
-    uniform float minor;
-    varying vec3 norm;
-    void main(){
-      vec3 n=normalize(norm);
-      float rim=pow(1.-max(0.,n.z),2.);
-      float side=max(0.,dot(n,normalize(vec3(-.65,.72,.14))));
-      vec3 glass=vec3(.004,.01,.035)+tint*(.045+.2*side*side+rim*.9);
-      vec3 jewel=tint*(.38+.66*side)+vec3(.45)*pow(side,12.);
-      gl_FragColor=vec4(mix(glass,jewel,minor),1.);
-      #include <colorspace_fragment>
-    }`,
-    }),
-  )
-  return mesh
-}
 export function scene(host, select, position) {
+  const time = { value: 0 }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let data,
+    frame,
+    raf,
+    sky,
+    hover,
+    arrival,
+    visible = true
   const g = new ForceGraph3D(host, {
     controlType: 'orbit',
     rendererConfig: { alpha: true, antialias: true, powerPreference: 'low-power' },
@@ -52,93 +38,142 @@ export function scene(host, select, position) {
     .backgroundColor('rgba(0,0,0,0)')
     .showNavInfo(false)
     .nodeLabel(() => null)
-    .nodeThreeObject(sphere)
-    .linkOpacity(0.83)
-    .linkColor((e) => (e.hot ? e.color : e.type === 'theme' ? '#625d96' : '#466494'))
-    .linkWidth((e) => (e.hot ? 1.7 : 0.92))
-    .linkCurvature((e) => (e.type === 'theme' ? 0.15 : 0.04))
-    .linkDirectionalParticles((e) =>
-      e.hot && e.type !== 'theme' && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0,
-    )
-    .linkDirectionalParticleWidth(3.7)
-    .linkDirectionalParticleSpeed(0.003)
-    .linkDirectionalParticleColor((e) => e.color)
+    .linkLabel(() => null)
+    .nodeThreeObject((n) => world(n, time))
+    .linkThreeObject((e) => route(e, time))
+    .linkPositionUpdate(connect)
     .onNodeClick((n) => select(n.id))
-    .onNodeHover((n) => (host.style.cursor = n ? 'pointer' : 'grab'))
-    .onNodeDragEnd((n) => {
-      n.fx = null
-      n.fy = null
-      n.fz = null
+    .onNodeHover((n) => {
+      hover = n?.id
+      host.style.cursor = n ? 'pointer' : 'grab'
     })
-    .warmupTicks(15)
-    .cooldownTicks(70)
-    .d3AlphaDecay(0.055)
-    .d3VelocityDecay(0.58)
+    .onNodeDragEnd((n) => {
+      n.fx = n.fy = n.fz = null
+    })
+    // Keep the small layout live for camera-dependent collision targets.
+    // Pausing the scene on a hidden tab also suspends physics.
+    .cooldownTime(Infinity)
+    .d3AlphaDecay(0)
+    .d3VelocityDecay(0.41)
   g.d3Force('center', null)
-  g.d3Force('charge').strength(-45)
-  g.d3Force('link').strength(0.009).distance(155)
+  g.d3Force('charge').strength(-20)
+  g.d3Force('link').strength(0.001).distance(180)
   g.d3Force('anchors', spring())
   const cam = g.camera(),
     control = g.controls()
-  cam.fov = 35
-  cam.far = 20000
-  cam.updateProjectionMatrix()
+  cam.far = 12000
   control.enablePan = false
   control.enableDamping = true
-  control.dampingFactor = 0.16
-  control.autoRotateSpeed = 0.44
-  control.rotateSpeed = 0.6
-  control.minPolarAngle = 0.18
-  control.maxPolarAngle = Math.PI - 0.18
-  let data,
-    distance = 1000,
-    w = 0,
-    h = 0,
-    frame = 0,
-    visible = true
-  function reset() {
-    control.target.set(0, 0, 0)
-    cam.position.set(0.001, 0, distance)
+  control.dampingFactor = 0.15
+  control.autoRotateSpeed = 0.54
+  control.rotateSpeed = 0.55
+  control.minPolarAngle = 0.15
+  control.maxPolarAngle = Math.PI - 0.15
+
+  function fit() {
+    if (!frame) return
+    cam.updateMatrixWorld()
+    const zoom = orbitFit(data, frame, cam.matrixWorldInverse.elements)
+    if (Math.abs(cam.zoom - zoom) > 0.0001) {
+      cam.zoom = zoom
+      cam.updateProjectionMatrix()
+    }
+    avoidOcclusion(data, frame, cam.matrixWorldInverse.elements, zoom)
+  }
+  control.addEventListener('change', fit)
+  control.addEventListener('start', () => {
+    arrival = null
+  })
+  function home(progress = 0) {
+    // A short, interruptible approach reveals depth on the first visit.
+    const yaw = -0.28 * progress + 0.00001
+    cam.position.setFromSphericalCoords(data.eye, Math.PI * 0.5 - 0.14 * progress, yaw)
     cam.up.set(0, 1, 0)
+    control.target.set(0, 0, 0)
     cam.lookAt(0, 0, 0)
     control.update()
+    fit()
   }
-  function render() {
+  function reset() {
+    arrival = null
+    control.enableDamping = false
+    control.update()
+    control.enableDamping = true
+    home()
+  }
+  function render(now) {
     if (!visible) return
+    if (!reduced.matches) time.value = now / 1000
     if (data) {
+      if (arrival !== null) {
+        const p = reduced.matches ? 0 : Math.max(0, 1 - (now - arrival) / 2200)
+        home(p * p * p)
+        if (!p) arrival = null
+      }
+      const m = cam.matrixWorldInverse.elements
+      const focal = cam.zoom * data.eye * frame.scale
       position(
         data.nodes.map((n) => {
           const { x, y } = g.graph2ScreenCoords(n.x, n.y, n.z)
-          const basis = cam.matrixWorldInverse.elements
-          const z = -(basis[2] * n.x + basis[6] * n.y + basis[10] * n.z + basis[14])
-          const r = (n.radius * h) / (2 * Math.tan((cam.fov * Math.PI) / 360) * z)
-          return { n, x, y, r, z }
+          const z = -(m[2] * n.x + m[6] * n.y + m[10] * n.z + m[14])
+          return { n, x, y, z, r: (n.radius * focal) / Math.max(z, 1), hover: n.id === hover }
         }),
       )
     }
-    frame = requestAnimationFrame(render)
+    raf = requestAnimationFrame(render)
+  }
+  function clearSky() {
+    if (!sky) return
+    g.scene().remove(sky)
+    sky.geometry.dispose()
+    sky.material.dispose()
   }
   const api = {
-    update(next, width, height, bounds) {
-      w = width
-      h = height
-      distance = Math.max(bounds[1], (bounds[0] * h) / w) / (2 * Math.tan((cam.fov * Math.PI) / 360))
-      control.minDistance = distance * 0.42
-      control.maxDistance = distance * 1.85
-      g.width(w).height(h)
-      if (data !== next) {
-        data = next
-        g.graphData(next)
+    update(next, bounds) {
+      frame = bounds
+      const { w, h, scale, offset } = bounds
+      const first = !data
+      const changed = first || data.key !== next.key
+      if (!changed && !reduced.matches) {
+        const prev = new Map(data.nodes.map((n) => [n.id, n]))
+        for (const n of next.nodes) {
+          const old = prev.get(n.id)
+          if (old) {
+            n.x = old.x
+            n.y = old.y
+            n.z = old.z
+          }
+        }
       }
-      reset()
+      if (!sky || data.eye !== next.eye) {
+        clearSky()
+        sky = stars(next.eye, g.renderer().getPixelRatio())
+        g.scene().add(sky)
+      }
+      data = next
+      g.width(w).height(h)
+      cam.fov = (2 * Math.atan(h / (2 * scale * data.eye)) * 180) / Math.PI
+      cam.setViewOffset(w, h, 0, -offset, w, h)
+      cam.updateProjectionMatrix()
+      control.minDistance = data.eye * 0.64
+      control.maxDistance = data.eye * 1.75
+      g.graphData(next)
+      if (changed) reset()
+      if (first && !reduced.matches) {
+        arrival = performance.now()
+        home(1)
+      }
+      fit()
     },
     zoom(by) {
+      arrival = null
       cam.position.setLength(
         Math.max(control.minDistance, Math.min(control.maxDistance, cam.position.length() / by)),
       )
       control.update()
     },
     rotate(on) {
+      if (on) arrival = null
       control.autoRotate = on
     },
     reset,
@@ -147,18 +182,20 @@ export function scene(host, select, position) {
       visible = on
       if (on) {
         g.resumeAnimation()
-        render()
+        render(performance.now())
       } else {
-        cancelAnimationFrame(frame)
+        cancelAnimationFrame(raf)
         g.pauseAnimation()
       }
     },
     dispose() {
       visible = false
-      cancelAnimationFrame(frame)
+      cancelAnimationFrame(raf)
+      control.removeEventListener('change', fit)
+      clearSky()
       g._destructor()
     },
   }
-  render()
+  render(performance.now())
   return api
 }

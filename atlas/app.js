@@ -18,6 +18,7 @@ const t = (s) => tr(s, locale)
 let state,
   locale,
   has3D = false,
+  expanded = false,
   spinning = false
 const view = makeView(select, (flag) => {
   has3D = flag
@@ -26,6 +27,8 @@ const view = makeView(select, (flag) => {
 const modeNames = { map: '项目全景|Projects', stack: '技术栈|Tech stack', open: '开源贡献|Open source' }
 const modeIcons = { map: 'map', stack: 'layers', open: 'git' }
 const arrow = icon('arrow', 16)
+const touchLayout = matchMedia('(pointer: coarse), (max-width: 760px)')
+touchLayout.addEventListener('change', controls)
 function ext(href, label, cls = '') {
   return `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${label} ${arrow}</a>`
 }
@@ -53,6 +56,7 @@ function select(id) {
     return
   }
   if (same && state.mode === 'open') {
+    if (expanded) expandMap(false)
     document.querySelector('.requests a')?.focus()
     return
   }
@@ -75,7 +79,7 @@ function groupButton(g) {
 }
 function controls() {
   const hints = has3D
-    ? matchMedia('(max-width:760px)').matches
+    ? touchLayout.matches
       ? '滑动旋转 · 点选节点|Drag to orbit · Tap a node'
       : '拖动旋转 · 滚轮缩放 · 点选节点|Drag to orbit · Scroll to zoom · Select a node'
     : '点选节点查看详情|Select a node for details'
@@ -86,12 +90,19 @@ function controls() {
     ['reset', '复位|Reset view'],
   ]
   if (has3D) acts.push(spinning ? ['pause', '暂停旋转|Pause rotation'] : ['play', '自动旋转|Auto-rotate'])
+  acts.push(expanded ? ['shrink', '显示详情 (Esc)|Show details (Esc)'] : ['expand', '展开星图|Expand map'])
   $('tools').innerHTML = acts
     .map(
       ([id, s]) =>
-        `<button data-action="${id}" title="${t(s)}" aria-label="${t(s)}">${icon(id, 17)}</button>`,
+        `<button data-action="${id}" title="${t(s)}" aria-label="${t(s)}">${icon(id, 17)}${id === 'shrink' ? t('详情|Details') : ''}</button>`,
     )
     .join('')
+}
+function expandMap(on) {
+  expanded = on
+  document.body.classList.toggle('expanded', on)
+  controls()
+  document.querySelector(on ? '[data-action=shrink]' : '[data-action=expand]').focus({ preventScroll: true })
 }
 function sourceLinks(n) {
   const links = n.repo ? [ext(n.repo, t('项目仓库|Repository'), 'primary')] : []
@@ -216,7 +227,8 @@ document.addEventListener('click', (e) => {
     const list = current.kind === 'project' ? projects : current.kind === 'tech' ? tech : contributions
     const next = list[(list.indexOf(current) + Number(step) + list.length) % list.length]
     select(next.id)
-  } else if (action === 'home') go(initial)
+  } else if (action === 'expand' || action === 'shrink') expandMap(!expanded)
+  else if (action === 'home') go(initial)
   else if (action === 'reset') {
     spinning = false
     view.rotate(false)
@@ -252,6 +264,7 @@ $('finder').onclick = (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return
   if (!$('finder').open) {
+    if (e.key === 'Escape' && expanded) expandMap(false)
     if (e.key === '/') {
       e.preventDefault()
       find()
@@ -276,7 +289,6 @@ let resizeTimer
 new ResizeObserver(() => {
   clearTimeout(resizeTimer)
   resizeTimer = setTimeout(() => {
-    controls()
     updateMap()
   }, 90)
 }).observe($('space'))

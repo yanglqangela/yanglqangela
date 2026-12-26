@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { PerspectiveCamera } from 'three'
+import { frameFor, orbitFit, avoidOcclusion, captions } from './layout.js'
+import { route, connect } from './orbits.js'
 import { all, byId, projects, tech, projectsUsing, groups, contributions, relations } from './data.js'
 import { tr, initial, normalize, search, graphFor } from './model.js'
 
@@ -101,4 +104,79 @@ test('a simulated layout cannot mutate later views', () => {
   const next = graphFor(initial)
   assert.ok(Number.isFinite(next.nodes[0].x))
   assert.equal(typeof next.links[0].source, 'string')
+})
+
+for (const compact of [true, false]) {
+  test(`${compact ? 'Phone' : 'Desktop'} project map stays separated and in frame through a full orbit`, () => {
+    const graph = graphFor({ ...initial, focus: 'crm' }, compact)
+    const frame = compact ? frameFor(graph, 375, 530, 96, 48) : frameFor(graph, 1024, 760, 93, 58)
+    const cam = new PerspectiveCamera()
+    const maxY = (frame.h - frame.top - frame.bottom) / 2
+    const depths = graph.nodes.filter((n) => n.kind === 'project').map((n) => n.z)
+    assert.ok(Math.max(...depths) - Math.min(...depths) > graph.bounds[0] * 0.46)
+    for (let yaw = 0; yaw < 360; yaw += 5) {
+      for (let pitch = -72; pitch <= 72; pitch += 18) {
+        cam.position.setFromSphericalCoords(graph.eye, ((90 - pitch) * Math.PI) / 180, (yaw * Math.PI) / 180)
+        cam.lookAt(0, 0, 0)
+        cam.updateMatrixWorld()
+        const m = cam.matrixWorldInverse.elements
+        const zoom = orbitFit(graph, frame, m)
+        avoidOcclusion(graph, frame, m, zoom)
+        const points = []
+        for (const n of graph.nodes) {
+          const [x, y, z] = n.target
+          const depth = graph.eye - m[2] * x - m[6] * y - m[10] * z
+          const expected = graph.eye - m[2] * n.x - m[6] * n.y - m[10] * n.z
+          assert.ok(Math.abs(depth - expected) < 1e-6)
+          const s = (zoom * frame.scale * graph.eye) / depth
+          const u = s * (m[0] * x + m[4] * y + m[8] * z)
+          const v = s * (m[1] * x + m[5] * y + m[9] * z)
+          const r = n.radius * s
+          assert.ok(Math.abs(u) + r < frame.w / 2 && Math.abs(v) + r < maxY, n.id)
+          for (const p of points)
+            assert.ok(Math.hypot(p.u - u, p.v - v) > r + p.r, [n.id, p.id, yaw, pitch].join(' '))
+          points.push({ u, v, r, id: n.id })
+        }
+      }
+    }
+  })
+}
+
+test('captions move away from other planets and reserve the selected label', () => {
+  const p = (x, y, z, r, focus = false) => ({ x, y, z, r, n: { focus }, hw: 36, hh: 11 })
+  const points = [p(100, 104, 80, 22, true), p(102, 150, 120, 15), p(128, 104, 144, 12), p(100, 103, 160, 4)]
+  const placed = captions(points, { w: 360, h: 380, top: 32, bottom: 48 })
+  const selected = placed.find((p) => p.n.focus)
+  assert.ok(selected.ty < selected.y - selected.r)
+  assert.ok(placed.find((p) => p.z === 160).covered)
+  for (const p of placed.filter((p) => p.tx !== undefined)) {
+    for (const other of points) {
+      if (other === p || other.covered) continue
+      const d = Math.hypot(
+        Math.max(0, Math.abs(p.tx - other.x) - p.hw),
+        Math.max(0, Math.abs(p.ty - other.y) - p.hh),
+      )
+      assert.ok(d >= other.r)
+    }
+  }
+})
+
+test('custom 3D routes become visible on the first valid update and follow their endpoints', () => {
+  const graph = graphFor(initial)
+  const edge = graph.links.find((e) => e.hot)
+  const start = graph.nodes.find((n) => n.id === edge.source)
+  const end = graph.nodes.find((n) => n.id === edge.target)
+  const obj = route(edge, { value: 0 })
+  obj.visible = false
+  const resolved = { ...edge, source: start, target: end }
+  assert.equal(connect(obj, { start, end }, resolved), true)
+  assert.ok(obj.visible)
+  const { uniforms } = obj.material
+  assert.deepEqual(uniforms.startPos.value.toArray(), start.anchor)
+  assert.deepEqual(uniforms.endPos.value.toArray(), end.anchor)
+  assert.ok(uniforms.lift.value.length() > 0)
+  connect(obj, { start: { ...start, x: 88 }, end }, resolved)
+  assert.equal(uniforms.startPos.value.x, 88)
+  obj.geometry.dispose()
+  obj.material.dispose()
 })

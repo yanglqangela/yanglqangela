@@ -1,4 +1,5 @@
 import { projects, tech, groups, byId, relations, projectsUsing, contributions, owner, all } from './data.js'
+import { arrange } from './layout.js'
 
 export function tr(s, locale) {
   const [cn, en] = String(s || '').split('|')
@@ -48,22 +49,22 @@ const hub = {
   url: owner.slice(0, -1),
 }
 const mobilePos = {
-  docqa: [-61, -59, 17],
-  offer: [-135, -184, -6],
-  radar: [-144, 58, 15],
-  research: [-110, 176, -8],
-  asset: [55, -169, 16],
-  crm: [134, -40, 4],
-  dosh: [-8, 106, 12],
-  skills: [129, 95, -3],
-  space: [61, 198, -14],
-  learn: [155, -211, -10],
-  paw: [-46, -237, 12],
-  fastapi: [20, -93, 1],
-  langgraph: [-134, -116, 1],
-  react: [-74, 30, 11],
-  ts: [56, 38, 2],
-  vue: [135, 24, -10],
+  docqa: [-26, -31, 53],
+  offer: [-147, -171, 82],
+  radar: [-159, 34, -77],
+  research: [-137, 178, 87],
+  asset: [53, -154, 119],
+  crm: [139, -35, 44],
+  dosh: [-21, 125, -124],
+  skills: [137, 105, -68],
+  space: [53, 207, 37],
+  learn: [158, -219, -29],
+  paw: [-42, -234, -85],
+  fastapi: [62, -72, -135],
+  langgraph: [-119, -75, -88],
+  react: [-83, 62, 124],
+  ts: [60, 57, 144],
+  vue: [147, 28, -134],
 }
 export function graphFor(view, compact = false) {
   const { mode, focus, group } = normalize(view)
@@ -81,10 +82,11 @@ export function graphFor(view, compact = false) {
   function orbit(items, type, start = -Math.PI / 2, stretch = 1) {
     items.forEach((n, i) => {
       const angle = start + (i * Math.PI * 2) / items.length
-      const w = compact ? 149 : 357,
-        h = compact ? 206 : 225
+      const w = compact ? 157 : 345,
+        h = compact ? 221 : 219
       const radius = (i % 2 ? 0.94 : 1.03) * stretch
-      add(n, [w * radius * Math.cos(angle), h * radius * Math.sin(angle), Math.sin(2 * angle) * 55], true)
+      const depth = Math.sin(2 * angle + 0.6) * (compact ? 95 : 220)
+      add(n, [w * radius * Math.cos(angle), h * radius * Math.sin(angle), depth], true)
       link(nodes[0].id, n.id, type)
     })
   }
@@ -109,7 +111,7 @@ export function graphFor(view, compact = false) {
     function ring(ids, w, h, offset) {
       ids.forEach((n, i) => {
         const a = offset + (Math.PI * 2 * i) / ids.length
-        add(n, [w * Math.cos(a), h * Math.sin(a), 35 * Math.cos(2 * a)])
+        add(n, [w * Math.cos(a), h * Math.sin(a), (compact ? 100 : 202) * Math.cos(2 * a + 0.45)])
       })
     }
     ring(shown, compact ? 75 : 169, compact ? 101 : 112, shown.length === 2 ? 0 : -Math.PI / 2)
@@ -127,10 +129,7 @@ export function graphFor(view, compact = false) {
     }
     for (const p of projects)
       for (const id of p.tech) {
-        const a = present.get(p.id),
-          b = present.get(id)
-        if (b && (p.id === focus || Math.hypot(a.x - b.x, a.y - b.y) < (compact ? 230 : 460)))
-          link(p.id, id, 'uses')
+        if (present.has(id)) link(p.id, id, 'uses')
       }
   }
   if (mode === 'map')
@@ -151,5 +150,5 @@ export function graphFor(view, compact = false) {
     n.active = active.has(n.id) || n.kind === 'hub'
     n.focus = n.id === focus
   }
-  return { nodes, links }
+  return { nodes, links, ...arrange(nodes, compact, mode, group) }
 }

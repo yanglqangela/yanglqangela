@@ -17,7 +17,7 @@ const result = await build({
   legalComments: 'linked',
   metafile: true,
 })
-for (const file of ['index.html', 'style.css', 'mark.svg', 'stars.svg'])
+for (const file of ['index.html', 'style.css', 'mark.svg', 'stars.svg', 'galaxy.webp'])
   await copyFile(file, join(outdir, file))
 await writeFile(join(outdir, '.nojekyll'), '')
 // Include licenses for bundled third-party modules, including their transitive dependencies.

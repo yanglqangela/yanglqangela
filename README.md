@@ -52,6 +52,18 @@
 | --- | --- | --- |
 | [#4012 · Subdomain routing tests](https://github.com/tornadoweb/tornado/pull/4012) | Shows how to test a subdomain with the `Host` header while keeping the request on the local test server. | [![PR #4012 status](https://img.shields.io/github/issues/detail/state/tornadoweb/tornado/4012?label=PR&style=flat-square)](https://github.com/tornadoweb/tornado/pull/4012) |
 
+### [Apache ECharts](https://github.com/apache/echarts)
+
+| Pull request | What it does | Status |
+| --- | --- | --- |
+| [#22084 · Bar charts with axis breaks](https://github.com/apache/echarts/pull/22084) | Keeps bars from overlapping by accounting for axis breaks when calculating bar widths. | [![PR #22084 status](https://img.shields.io/github/issues/detail/state/apache/echarts/22084?label=PR&style=flat-square)](https://github.com/apache/echarts/pull/22084) |
+
+### [OpenViking](https://github.com/volcengine/OpenViking)
+
+| Pull request | What it does | Status |
+| --- | --- | --- |
+| [#9928 · Shorter CLI paths](https://github.com/volcengine/OpenViking/pull/9928) | Lets you run file commands like `ov read '~/memories/soul.md'` without typing the `viking://` prefix. | [![PR #9928 status](https://img.shields.io/github/issues/detail/state/volcengine/OpenViking/9928?label=PR&style=flat-square)](https://github.com/volcengine/OpenViking/pull/9928) |
+
 ## Merged pull requests in my own projects
 
 | Pull request | What changed | Merged |

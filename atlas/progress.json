@@ -2,20 +2,20 @@
   "asOf": "2026-12-27",
   "starsAsOf": "2026-12-27",
   "stars": {
-    "infiniflow/ragflow": 95944,
+    "infiniflow/ragflow": 95945,
     "apache/echarts": 68056,
-    "volcengine/OpenViking": 44144,
+    "volcengine/OpenViking": 44147,
     "date-fns/date-fns": 36673,
     "tornadoweb/tornado": 22207,
-    "datawhalechina/hello-agents": 91120,
+    "datawhalechina/hello-agents": 91122,
     "datawhalechina/self-llm": 33043,
     "datawhalechina/all-in-rag": 13830,
     "trekhleb/learn-python": 18800,
     "javascript-tutorial/en.javascript.info": 25557,
-    "stablyai/orca": 216217,
+    "stablyai/orca": 216289,
     "farion1231/cc-switch": 164329,
-    "2dust/v2rayN": 123853,
-    "CherryHQ/cherry-studio": 54853,
+    "2dust/v2rayN": 123858,
+    "CherryHQ/cherry-studio": 54854,
     "assafelovic/gpt-researcher": 31365,
     "DIYgod/RSSHub": 47822,
     "embeddings-benchmark/mteb": 3558
@@ -27,15 +27,11 @@
     },
     "https://github.com/infiniflow/ragflow/pull/23927": {
       "state": "open",
-      "ci": "skipped",
-      "startupFailure": true,
-      "assistantFailure": true
+      "ci": "skipped"
     },
     "https://github.com/infiniflow/ragflow/pull/23928": {
       "state": "open",
-      "ci": "skipped",
-      "startupFailure": true,
-      "assistantFailure": true
+      "ci": "skipped"
     },
     "https://github.com/apache/echarts/pull/22084": {
       "state": "open",
@@ -123,7 +119,7 @@
       "state": "open",
       "ci": "failed",
       "discussion": true,
-      "review": "REVIEW_REQUIRED",
+      "review": "APPROVED",
       "title": "fix(agent): keep unloaded model rejections out of app error reports"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30506": {
@@ -131,10 +127,7 @@
       "title": "fix(skills): find Skills.sh descriptors under .agent-skills"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30503": {
-      "state": "open",
-      "ci": "running",
-      "discussion": true,
-      "review": "REVIEW_REQUIRED",
+      "state": "merged",
       "title": "fix(model-drawer): let a custom model generate and edit images"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30505": {
@@ -145,7 +138,7 @@
       "state": "open",
       "waiting": 5,
       "discussion": true,
-      "title": "sample retrieval queries while preserving the full corpus"
+      "title": "Downsample retrieval queries and optionally limit the corpus"
     }
   },
   "personal": {

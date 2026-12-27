@@ -2,23 +2,23 @@
   "asOf": "2026-12-27",
   "starsAsOf": "2026-12-27",
   "stars": {
-    "infiniflow/ragflow": 95943,
+    "infiniflow/ragflow": 95944,
     "apache/echarts": 68056,
     "volcengine/OpenViking": 44144,
     "date-fns/date-fns": 36673,
     "tornadoweb/tornado": 22207,
-    "datawhalechina/hello-agents": 91121,
+    "datawhalechina/hello-agents": 91120,
     "datawhalechina/self-llm": 33043,
     "datawhalechina/all-in-rag": 13830,
     "trekhleb/learn-python": 18800,
     "javascript-tutorial/en.javascript.info": 25557,
-    "stablyai/orca": 216176,
+    "stablyai/orca": 216206,
     "farion1231/cc-switch": 164329,
     "2dust/v2rayN": 123853,
-    "CherryHQ/cherry-studio": 54852,
+    "CherryHQ/cherry-studio": 54853,
     "assafelovic/gpt-researcher": 31365,
     "DIYgod/RSSHub": 47822,
-    "embeddings-benchmark/mteb": 3557
+    "embeddings-benchmark/mteb": 3558
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -123,15 +123,14 @@
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30507": {
       "state": "open",
-      "ci": "running",
+      "ci": "failed",
       "discussion": true,
       "review": "REVIEW_REQUIRED",
       "title": "fix(agent): keep unloaded model rejections out of app error reports"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30506": {
       "state": "open",
-      "ci": "ciPassed",
-      "conflict": true,
+      "ci": "running",
       "discussion": true,
       "review": "REVIEW_REQUIRED",
       "title": "fix(skills): find Skills.sh descriptors under .agent-skills"

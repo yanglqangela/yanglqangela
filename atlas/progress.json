@@ -2,22 +2,23 @@
   "asOf": "2026-12-27",
   "starsAsOf": "2026-12-27",
   "stars": {
-    "infiniflow/ragflow": 95937,
+    "infiniflow/ragflow": 95939,
     "apache/echarts": 68055,
-    "volcengine/OpenViking": 44138,
+    "volcengine/OpenViking": 44140,
     "date-fns/date-fns": 36673,
     "tornadoweb/tornado": 22208,
-    "datawhalechina/hello-agents": 91100,
+    "datawhalechina/hello-agents": 91110,
     "datawhalechina/self-llm": 33042,
-    "datawhalechina/all-in-rag": 13825,
+    "datawhalechina/all-in-rag": 13826,
     "trekhleb/learn-python": 18799,
     "javascript-tutorial/en.javascript.info": 25557,
-    "stablyai/orca": 215824,
+    "stablyai/orca": 215956,
     "farion1231/cc-switch": 164329,
-    "2dust/v2rayN": 123840,
-    "CherryHQ/cherry-studio": 54845,
-    "assafelovic/gpt-researcher": 31360,
-    "DIYgod/RSSHub": 47822
+    "2dust/v2rayN": 123843,
+    "CherryHQ/cherry-studio": 54846,
+    "assafelovic/gpt-researcher": 31364,
+    "DIYgod/RSSHub": 47822,
+    "embeddings-benchmark/mteb": 3557
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -86,10 +87,6 @@
       "state": "open",
       "waiting": 3
     },
-    "https://github.com/farion1231/cc-switch/pull/11050": {
-      "state": "open",
-      "ci": "ciPassed"
-    },
     "https://github.com/2dust/v2rayN/pull/10977": {
       "state": "open",
       "waiting": 1
@@ -104,6 +101,17 @@
     "https://github.com/assafelovic/gpt-researcher/pull/2647": {
       "state": "open",
       "waiting": 2
+    },
+    "https://github.com/embeddings-benchmark/mteb/pull/6622": {
+      "state": "open",
+      "waiting": 5,
+      "startupFailure": true,
+      "title": "docs: show repeated inputs per evaluation split in the task overview"
+    },
+    "https://github.com/stablyai/orca/pull/86359": {
+      "state": "open",
+      "waiting": 2,
+      "title": "fix(opencode): refuse explicit terminal models when the primary agent is unknown"
     }
   },
   "personal": {

@@ -1011,10 +1011,6 @@ aside p.desc,
 .pr-state.draft {
   color: #b1bed1;
 }
-.pr-filters [data-filter='closed'] b,
-.pr-state.closed {
-  color: #ff8d9b;
-}
 .pr-filters [data-filter='merged'] b,
 .pr-state.merged {
   color: #c7a3ff;
@@ -1151,7 +1147,7 @@ aside p.desc,
   border-radius: 6px;
   white-space: nowrap;
 }
-.node.private strong svg {
+.node.private strong svg:last-of-type {
   display: block;
   color: #ffda8d;
   width: 13px;
@@ -1164,7 +1160,16 @@ aside p.desc,
   font-weight: 500;
 }
 .node.lab:not(.focus) strong svg {
-  display: none;
+  height: 12px;
+  width: 12px;
+}
+@media (max-width: 760px) {
+  .node.focus strong svg,
+  .node strong svg[viewBox='0 0 16 16'] {
+    display: block;
+    width: 13px;
+    height: 13px;
+  }
 }
 .row b {
   overflow-wrap: anywhere;

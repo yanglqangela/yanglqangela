@@ -49,7 +49,7 @@
 
 ## <img src="./assets/oss/chest.svg" alt="" width="32" align="absmiddle"> Open source
 
-**15 projects** &nbsp;·&nbsp; [21 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-cherry-studio&list=1) &nbsp;·&nbsp; [1 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-cherry-studio&list=1&status=merged) &nbsp;·&nbsp; [20 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-cherry-studio&list=1&status=open)
+**15 projects** &nbsp;·&nbsp; [22 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-cherry-studio&list=1) &nbsp;·&nbsp; [1 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-cherry-studio&list=1&status=merged) &nbsp;·&nbsp; [21 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-cherry-studio&list=1&status=open)
 
 <table>
 <thead><tr><th align="left" width="210">Project</th><th align="right" width="124">Stars</th><th align="left" width="600">Pull requests &amp; status</th></tr></thead>
@@ -57,8 +57,9 @@
 <tr>
 <td><a href="https://github.com/CherryHQ/cherry-studio"><img src="./assets/oss/oss-cherry-studio.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Cherry Studio</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>54,846</strong></td>
-<td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-cherry-studio.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
-<a href="https://github.com/CherryHQ/cherry-studio/pull/30471">#30471</a> Pass AiHubMix reasoning options to the chat endpoint
+<td><details open><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-cherry-studio.svg" alt="" width="40" align="absmiddle"> &nbsp; 1 Merged</summary>
+<a href="https://github.com/CherryHQ/cherry-studio/pull/30471">#30471</a> Pass AiHubMix reasoning options to the chat endpoint<br><sub>Merged</sub><br>
+<a href="https://github.com/CherryHQ/cherry-studio/pull/30499">#30499</a> fix(composer): use the Return symbol in Chinese macOS agent hints<br><sub>Open · Checks pending</sub>
 </details></td>
 </tr>
 <tr>

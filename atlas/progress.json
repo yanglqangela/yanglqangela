@@ -112,6 +112,11 @@
       "state": "open",
       "waiting": 2,
       "title": "fix(opencode): refuse explicit terminal models when the primary agent is unknown"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30499": {
+      "state": "open",
+      "ci": "running",
+      "title": "fix(composer): use the Return symbol in Chinese macOS agent hints"
     }
   },
   "personal": {

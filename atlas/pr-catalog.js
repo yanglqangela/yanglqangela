@@ -88,11 +88,54 @@ export const catalog = submitted.map(([repo, title, prs]) => ({
   requests: prs.map(([number, label]) => ({ number, label, url: gh + repo + '/pull/' + number })),
 }))
 
+// Validate repository names before using them in links, filenames or markup.
+export function parsePull(url) {
+  const hit = /^https:\/\/github\.com\/([A-Za-z0-9-]+)\/([\w.-]+)\/pull\/([1-9][0-9]*)$/.exec(url)
+  if (!hit || /^\.+$/.test(hit[2]) || !Number.isSafeInteger(Number(hit[3]))) return
+  const [, owner, repo, n] = hit
+  return {
+    owner,
+    repo,
+    number: Number(n),
+    own: owner.toLowerCase() === 'yanglqangela',
+    base: gh + owner + '/' + repo,
+  }
+}
+export function safeTitle(title) {
+  return typeof title === 'string'
+    ? title
+        .replace(/[^\p{L}\p{M}\p{N} .,:+!?/'’()#_-]/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 135)
+    : ''
+}
 export function visibleProjects(requests, source = catalog) {
-  return source
-    .map((p) => ({
-      ...p,
-      requests: p.requests.filter((r) => ['open', 'draft', 'merged'].includes(requests[r.url]?.state)),
-    }))
-    .filter((p) => p.requests.length)
+  const groups = new Map()
+  const curated = new Set()
+  for (const p of source) {
+    groups.set(p.repo, { ...p, requests: [] })
+    for (const r of p.requests) {
+      curated.add(r.url)
+      if (['open', 'draft', 'merged'].includes(requests[r.url]?.state)) groups.get(p.repo).requests.push(r)
+    }
+  }
+  for (const [url, status] of Object.entries(requests)) {
+    if (curated.has(url) || !['open', 'draft', 'merged'].includes(status.state)) continue
+    const parsed = parsePull(url)
+    if (!parsed || parsed.own) continue
+    const { base, number, owner, repo } = parsed
+    // Include the owner in IDs so two upstreams with the same name stay distinct.
+    if (!groups.has(base))
+      groups.set(base, {
+        id: 'oss-auto-' + owner + '.' + repo,
+        title: repo,
+        kind: 'oss',
+        group: 'oss',
+        repo: base,
+        requests: [],
+      })
+    groups.get(base).requests.push({ number, url, label: safeTitle(status.title) || 'PR #' + number })
+  }
+  return [...groups.values()].filter((p) => p.requests.length)
 }

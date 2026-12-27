@@ -18,7 +18,7 @@ test('unique IDs, valid references, no orphaned tools', () => {
   assert.equal(all.length, byId.size)
   for (const n of all) {
     assert.ok(groups[n.group])
-    assert.match(n.id, /^[a-z0-9][a-z0-9.-]*$/i)
+    assert.match(n.id, /^[a-z0-9][a-z0-9._-]*$/i)
     for (const lang of ['zh', 'en']) assert.ok(tr(n.title, lang))
   }
   for (const t of tech) {
@@ -199,13 +199,65 @@ test('only verified public state changes affect the snapshot and reopening resto
   await assert.rejects(publicStates(previous, async () => ({ ok: false })))
   assert.equal(previous.requests[a.url].waiting, 2)
 })
+test('new external PRs are discovered across pages and personal work stays separate', async () => {
+  const row = (repo, number, fields = {}) => {
+    const html_url = 'https://github.com/' + repo + '/pull/' + number
+    return {
+      html_url,
+      number,
+      title: 'Fix <img onerror="boom"> | #42',
+      user: { login: 'yanglqangela', id: 162299059 },
+      state: 'open',
+      draft: false,
+      pull_request: { html_url, merged_at: null },
+      ...fields,
+    }
+  }
+  const known = row('apache/echarts', 999999)
+  const newProject = row('someone/echarts', 7, { draft: true })
+  const mine = row('yanglqangela/example', 1)
+  const first = Array.from({ length: 100 }, (_, i) => row('hidden/example', i + 1, { state: 'closed' }))
+  const second = [
+    known,
+    newProject,
+    mine,
+    known,
+    row('someone/ignored', 3, { user: { login: 'other', id: 1 } }),
+    row('evil/..', 9),
+    row('sample/archive', 3, { repository_visibility: 'private' }),
+  ]
+  const seen = []
+  const request = async (url, opts) => {
+    const query = new URL(url).searchParams
+    assert.match(query.get('q'), /is:public author:yanglqangela/)
+    assert.equal(opts.credentials, 'omit')
+    seen.push(query.get('page'))
+    return { ok: true, json: async () => ({ total_count: 107, items: seen.length === 1 ? first : second }) }
+  }
+  const previous = { requests: {}, stars: {} }
+  const data = await publicStates(previous, request)
+  assert.deepEqual(seen, ['1', '2'])
+  assert.deepEqual(Object.keys(data.requests), [known.html_url, newProject.html_url])
+  assert.deepEqual(Object.keys(data.personal), [mine.html_url])
+  assert.equal(data.requests[newProject.html_url].state, 'draft')
+  const live = visibleProjects(data.requests)
+  assert.equal(live.length, 2)
+  assert.equal(new Set(live.map((n) => n.id)).size, 2)
+  assert.ok(live.every((p) => !/[<>|]/.test(p.requests[0].label)))
+  const again = await publicStates(data, async () => ({
+    ok: true,
+    json: async () => ({ items: [{ ...newProject, state: 'closed' }] }),
+  }))
+  assert.deepEqual(Object.keys(again.requests), [known.html_url])
+  assert.deepEqual(again.personal, data.personal)
+})
 test('project cards, index icons and the public contribution list are consistent', async () => {
   const md = await readFile('../README.md', 'utf8')
-  const featured = ['docqa','dosh','research','asset','offer','skills']
+  const featured = ['docqa', 'dosh', 'research', 'asset', 'offer', 'skills']
   assert.equal((md.match(/<img src="\.\/assets\/card-/g) || []).length, featured.length)
   assert.equal((md.match(/srcset="\.\/assets\/card-[\w-]+-mobile\.png"/g) || []).length, featured.length)
   assert.equal(new Set(projects.map((p) => sprite(p.id))).size, projects.length)
-  for (const p of projects) assert.equal(md.includes('assets/oss/' + p.id + '.svg'),featured.includes(p.id))
+  for (const p of projects) assert.equal(md.includes('assets/oss/' + p.id + '.svg'), featured.includes(p.id))
   assert.match(sprite('repo-new-example'), /crispEdges/)
   assert.doesNotMatch(md, /status=closed|state-closed|\d+ closed/)
   for (const p of catalog) {
@@ -227,7 +279,7 @@ test('the contribution table prioritizes upstream merges, then stars, and keeps 
   const widget = table((s) => tr(s, 'zh'), pixel, 'oss-echarts')
   const order = ranked.map((n) => [
     Number(n.requests.some((r) => statusOf(r).state === 'merged')),
-    Number(stars(n).replaceAll(',', '')),
+    stars(n) === '—' ? -1 : Number(stars(n).replaceAll(',', '')),
   ])
   assert.ok(order.every(([, n]) => Number.isSafeInteger(n)))
   assert.deepEqual(
@@ -545,7 +597,11 @@ test('the six curated cards stay independent from the number of projects and pub
     .find((row) => row.includes('card-docqa'))
     .split('</p>')[0]
     .split('<br>')
-  const pairs = [['docqa','dosh'], ['tokenstock','compute'], ['offerpilot','skillshub']]
+  const pairs = [
+    ['docqa', 'dosh'],
+    ['tokenstock', 'compute'],
+    ['offerpilot', 'skillshub'],
+  ]
   assert.equal(rows.length, pairs.length)
   for (const [index, row] of rows.entries()) {
     const cards = [
@@ -553,7 +609,10 @@ test('the six curated cards stay independent from the number of projects and pub
         /<a href="(https:\/\/[^"]+)"><picture><source media="\(max-width: 600px\)" srcset="\.\/assets\/card-([\w-]+)-mobile.png"><img src="\.\/assets\/card-\2.png" width="(\d+)%" alt="[^"]+">/g,
       ),
     ]
-    assert.deepEqual(cards.map(card=>card[2]),pairs[index])
+    assert.deepEqual(
+      cards.map((card) => card[2]),
+      pairs[index],
+    )
     assert.equal(
       cards.reduce((t, v) => t + Number(v[3]), 0),
       98,

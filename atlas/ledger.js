@@ -6,8 +6,8 @@ import progress from './progress.json' with { type: 'json' }
 export const snapshot = progress.starsAsOf
 export let asOf = progress.asOf
 let current = progress
-const count = (p) => progress.stars[p.repo.slice('https://github.com/'.length)]
-export const stars = (p) => count(p).toLocaleString('en-US')
+const count = (p) => current.stars[p.repo.slice('https://github.com/'.length)] ?? -1
+export const stars = (p) => (count(p) < 0 ? '—' : count(p).toLocaleString('en-US'))
 export let ranked, totals, filters
 export const statusOf = (r) => current.requests[r.url]
 export const countLabel = (n) => n + (n === 1 ? ' PR' : ' PRs')

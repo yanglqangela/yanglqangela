@@ -1,3 +1,4 @@
+import { parsePull, safeTitle } from './pr-catalog.js'
 // Publish only the fields needed to draw a status. Never copy the monitor record.
 export function projectStatus(url, pr) {
   if (
@@ -70,6 +71,18 @@ export function projectSnapshot(projects, records, previous, counts, today) {
       if (status.state !== 'closed') requests[url] = status
     }
   }
+  const curated = new Set(projects.flatMap((p) => p.requests.map((r) => r.url)))
+  for (const [url, prev] of Object.entries(previous.requests || {})) {
+    if (curated.has(url)) continue
+    const parsed = parsePull(url)
+    if (!parsed || parsed.own) continue
+    const info = records[url]
+    const status = info && info.headRepository?.startsWith('yanglqangela/') ? projectStatus(url, info) : prev
+    if (status.state === 'closed') continue
+    requests[url] = { ...status, title: safeTitle(prev.title) || 'PR #' + parsed.number }
+    const key = parsed.owner + '/' + parsed.repo
+    if (Number.isSafeInteger(counts[key])) stars[key] = counts[key]
+  }
   // Each date refers to the last change in that dataset, not the last poll.
   const changed = (key, data) => JSON.stringify(previous[key]) !== JSON.stringify(data)
   return {
@@ -77,5 +90,6 @@ export function projectSnapshot(projects, records, previous, counts, today) {
     starsAsOf: changed('stars', stars) ? today : previous.starsAsOf,
     stars,
     requests,
+    ...(previous.personal ? { personal: previous.personal } : {}),
   }
 }

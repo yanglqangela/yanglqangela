@@ -62,12 +62,12 @@ DOHX and DO&SH use a reviewed snapshot of their dependencies. The website shows 
 
 ## Editorial changes
 
-The profile and 3D view share a curated catalog in `pr-catalog.js`, dated status and star counts in `progress.json`, and pixel icons in `pixels.js`. On each visit the atlas checks public PR states with a single GitHub search. Only known URLs with a matching author and PR number can change. Missing results and network errors preserve the bundled data. Closing an unmerged PR removes it from the table, totals, search and map. Reopening it restores its entry.
+The profile and 3D view share curated descriptions in `pr-catalog.js`, dated status and star counts in `progress.json`, and pixel icons in `pixels.js`. On each visit the atlas checks GitHub for public PRs by this account. It verifies the author and PR links, groups new submissions by upstream repository and keeps personal PRs separate. Missing results and network errors preserve the bundled data. Closing an unmerged PR removes it from the table, totals, search and map. Reopening it restores its entry.
 
 The profile README uses a published snapshot. The local monitor runs every two hours and publishes changes after verification. Run `npm run sync` to update public states, or `npm run sync -- /path/to/pr-status.json` with verified public records to include workflows and reviews. An optional second file maps upstream repository names to current star counts. Keep the full monitor file outside the repository. Dates change when the corresponding data changes.
 
 Use `npm run profile` to regenerate the table from the bundled snapshot. Run `npm test` and `npm run build` before publishing the profile and static site.
 
-To give a project a custom description or business connections, add it to `data.js`, map its sources in `live.js`, and check desktop and mobile positions in `model.js`. The featured profile cards, business relationships and PR selections are hand-picked. The evidence links in the bundled data point to specific revisions so a visitor can still inspect the original examples. Labels in the bundled catalog use a Chinese and English pair separated by `|`. The tests compare the profile and the atlas contribution links.
+To give a project a custom description or business connections, add it to `data.js`, map its sources in `live.js`, and check desktop and mobile positions in `model.js`. The six featured profile cards are selected independently of repository and PR discovery. The evidence links in the bundled data point to specific revisions so a visitor can still inspect the original examples. Labels in the bundled catalog use a Chinese and English pair separated by `|`. The tests compare the profile and the atlas contribution links.
 
 Build and publish the app to `gh-pages` after changing its code or bundled catalog. Publishing a repository or editing the public input files above requires no atlas build.

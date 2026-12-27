@@ -64,7 +64,7 @@
 <tr>
 <td><a href="https://github.com/stablyai/orca"><img src="./assets/oss/oss-orca.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Orca</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>215,824</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-orca.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · Checks pending</summary>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-orca.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
 <a href="https://github.com/stablyai/orca/pull/86191">#86191</a> Keep project removal separate from workspace deletion
 </details></td>
 </tr>
@@ -171,12 +171,16 @@
 
 <!-- /upstream-projects -->
 
-<details>
-<summary><strong>Merged in my own projects</strong> &nbsp;·&nbsp; FastAPI and semantic search</summary>
+<!-- personal-pull-requests -->
 
-| Pull request | What changed | Merged |
+<details>
+<summary><strong>Pull requests in my own projects</strong></summary>
+
+| Pull request | What changed | Status |
 | --- | --- | --- |
-| <img src="./assets/oss/repo-agent.svg" width="23" align="absmiddle" alt=""> [agent #1](https://github.com/yanglqangela/agent/pull/1) | Prepared the FastAPI agent service for local testing. | 2026-07-13 |
-| <img src="./assets/oss/repo-first.svg" width="23" align="absmiddle" alt=""> [first #3](https://github.com/yanglqangela/first/pull/3) | Added a semantic search example using Sentence Transformers and FAISS to retrieve the three closest matches. | 2025-06-28 |
+| <img src="./assets/oss/repo-agent.svg" alt="" width="23" align="absmiddle"> [agent #1](https://github.com/yanglqangela/agent/pull/1) | Prepared the FastAPI agent service for local testing. | Merged · 2026-07-13 |
+| <img src="./assets/oss/repo-first.svg" alt="" width="23" align="absmiddle"> [first #3](https://github.com/yanglqangela/first/pull/3) | Added a semantic search example using Sentence Transformers and FAISS to retrieve the three closest matches. | Merged · 2025-06-28 |
 
 </details>
+
+<!-- /personal-pull-requests -->

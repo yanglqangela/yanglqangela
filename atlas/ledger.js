@@ -1,9 +1,10 @@
 import { contributions, replaceContributions } from './data.js'
 import { publicStates } from './pr-live.js'
+import { parsePull, safeTitle } from './pr-catalog.js'
 import { sprite } from './pixels.js'
 import progress from './progress.json' with { type: 'json' }
 
-export const snapshot = progress.starsAsOf
+export let snapshot = progress.starsAsOf
 export let asOf = progress.asOf
 let current = progress
 const count = (p) => current.stars[p.repo.slice('https://github.com/'.length)] ?? -1
@@ -32,11 +33,12 @@ function updateTotals() {
   filters = Object.keys(totals).filter((k) => totals[k] > 0)
 }
 updateTotals()
-export async function refreshContributions(request) {
-  const next = await publicStates(current, request)
-  if (next === current) return false
+export async function refreshContributions(request = fetch) {
+  const next = await updatedStates(current, request)
+  if (JSON.stringify(next) === JSON.stringify(current)) return false
   current = next
   asOf = next.asOf
+  snapshot = next.starsAsOf
   replaceContributions(next.requests)
   updateTotals()
   return true
@@ -77,7 +79,65 @@ const reviews = {
   CHANGES_REQUESTED: '需修改|Changes requested',
   REVIEW_REQUIRED: '待评审|Review required',
 }
-function details(p, t, short) {
+// Pages is published independently of main. Load only the public fields needed by the map.
+function published(data, previous) {
+  const date = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
+  if (
+    !date(data.asOf) ||
+    !date(data.starsAsOf) ||
+    data.asOf < previous.asOf ||
+    data.starsAsOf < previous.starsAsOf ||
+    !data.requests ||
+    Array.isArray(data.requests) ||
+    typeof data.requests !== 'object' ||
+    !data.stars ||
+    typeof data.stars !== 'object'
+  )
+    return previous
+  const requests = {},
+    stars = {}
+  for (const [url, p] of Object.entries(data.requests)) {
+    const link = parsePull(url)
+    if (!link || link.own || !['draft', 'open', 'merged'].includes(p?.state)) return previous
+    const row = { state: p.state }
+    if (Number.isSafeInteger(p.waiting) && p.waiting > 0) row.waiting = p.waiting
+    if (typeof p.ci === 'string' && Object.hasOwn(checks, p.ci)) row.ci = p.ci
+    if (typeof p.review === 'string' && Object.hasOwn(reviews, p.review)) row.review = p.review
+    if (typeof p.milestone === 'string' && /^\d+\.\d+(?:\.\d+)?$/.test(p.milestone))
+      row.milestone = p.milestone
+    for (const k of ['discussion', 'conflict', 'cla', 'startupFailure', 'assistantFailure', 'botApproved'])
+      if (p[k] === true) row[k] = true
+    if (safeTitle(p.title)) row.title = safeTitle(p.title)
+    requests[url] = row
+    const name = link.owner + '/' + link.repo
+    const count = data.stars[name]
+    if (Number.isSafeInteger(count) && count >= 0) stars[name] = count
+  }
+  if (
+    Object.entries(previous.requests).some(
+      ([url, pr]) => pr.state === 'merged' && requests[url]?.state !== 'merged',
+    )
+  )
+    return previous
+  return { ...previous, asOf: data.asOf, starsAsOf: data.starsAsOf, requests, stars }
+}
+export async function updatedStates(previous, request) {
+  const url = 'https://raw.githubusercontent.com/yanglqangela/yanglqangela/main/atlas/progress.json'
+  let base = previous
+  try {
+    const response = await request(url, {
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      cache: 'no-cache',
+      signal: AbortSignal.timeout(5000),
+    })
+    if (response.ok) base = published(await response.json(), previous)
+  } catch {
+    // A direct public search can still discover newer PRs when the snapshot is unavailable.
+  }
+  return publicStates(base, request).catch(() => base)
+}
+export function details(p, t, short) {
   const parts = []
   if (p.conflict) parts.push(t('代码冲突|Merge conflict'))
   if (p.discussion) parts.push(t('有未解决的讨论|Open discussion'))

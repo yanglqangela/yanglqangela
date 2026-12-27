@@ -14,6 +14,11 @@ export function projectStatus(url, pr) {
   }
   if (pr.mergedAt || pr.state === 'MERGED') return { state: 'merged' }
   if (pr.state === 'CLOSED') return { state: 'closed' }
+  return openStatus(pr)
+}
+
+// All callers verify the public repository and the PR author before projecting.
+export function openStatus(pr) {
   const state = pr.isDraft ? 'draft' : 'open'
   const out = { state }
   const jobs = pr.workflows
@@ -29,7 +34,7 @@ export function projectStatus(url, pr) {
     ...jobs.map((w) => w.conclusion || w.status),
   ])
   const has = (...names) => names.some((n) => results.has(n))
-  if (has('failure', 'failed', 'error', 'timed_out')) out.ci = 'failed'
+  if (has('failure', 'failed', 'error', 'timed_out', 'stale')) out.ci = 'failed'
   else if (has('in_progress', 'queued', 'waiting', 'pending', 'requested')) out.ci = 'running'
   else if (has('cancelled', 'canceled')) out.ci = 'cancelled'
   else if (

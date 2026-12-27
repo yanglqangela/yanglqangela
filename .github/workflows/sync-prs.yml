@@ -1,0 +1,73 @@
+name: Sync PRs and profile
+
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-prs.yml'
+      - 'atlas/github.mjs'
+      - 'atlas/sync-prs.mjs'
+      - 'atlas/pr-*.js'
+      - 'atlas/ledger.js'
+      - 'atlas/pixels.js'
+      - 'atlas/profile.mjs'
+
+concurrency:
+  group: profile-pr-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+  checks: read
+  pull-requests: read
+  statuses: read
+
+jobs:
+  sync:
+    if: github.repository == 'yanglqangela/yanglqangela' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Discover public PRs and read checks and reviews
+        id: sync
+        working-directory: atlas
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node sync-prs.mjs --github
+
+      - name: Verify profile and atlas · ${{ steps.sync.outputs.coverage }}
+        working-directory: atlas
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+          npm run build
+
+      - name: Publish changed status and contribution icons only
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git add -- README.md atlas/progress.json 'assets/oss/*.svg'
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "No changes to publish." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public PR status and profile'
+          auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:refs/heads/main
+          echo "Updated the profile at $(git rev-parse --short HEAD)." >> "$GITHUB_STEP_SUMMARY"

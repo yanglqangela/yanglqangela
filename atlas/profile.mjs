@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { sprite } from './pixels.js'
-import { asOf, overview, snapshot, table } from './ledger.js'
+import { asOf, details, overview, snapshot, table } from './ledger.js'
 import { tr } from './model.js'
 import { contributions, projects } from './data.js'
 import { parsePull, safeTitle } from './pr-catalog.js'
@@ -39,7 +39,12 @@ function personalPRs() {
     const { repo, number } = parsePull(url)
     const icon = image('repo-' + repo, 23)
     const title = descriptions[repo + '#' + number] || safeTitle(pr.title) || 'PR #' + number
-    const status = pr.state === 'merged' ? 'Merged · ' + pr.mergedAt : pr.state === 'draft' ? 'Draft' : 'Open'
+    const status =
+      pr.state === 'merged'
+        ? 'Merged · ' + pr.mergedAt
+        : [pr.state === 'draft' ? 'Draft' : 'Open', details(pr, (s) => tr(s, 'en'), false)]
+            .filter(Boolean)
+            .join(' · ')
     return '| ' + icon + ' [' + repo + ' #' + number + '](' + url + ') | ' + title + ' | ' + status + ' |'
   })
   return [

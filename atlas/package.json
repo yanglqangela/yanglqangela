@@ -7,7 +7,7 @@
     "build": "node build.mjs",
     "profile": "node profile.mjs",
     "sync": "node sync-prs.mjs",
-    "test": "node --test test.mjs discovery.test.mjs && node profile.mjs --check",
+    "test": "node --test test.mjs discovery.test.mjs sync.test.mjs && node profile.mjs --check",
     "preview": "node serve.mjs"
   },
   "dependencies": {

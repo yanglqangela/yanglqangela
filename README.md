@@ -71,7 +71,7 @@
 <a href="https://github.com/CherryHQ/cherry-studio/pull/30499">#30499</a> fix(composer): use the Return symbol in Chinese macOS agent hints<br><sub>Merged</sub><br>
 <a href="https://github.com/CherryHQ/cherry-studio/pull/30505">#30505</a> fix(voice): keep the local recognizer warm between dictations<br><sub>Merged</sub><br>
 <a href="https://github.com/CherryHQ/cherry-studio/pull/30507">#30507</a> fix(agent): keep unloaded model rejections out of app error reports<br><sub>Open · Open discussion · Review required · Check failed</sub><br>
-<a href="https://github.com/CherryHQ/cherry-studio/pull/30506">#30506</a> fix(skills): find Skills.sh descriptors under .agent-skills<br><sub>Open · Open discussion · Review required · Checks pending</sub><br>
+<a href="https://github.com/CherryHQ/cherry-studio/pull/30506">#30506</a> fix(skills): find Skills.sh descriptors under .agent-skills<br><sub>Open · Open discussion · Review required · CI passed</sub><br>
 <a href="https://github.com/CherryHQ/cherry-studio/pull/30503">#30503</a> fix(model-drawer): let a custom model generate and edit images<br><sub>Open · Open discussion · Review required · Checks pending</sub>
 </details></td>
 </tr>

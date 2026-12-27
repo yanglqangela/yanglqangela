@@ -130,7 +130,7 @@
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30506": {
       "state": "open",
-      "ci": "running",
+      "ci": "ciPassed",
       "discussion": true,
       "review": "REVIEW_REQUIRED",
       "title": "fix(skills): find Skills.sh descriptors under .agent-skills"

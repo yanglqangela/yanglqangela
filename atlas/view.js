@@ -116,6 +116,7 @@ export function makeView(select, onMode) {
         n.active && 'active',
         n.rings && 'ringed',
         n.kind === 'tech' && 'gem',
+        n.group === 'lab' && 'lab',
       ]
         .filter(Boolean)
         .join(' ')
@@ -123,7 +124,8 @@ export function makeView(select, onMode) {
       button.setAttribute('aria-label', tr(n.title, language))
       button.setAttribute('aria-pressed', String(n.focus))
       button.innerHTML = `<span class="core"></span><strong>${n.dot ? '' : icon(n.icon || (n.kind === 'oss' ? 'git' : 'code'), 14)}</strong>`
-      button.lastElementChild.append(tr(n.title, language))
+      const title = tr(n.title, language)
+      button.lastElementChild.append(n.evidence && title.length > 19 ? title.slice(0, 17) + '…' : title)
       button.onclick = () => select(n.id)
       frag.appendChild(button)
       buttons.set(n.id, button)

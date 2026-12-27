@@ -1,8 +1,8 @@
 import { tech } from './data.js'
 
-// Public, fixed sources only. Adding a repository is an editorial decision.
+// Sources for the editorial selection. Repository discovery runs separately.
 const portfolio = 'job-radar/main/content/portfolio.json'
-const slugs = {
+export const slugs = {
   docqa: 'kb-agent',
   offer: 'lq-agent',
   radar: 'job-radar',
@@ -28,7 +28,7 @@ for (const [name, id] of Object.entries({
 }))
   names.set(name, id)
 
-function mapTools(values) {
+export function mapTools(values) {
   const matches = new Set()
   for (const value of values) {
     const key = value
@@ -95,20 +95,28 @@ const files = {
 // Hand-verified implementation details not listed in the respective manifests.
 const manual = { radar: ['bm25'], learn: ['uni'], paw: ['js', 'idb', 'sw', 'ics'] }
 
-async function read(path, fetcher) {
+export function manifestTools(path, body) {
+  const name = path.split('/').at(-1)
+  if (name === 'package.json') return javascript(body)?.tools ?? []
+  if (name === 'requirements.txt') return requirements(body)?.tools ?? []
+  if (name === 'pom.xml') return maven(body)?.tools ?? []
+  return []
+}
+
+export async function readPublic(url, fetcher, limit = 262144) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 5500)
   try {
-    const url = 'https://raw.githubusercontent.com/yanglqangela/' + path
     const response = await fetcher(url, {
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
       redirect: 'error',
       signal: controller.signal,
     })
-    if (!response.ok || Number(response.headers.get('content-length')) > 262144) return
+    if (response.status === 404) return null
+    if (!response.ok || Number(response.headers.get('content-length')) > limit) return
     const body = await response.text()
-    if (body.length <= 262144) return body
+    if (body.length <= limit) return body
   } catch {
     // Offline, rate limited or blocked by the visitor's network.
   } finally {
@@ -125,7 +133,11 @@ export async function loadUpdates(projects, fetcher = fetch) {
         if (Object.hasOwn(slugs, id)) sources.unshift([portfolio, record])
         const results = await Promise.all(
           sources.map(async ([path, parse]) => {
-            if (!requests.has(path)) requests.set(path, read(path, fetcher))
+            if (!requests.has(path))
+              requests.set(
+                path,
+                readPublic('https://raw.githubusercontent.com/yanglqangela/' + path, fetcher),
+              )
             const raw = await requests.get(path)
             try {
               if (raw) return parse(raw, id)

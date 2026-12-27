@@ -18,7 +18,17 @@ export function arrange(nodes, compact, mode, group) {
     ;[n.x, n.y, n.z] = n.anchor
     n.dot = n.kind === 'tech' && !n.big
     const main = n.focus && (overview || mode === 'stack')
-    const size = n.dot ? 8.6 : main || n.kind === 'hub' ? 53 : n.focus ? 39 : n.kind === 'tech' ? 23 : 30
+    const size = n.dot
+      ? 8.6
+      : main || n.kind === 'hub'
+        ? 53
+        : n.focus
+          ? 39
+          : n.kind === 'tech'
+            ? 23
+            : n.group === 'lab'
+              ? 15
+              : 30
     // Keep small, remote objects legible while retaining perspective foreshortening.
     n.radius = size * Math.sqrt(scale) * (compact ? 0.73 : 1)
     n.rings = (n.focus && n.kind !== 'tech') || n.kind === 'hub'
@@ -127,7 +137,11 @@ export function captions(points, frame) {
     p.covered = seen.some((q) => Math.hypot(q.x - p.x, q.y - p.y) + p.r * 0.45 < q.r)
     if (p.visible && !p.covered) seen.push(p)
   }
-  const score = (p) => (p.hover ? 16 : 0) + (p.n.focus ? 8 : 0) + (p.n.dot ? 0 : 4) + (p.n.active ? 2 : 0)
+  const score = (p) =>
+    (p.hover ? 16 : 0) +
+    (p.n.focus ? 8 : 0) +
+    (p.n.dot ? 0 : p.n.group === 'lab' ? 1 : 4) +
+    (p.n.active ? 2 : 0)
   const placed = []
   const ordered = points
     .filter((p) => p.visible && (!p.covered || p.n.focus || p.hover))

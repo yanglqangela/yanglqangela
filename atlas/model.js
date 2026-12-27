@@ -5,7 +5,7 @@ export function tr(s, locale) {
   const [cn, en] = String(s || '').split('|')
   return locale === 'en' && en ? en : cn
 }
-export const tags = ['ai', 'work', 'life']
+export const tags = ['ai', 'work', 'life', 'discovered', 'lab']
 export const modes = ['map', 'stack', 'open']
 export const initial = { mode: 'map', focus: 'docqa', group: 'all' }
 export function normalize(state) {
@@ -32,6 +32,8 @@ export function search(q) {
             n.category,
             groups[n.group].name,
             n.repo,
+            n.summary,
+            ...(n.evidence ? [n.problem] : []),
             ...(n.tech?.map((id) => byId.get(id).title) ?? []),
             ...(n.requests?.map((r) => '#' + r.number + ' ' + r.label) ?? []),
           ].some((f) => f && f.toLowerCase().includes(k)),
@@ -41,6 +43,32 @@ export function search(q) {
       (a, b) =>
         Number(b.title.toLowerCase().includes(parts[0])) - Number(a.title.toLowerCase().includes(parts[0])),
     )
+}
+// Retain the original composition. Only insert discovered nodes into vacant
+// projected positions. The selected project always has a place, even when
+// there are more results than fit in the current view.
+function visible(items, focus, limit) {
+  const index = items.findIndex((n) => n.id === focus)
+  if (index < limit) return items.slice(0, limit)
+  return [...items.slice(0, limit - 1), items[index]]
+}
+function freeSlot(nodes, compact, tool) {
+  const width = compact ? 161 : 394
+  const height = compact ? 232 : 239
+  const step = compact ? 22 : 36
+  let best = -Infinity,
+    slot
+  for (let x = -width; x <= width; x += step) {
+    for (let y = -height; y <= height; y += step) {
+      const gap = Math.min(
+        ...nodes.map((n) => Math.hypot(x - n.x, y + n.y) - (n.kind === 'project' ? step : 0)),
+      )
+      if (gap <= best) continue
+      best = gap
+      slot = [x, y, (tool ? -1 : 1) * (compact ? 73 : 155)]
+    }
+  }
+  return slot
 }
 const hub = {
   id: 'hub',
@@ -102,7 +130,11 @@ export function graphFor(view, compact = false) {
     orbit(items, 'uses', items.length < 3 ? -0.4 : undefined, items.length === 1 ? 0.8 : 1)
     if (isTool) for (const l of links) [l.source, l.target] = [l.target, l.source]
   } else if (group !== 'all') {
-    const shown = projects.filter((n) => n.group === group)
+    const shown = visible(
+      projects.filter((n) => n.group === group),
+      focus,
+      7,
+    )
     const tools = [...new Set(shown.flatMap((n) => n.tech))]
     tools.sort(
       (a, b) =>
@@ -129,10 +161,30 @@ export function graphFor(view, compact = false) {
       const pos = compact ? mobilePos[n.id] : n.pos
       if (pos && (n.kind !== 'tech' || projectsUsing(n.id).length)) add(n, pos)
     }
-    for (const p of projects)
-      for (const id of p.tech) {
-        if (present.has(id)) link(p.id, id, 'uses')
+    const fresh = [
+      ...visible(
+        projects.filter((n) => n.group === 'discovered'),
+        focus,
+        compact ? 2 : 3,
+      ),
+      ...visible(
+        projects.filter((n) => n.group === 'lab'),
+        focus,
+        compact ? 3 : 4,
+      ),
+    ]
+    for (const p of fresh) {
+      const side = compact && p.id === 'repo-myagentstudy' && [-164, 113, 68]
+      add(p, side || freeSlot(nodes, compact, false))
+      if (!p.tech.some((id) => present.has(id))) {
+        add(byId.get(p.tech[0]), freeSlot(nodes, compact, true))
       }
+    }
+    for (const p of projects)
+      if (present.has(p.id))
+        for (const id of p.tech) {
+          if (present.has(id)) link(p.id, id, 'uses')
+        }
   }
   if (mode === 'map')
     for (const [a, b] of relations)

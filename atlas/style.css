@@ -898,3 +898,53 @@ aside p.desc,
 .liveSources p {
   overflow-wrap: anywhere;
 }
+.node.lab:not(.focus) strong {
+  color: #b8c9e3;
+  font-size: 11px;
+  font-weight: 500;
+}
+.node.lab:not(.focus) strong svg {
+  display: none;
+}
+.row b {
+  overflow-wrap: anywhere;
+}
+#repoStatus {
+  padding: 10px 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+#legend.extended button {
+  padding-inline: 7px;
+  gap: 5px;
+  white-space: nowrap;
+}
+#legend .short {
+  display: none;
+}
+@media (max-width: 480px) {
+  #legend.extended button span:not(.short) {
+    display: none;
+  }
+  #legend.extended button .short {
+    display: inline;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1360px) {
+  #legend.extended {
+    max-width: calc(100% - 275px);
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    top: 24px;
+  }
+}
+@media (max-width: 760px) {
+  #legend.extended button {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  #legend.extended .legendTool {
+    display: none;
+  }
+}

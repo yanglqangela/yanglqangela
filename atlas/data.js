@@ -17,6 +17,8 @@ export const groups = {
   ai: { name: 'AI 应用|AI apps', color: '#53edda' },
   work: { name: '企业系统|Enterprise', color: '#b19aff' },
   life: { name: '教育与生活|Learning & life', color: '#ffbc76' },
+  discovered: { name: '新收录|Discovered', color: '#fb91d0' },
+  lab: { name: '实验室|Lab', color: '#95b2df' },
   tech: { name: '技术与工具|Technology', color: '#76b9ff' },
   oss: { name: '开源贡献|Open source', color: '#ff97bf' },
 }
@@ -155,7 +157,9 @@ export const projects = [
     ['发布内容|Publish', '收集咨询|Capture', '分配线索|Route leads'],
     '参与需求梳理、后台功能和 API 设计。前台按品牌展示，商品、内容、线索和权限在后台统一管理。|I worked on requirements, back-office features and API design. Brand sites stay distinct while sharing product, content and lead models.',
     'next react ts nginx',
-    [study('dosh-global'), notes('337-L375')],
+    [{ ...study('dosh-global'), name: 'Job Radar 作品集案例|Case in Job Radar' }, notes('337-L375')],
+    null,
+    '项目案例|Case study',
   ),
   project(
     'skills',
@@ -450,6 +454,7 @@ export const relations = [
   ['research', 'docqa', '证据溯源|Evidence tracing'],
   ['research', 'asset', '算力业务|Compute operations'],
   ['radar', 'docqa', '基于检索的问答|Retrieval-based Q&A'],
+  ['dosh', 'radar', 'Job Radar 作品集收录 DO&SH|DO&SH case in the Job Radar portfolio'],
   ['dosh', 'crm', 'B2B 销售线索|B2B sales leads'],
   ['dosh', 'space', '家装与建材|Building materials'],
   ['skills', 'crm', '按角色授权|Access control'],

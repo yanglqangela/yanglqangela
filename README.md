@@ -10,14 +10,14 @@
   <a href="https://yanglqangela.github.io/yanglqangela/">
     <picture>
       <source media="(max-width: 600px)" srcset="./assets/atlas-mobile.png">
-      <img src="./assets/atlas.png" width="100%" alt="Explore the 3D project atlas. See which tools connect 11 projects and trace 14 open-source contributions.">
+      <img src="./assets/atlas.png" width="100%" alt="Explore the 3D project atlas. Trace projects, experiments, shared tools and open-source contributions.">
     </picture>
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/yanglqangela/kb-agent"><picture><source media="(max-width: 600px)" srcset="./assets/card-docqa-mobile.png"><img src="./assets/card-docqa.png" width="58%" alt="DocQA · Trace AI answers to the documents they cite. LangGraph and FastAPI."></picture></a>
-  <a href="https://yanglqangela.github.io/job-radar/#/project/dosh-global"><picture><source media="(max-width: 600px)" srcset="./assets/card-dosh-mobile.png"><img src="./assets/card-dosh.png" width="40%" alt="DO&amp;SH · Manage two brands and buyer inquiries in one CMS. Next.js and TypeScript."></picture></a><br>
+  <a href="https://yanglqangela.github.io/yanglqangela/#focus=dosh"><picture><source media="(max-width: 600px)" srcset="./assets/card-dosh-mobile.png"><img src="./assets/card-dosh.png" width="40%" alt="DO&amp;SH · Manage two brands and buyer inquiries in one CMS. Next.js and TypeScript."></picture></a><br>
   <a href="https://yanglqangela.github.io/job-radar/#/project/cpi"><picture><source media="(max-width: 600px)" srcset="./assets/card-tokenstock-mobile.png"><img src="./assets/card-tokenstock.png" width="41%" alt="TokenStock · Trace claims in AI research briefs to web evidence. React and web search."></picture></a>
   <a href="https://yanglqangela.github.io/yanglqangela/#focus=asset"><picture><source media="(max-width: 600px)" srcset="./assets/card-compute-mobile.png"><img src="./assets/card-compute.png" width="57%" alt="Compute Assets · Track server capacity and leases. Vue, ECharts and FastAPI."></picture></a><br>
   <a href="https://yanglqangela.github.io/job-radar/#/project/lq-agent"><picture><source media="(max-width: 600px)" srcset="./assets/card-offerpilot-mobile.png"><img src="./assets/card-offerpilot.png" width="52%" alt="OfferPilot · Match jobs, tailor a résumé and prepare for interviews. Spring Boot and LangGraph."></picture></a>
@@ -26,6 +26,7 @@
 
 <p align="center">
   <a href="https://yanglqangela.github.io/yanglqangela/"><strong>3D Atlas</strong></a> &nbsp; · &nbsp;
+  <a href="https://yanglqangela.github.io/yanglqangela/#group=lab">Lab</a> &nbsp; · &nbsp;
   <a href="https://yanglqangela.github.io/job-radar/"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
   <a href="https://github.com/yanglqangela?tab=repositories&amp;type=source">Repositories</a>
 </p>
@@ -36,7 +37,7 @@
 | Project | What people can do | Core technologies |
 | :--- | :--- | :--- |
 | [OfferPilot](https://yanglqangela.github.io/yanglqangela/#focus=offer) | Tailor a résumé to a job, track the application and revisit interview notes. | Spring Boot, FastAPI, LangGraph |
-| [DO&SH](https://yanglqangela.github.io/yanglqangela/#focus=dosh) | Publish catalogs for two brands and manage buyer inquiries in one place. | Next.js, TypeScript, nginx |
+| [DO&SH](https://yanglqangela.github.io/job-radar/#/project/dosh-global) | Publish catalogs for two brands and manage buyer inquiries in one place. | Next.js, TypeScript, nginx |
 | [Compute Assets](https://yanglqangela.github.io/yanglqangela/#focus=asset) | Track servers from purchase to repair and review available capacity by month. | Vue, FastAPI, Apache ECharts |
 | [TokenStock](https://yanglqangela.github.io/yanglqangela/#focus=research) | Trace claims in a company research report back to the evidence collected for it. | React, TypeScript, Vite |
 | [DocQA](https://github.com/yanglqangela/kb-agent) | Follow the agent’s tool calls and check the sources it cites. | Python, LangGraph, SQLite |

@@ -12,6 +12,7 @@ import {
 import { tr, modes, tags, initial, normalize, search, graphFor } from './model.js'
 import { icon } from './icons.js'
 import { loadUpdates } from './live.js'
+import { discover, registerProjects } from './discovery.js'
 import { makeView } from './view.js'
 const $ = (id) => document.getElementById(id)
 const total = contributions.reduce((sum, p) => sum + p.requests.length, 0)
@@ -35,6 +36,10 @@ function ext(href, label, cls = '') {
 }
 function read() {
   const params = new URLSearchParams(location.hash.slice(1))
+  if (!params.get('focus') && tags.includes(params.get('group'))) {
+    const first = projects.find((p) => p.group === params.get('group'))
+    if (first) params.set('focus', first.id)
+  }
   const lang = params.get('lang') || navigator.language
   locale = lang.toLowerCase().startsWith('zh') ? 'zh' : 'en'
   state = normalize(Object.fromEntries(params))
@@ -77,7 +82,10 @@ function setMode(mode) {
 }
 function groupButton(g) {
   const active = state.group === g
-  return `<button data-group="${g}" aria-pressed="${active}" style="--ink:${groups[g]?.color || '#f2f6ff'}">${g === 'all' ? t('全部|All') : '<i></i>' + t(groups[g].name)}</button>`
+  const label = g === 'all' ? t('全部|All') : t(groups[g].name)
+  const short = { ai: 'AI', work: '企业|Work', life: '教育生活|Life', discovered: '新作|New' }
+  const text = short[g] ? `<span>${label}</span><span class="short">${t(short[g])}</span>` : label
+  return `<button data-group="${g}" aria-label="${label}" aria-pressed="${active}" style="--ink:${groups[g]?.color || '#f2f6ff'}">${g === 'all' ? '' : '<i></i>'}${text}</button>`
 }
 function controls() {
   const hints = has3D
@@ -153,9 +161,10 @@ function projectChips(n) {
   return n.tech.map((id) => `<button data-node="${id}">${t(byId.get(id).title)}</button>`).join('')
 }
 async function refreshProjects() {
-  const result = await loadUpdates(projects)
+  const curated = projects.filter((p) => !p.evidence)
+  const result = await loadUpdates(curated)
   const changed = new Set()
-  for (const p of projects) {
+  for (const p of curated) {
     const info = result.get(p.id)
     liveProjects.set(p.id, info)
     if (info.tech.join() === p.tech.join()) continue
@@ -180,10 +189,57 @@ async function refreshProjects() {
   } else if (state.mode === 'stack' && changed.has(n.id)) updateMap()
 }
 
+let discovery
+const repoStatus = document.createElement('div')
+repoStatus.id = 'repoStatus'
+$('finder').append(repoStatus)
+async function refreshRepositories(curatedReady) {
+  let storage
+  try {
+    storage = window.localStorage
+  } catch {
+    /* Disabled in some privacy modes. */
+  }
+  discovery = await discover(fetch, storage)
+  if (discovery.dosh) {
+    await curatedReady
+    const project = byId.get('dosh')
+    project.repo = discovery.dosh.url
+    project.stage = '关联公开仓库|Public repository'
+    project.tech = [...new Set([...project.tech, ...discovery.dosh.tools])]
+  }
+  const added = registerProjects(discovery.matches)
+  if (added.length || discovery.dosh) {
+    const params = new URLSearchParams(location.hash.slice(1))
+    const focus = params.get('focus')
+    if (
+      (focus && focus !== state.focus && byId.has(focus)) ||
+      (!focus && added.some((p) => p.group === params.get('group')))
+    )
+      read()
+    else if (state.mode !== 'open') {
+      const n = byId.get(state.focus)
+      renderHeading(n)
+      renderLegend()
+      if (n.kind === 'tech' || (n.id === 'dosh' && discovery.dosh)) renderPanel(n)
+      else $('inspector').querySelector('.sectionBar code').textContent = itemCount(n)
+      updateMap()
+    }
+  }
+  if ($('finder').open) matches()
+}
+function siblings(n) {
+  if (n.kind === 'project')
+    return state.group === 'all' ? projects : projects.filter((p) => p.group === state.group)
+  return n.kind === 'tech' ? tech : contributions
+}
+function itemCount(n) {
+  const list = siblings(n)
+  return String(list.indexOf(n) + 1).padStart(2, '0') + ' / ' + list.length
+}
 function renderPanel(n) {
   const project = n.kind === 'project'
-  const list = project ? projects : n.kind === 'tech' ? tech : contributions
-  const counter = String(list.indexOf(n) + 1).padStart(2, '0') + ' / ' + list.length
+  const counter = itemCount(n)
   const unit = t(
     project ? '项目档案|Project' : n.kind === 'tech' ? '技术节点|Technology' : '贡献记录|Contribution',
   )
@@ -192,16 +248,29 @@ function renderPanel(n) {
   let contents = ''
   if (project) {
     const rel = related(n.id)
+    if (n.evidence) {
+      for (const other of projects.filter((p) => !p.evidence)) {
+        const shared = n.tech.filter((id) => other.tech.includes(id))
+        if (shared.length)
+          rel.push({ project: other, shared, label: shared.map((id) => t(byId.get(id).title)).join(' · ') })
+      }
+      rel.sort((a, b) => b.shared.length - a.shared.length)
+      rel.splice(3)
+    }
     const toStack = state.mode === 'map'
-    contents = `<p class="desc">${t(n.problem)}</p>
+    const intro = n.evidence
+      ? `<p class="desc"></p>
+      ${n.evidence.length ? '<h3>' + t('收录依据|Repository evidence') + '</h3><p>' + n.evidence.map(t).join(' · ') + '</p>' : ''}`
+      : `<p class="desc">${t(n.problem)}</p>
       <div class="flow">${n.flow.map((x) => '<span>' + t(x) + '</span>').join(icon('right', 13))}</div>
-      <h3>${t('实现方式|How it works')}</h3><p>${t(n.decision)}</p>
+      <h3>${t('实现方式|How it works')}</h3><p>${t(n.decision)}</p>`
+    contents = `${intro}
       <h3 class="withAction">${t('技术栈|Technologies')}<button data-mode="${toStack ? 'stack' : 'map'}">${t(toStack ? '展开关系|Explore stack' : '返回全景|View map')} ${icon('right', 13)}</button></h3>
       <div class="chips">${projectChips(n)}</div>
-      <details class="liveSources"><summary>${t('正在读取公开资料…|Loading public sources…')}</summary><div></div></details>
+      ${n.evidence ? '' : `<details class="liveSources"><summary>${t('正在读取公开资料…|Loading public sources…')}</summary><div></div></details>`}
       ${sourceLinks(n)}
       ${n.id === 'asset' ? selector(byId.get('oss-echarts'), '查看 ECharts 贡献|See ECharts contribution') : ''}
-      ${rel.length ? '<h3>' + t('相关项目|Shared work') + '</h3>' + rel.map((x) => selector(x.project, x.label)).join('') : ''}`
+      ${rel.length ? '<h3>' + t(n.evidence ? '相同技术的项目|Shared technologies' : '相关项目|Shared work') + '</h3>' + rel.map((x) => selector(x.project, x.label)).join('') : ''}`
   } else if (n.kind === 'tech') {
     const used = projectsUsing(n.id)
     contents = `<p class="desc">${t(n.problem)}</p>
@@ -227,7 +296,8 @@ function renderPanel(n) {
     title +
     contents +
     `<footer>${ext(portfolio, t('作品集|Portfolio'))}${ext(owner + 'yanglqangela/tree/main/atlas', t('图谱源码|Map source'))}${ext('https://github.com/vasturiano/3d-force-graph', '3d-force-graph')}</footer>`
-  if (project) showSources(n, pane)
+  if (n.evidence) pane.querySelector('.desc').textContent = n.summary || t(n.problem)
+  else if (project) showSources(n, pane)
   pane.scrollTop = 0
 }
 function updateMap() {
@@ -251,6 +321,15 @@ function renderHeading(n) {
   document.title = heading + ' · yanglqangela'
   $('heading').innerHTML = `<h1>${heading}</h1><p>${subtitle}</p>`
 }
+function renderLegend() {
+  const visible = tags.filter((group) => projects.some((p) => p.group === group))
+  $('legend').classList.toggle('extended', visible.length > 3)
+  $('legend').innerHTML =
+    state.mode === 'map'
+      ? ['all', ...visible].map(groupButton).join('') +
+        `<button data-mode="stack" class="legendTool" style="--ink:${groups.tech.color}"><i></i>${t('技术|Tools')}</button>`
+      : `<button data-action="home">${icon('left', 16)}${t('返回全景|All projects')}</button>`
+}
 function render() {
   document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en'
   const n = byId.get(state.focus)
@@ -265,11 +344,7 @@ function render() {
     icon('search', 16) + `<span>${t('搜索项目或技术|Find a project or tool')}</span><kbd>/</kbd>`
   $('search').setAttribute('aria-label', t('搜索项目或技术|Search projects or tools'))
   $('lang').textContent = locale === 'zh' ? 'EN' : '中文'
-  $('legend').innerHTML =
-    state.mode === 'map'
-      ? ['all', ...tags].map(groupButton).join('') +
-        `<button data-mode="stack" class="legendTool" style="--ink:${groups.tech.color}"><i></i>${t('技术|Tools')}</button>`
-      : `<button data-action="home">${icon('left', 16)}${t('返回全景|All projects')}</button>`
+  renderLegend()
   $('query').placeholder = t(
     '输入项目名、技术、业务或 PR 编号|Project, technology, business area or PR number',
   )
@@ -297,7 +372,7 @@ document.addEventListener('click', (e) => {
     go({ focus, group, mode: 'map' })
   } else if (step) {
     const current = byId.get(state.focus)
-    const list = current.kind === 'project' ? projects : current.kind === 'tech' ? tech : contributions
+    const list = siblings(current)
     const next = list[(list.indexOf(current) + Number(step) + list.length) % list.length]
     select(next.id)
   } else if (action === 'expand' || action === 'shrink') expandMap(!expanded)
@@ -318,6 +393,18 @@ document.addEventListener('click', (e) => {
 })
 function matches() {
   const list = search($('query').value)
+  $('repoStatus').textContent = !discovery
+    ? t('正在检查公开仓库…|Checking public repositories…')
+    : !discovery.available
+      ? t('暂时无法读取仓库，已显示内置项目|Repository list unavailable. Showing built-in projects.')
+      : t('自动收录|Discovered') +
+        ' · ' +
+        projects.filter((p) => p.group === 'discovered').length +
+        '   /   ' +
+        t('实验室|Lab') +
+        ' · ' +
+        projects.filter((p) => p.group === 'lab').length +
+        (discovery.partial ? t('（部分待核实）| (partial)') : '')
   $('results').innerHTML =
     list
       .map((n) => selector(n, n.kind === 'oss' ? n.requests.map((p) => '#' + p.number).join(' · ') : ''))
@@ -358,7 +445,7 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('hashchange', read)
 read()
 view.start()
-refreshProjects()
+refreshRepositories(refreshProjects())
 let resizeTimer
 new ResizeObserver(() => {
   clearTimeout(resizeTimer)

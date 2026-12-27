@@ -22,18 +22,20 @@ export function normalize(state) {
 export function search(q) {
   const parts = q.toLowerCase().trim().split(/\s+/)
   return all
-    .filter((n) =>
-      parts.every((k) =>
-        [
-          n.id,
-          n.title,
-          n.category,
-          groups[n.group].name,
-          n.repo,
-          ...(n.tech?.map((id) => byId.get(id).title) ?? []),
-          ...(n.requests?.map((r) => '#' + r.number + ' ' + r.label) ?? []),
-        ].some((f) => f && f.toLowerCase().includes(k)),
-      ),
+    .filter(
+      (n) =>
+        (n.kind !== 'tech' || projectsUsing(n.id).length > 0) &&
+        parts.every((k) =>
+          [
+            n.id,
+            n.title,
+            n.category,
+            groups[n.group].name,
+            n.repo,
+            ...(n.tech?.map((id) => byId.get(id).title) ?? []),
+            ...(n.requests?.map((r) => '#' + r.number + ' ' + r.label) ?? []),
+          ].some((f) => f && f.toLowerCase().includes(k)),
+        ),
     )
     .sort(
       (a, b) =>
@@ -125,7 +127,7 @@ export function graphFor(view, compact = false) {
   } else {
     for (const n of [...projects, ...tech]) {
       const pos = compact ? mobilePos[n.id] : n.pos
-      if (pos) add(n, pos)
+      if (pos && (n.kind !== 'tech' || projectsUsing(n.id).length)) add(n, pos)
     }
     for (const p of projects)
       for (const id of p.tech) {

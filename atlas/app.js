@@ -11,6 +11,7 @@ import {
 } from './data.js'
 import { tr, modes, tags, initial, normalize, search, graphFor } from './model.js'
 import { icon } from './icons.js'
+import { loadUpdates } from './live.js'
 import { makeView } from './view.js'
 const $ = (id) => document.getElementById(id)
 const total = contributions.reduce((sum, p) => sum + p.requests.length, 0)
@@ -68,7 +69,8 @@ function setMode(mode) {
   const n = byId.get(state.focus)
   let focus = n.id
   if (mode === 'map' && n.kind !== 'project')
-    focus = n.kind === 'tech' ? projectsUsing(n.id)[0].id : n.id === 'oss-echarts' ? 'asset' : 'docqa'
+    focus =
+      n.kind === 'tech' ? (projectsUsing(n.id)[0]?.id ?? 'docqa') : n.id === 'oss-echarts' ? 'asset' : 'docqa'
   if (mode === 'stack' && n.kind === 'oss') focus = n.id === 'oss-echarts' ? 'echarts' : 'docqa'
   if (mode === 'open') focus = n.id === 'echarts' || n.id === 'asset' ? 'oss-echarts' : contributions[0].id
   go({ mode, focus })
@@ -112,6 +114,72 @@ function sourceLinks(n) {
 function selector(n, sub = '') {
   return `<button class="row" data-node="${n.id}" style="--tone:${groups[n.group].color}"><span class="badge">${icon(n.icon || 'code', 17)}</span><span><b>${t(n.title)}</b><small>${t(sub || n.category || groups[n.group].name)}</small></span>${icon('right', 14)}</button>`
 }
+const liveProjects = new Map()
+
+// Only text nodes receive content from remote files. Link destinations and
+// technology IDs come from the local catalog.
+function showSources(project, panel) {
+  const details = panel.querySelector('.liveSources')
+  const update = liveProjects.get(project.id)
+  if (!details || !update) return
+  const summary = update[locale]
+  if (summary) panel.querySelector('.desc').textContent = summary
+  const count = update.sources.filter((s) => s.ok).length
+  const title =
+    count === 0
+      ? t('使用内置资料|Using built-in data')
+      : count === update.sources.length
+        ? t('已读取公开资料|Public sources loaded')
+        : t('部分资料使用内置版本|Some sources unavailable')
+  details.dataset.status = count === 0 ? 'fallback' : count === update.sources.length ? 'loaded' : 'partial'
+  details.querySelector('summary').textContent = title + ' · ' + count + '/' + update.sources.length
+  const list = details.querySelector('div')
+  list.replaceChildren()
+  if (locale === 'zh' && update.role) {
+    const role = document.createElement('p')
+    role.textContent = update.role
+    list.append(role)
+  }
+  for (const source of update.sources) {
+    const a = document.createElement('a')
+    a.href = source.url
+    a.target = '_blank'
+    a.rel = 'noopener noreferrer'
+    a.textContent = (source.ok ? '✓ ' : t('未读取 · |Unavailable · ')) + source.label + ' ↗'
+    list.append(a)
+  }
+}
+function projectChips(n) {
+  return n.tech.map((id) => `<button data-node="${id}">${t(byId.get(id).title)}</button>`).join('')
+}
+async function refreshProjects() {
+  const result = await loadUpdates(projects)
+  const changed = new Set()
+  for (const p of projects) {
+    const info = result.get(p.id)
+    liveProjects.set(p.id, info)
+    if (info.tech.join() === p.tech.join()) continue
+    changed.add(p.id)
+    for (const id of [...info.tech, ...p.tech])
+      if (p.tech.includes(id) !== info.tech.includes(id)) changed.add(id)
+    p.tech = info.tech
+  }
+  const n = byId.get(state.focus)
+  if (n.kind === 'project') {
+    const panel = $('inspector')
+    showSources(n, panel)
+    if (changed.has(n.id)) panel.querySelector('.chips').innerHTML = projectChips(n)
+  }
+  if (!changed.size) return
+  if (n.kind === 'tech' && changed.has(n.id)) renderPanel(n)
+  if ($('finder').open) matches()
+  if (state.mode === 'map') {
+    renderHeading(n)
+    if (state.group !== 'all' || [...changed].some((id) => byId.get(id).kind === 'tech' && byId.get(id).pos))
+      updateMap()
+  } else if (state.mode === 'stack' && changed.has(n.id)) updateMap()
+}
+
 function renderPanel(n) {
   const project = n.kind === 'project'
   const list = project ? projects : n.kind === 'tech' ? tech : contributions
@@ -129,7 +197,8 @@ function renderPanel(n) {
       <div class="flow">${n.flow.map((x) => '<span>' + t(x) + '</span>').join(icon('right', 13))}</div>
       <h3>${t('实现方式|How it works')}</h3><p>${t(n.decision)}</p>
       <h3 class="withAction">${t('技术栈|Technologies')}<button data-mode="${toStack ? 'stack' : 'map'}">${t(toStack ? '展开关系|Explore stack' : '返回全景|View map')} ${icon('right', 13)}</button></h3>
-      <div class="chips">${n.tech.map((id) => `<button data-node="${id}">${t(byId.get(id).title)}</button>`).join('')}</div>
+      <div class="chips">${projectChips(n)}</div>
+      <details class="liveSources"><summary>${t('正在读取公开资料…|Loading public sources…')}</summary><div></div></details>
       ${sourceLinks(n)}
       ${n.id === 'asset' ? selector(byId.get('oss-echarts'), '查看 ECharts 贡献|See ECharts contribution') : ''}
       ${rel.length ? '<h3>' + t('相关项目|Shared work') + '</h3>' + rel.map((x) => selector(x.project, x.label)).join('') : ''}`
@@ -158,14 +227,13 @@ function renderPanel(n) {
     title +
     contents +
     `<footer>${ext(portfolio, t('作品集|Portfolio'))}${ext(owner + 'yanglqangela/tree/main/atlas', t('图谱源码|Map source'))}${ext('https://github.com/vasturiano/3d-force-graph', '3d-force-graph')}</footer>`
+  if (project) showSources(n, pane)
   pane.scrollTop = 0
 }
 function updateMap() {
   view.update(graphFor(state, view.small()), locale)
 }
-function render() {
-  document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en'
-  const n = byId.get(state.focus)
+function renderHeading(n) {
   const stack = state.mode === 'stack'
   const oss = state.mode === 'open'
   const count =
@@ -182,6 +250,11 @@ function render() {
   const heading = oss ? t('开源贡献|Open source') : stack ? t(n.title) : t('项目星图|Project atlas')
   document.title = heading + ' · yanglqangela'
   $('heading').innerHTML = `<h1>${heading}</h1><p>${subtitle}</p>`
+}
+function render() {
+  document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en'
+  const n = byId.get(state.focus)
+  renderHeading(n)
   $('modes').innerHTML = modes
     .map(
       (m) =>
@@ -285,6 +358,7 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('hashchange', read)
 read()
 view.start()
+refreshProjects()
 let resizeTimer
 new ResizeObserver(() => {
   clearTimeout(resizeTimer)

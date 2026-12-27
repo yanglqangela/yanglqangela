@@ -29,6 +29,22 @@ npm run preview
 
 Open [the local preview](http://127.0.0.1:4176/). Build output goes to `dist/`. The `gh-pages` branch contains the published files and their third-party license notices.
 
-## Updating the data
+## Automatic refresh
 
-Edit `data.js` to update projects, technologies, shared use cases and contribution links. Labels use a Chinese and English pair separated by `|`. Keep business descriptions grounded in public evidence. The profile and the map share the same upstream PR links, which the tests compare.
+The site renders the bundled graph immediately. On each visit it reads seven files from public `main` branches using ordinary HTTPS GET requests. No scheduled job, user token or custom GitHub Actions workflow is needed. The browser and GitHub can cache these files for several minutes. Expand **Public sources** below the technology chips to see which files loaded.
+
+| Source | Content used by the atlas |
+| --- | --- |
+| [job-radar/content/portfolio.json](https://github.com/yanglqangela/job-radar/blob/main/content/portfolio.json) | Each selected project's `slug`, Chinese `pitch`, optional `pitchEn`, `role` and `stack`. The built-in English description stays in use when no translation is supplied. |
+| [kb-agent/requirements.txt](https://github.com/yanglqangela/kb-agent/blob/main/requirements.txt) | DocQA Python requirements |
+| [agent/agent/requirements.txt](https://github.com/yanglqangela/agent/blob/main/agent/requirements.txt) and [agent/backend/pom.xml](https://github.com/yanglqangela/agent/blob/main/backend/pom.xml) | OfferPilot Python requirements and Java artifacts |
+| [job-radar/requirements.txt](https://github.com/yanglqangela/job-radar/blob/main/requirements.txt) and [web/package.json](https://github.com/yanglqangela/job-radar/blob/main/web/package.json) | Job Radar Python, frontend and development dependencies |
+| [pawlog/manifest.webmanifest](https://github.com/yanglqangela/pawlog/blob/main/manifest.webmanifest) | PawLog description |
+
+Only recognized technologies can create links. When all sources for a project load, the graph combines current declarations with hand-verified details such as the local BM25 index. If a source fails validation or times out, the graph preserves the bundled links and adds any verified matches. A complete outage leaves the built-in graph available. Open a fresh page to check again.
+
+## Editorial changes
+
+Select new projects and tools in `data.js`, map their sources in `live.js`, and check desktop and mobile positions in `model.js`. New repositories, shared business relationships, featured profile images and PR selections stay curated. The evidence links in the bundled data point to specific revisions so a visitor can still inspect the original examples. Labels in the bundled catalog use a Chinese and English pair separated by `|`. The tests compare the profile and the atlas contribution links.
+
+Build and publish the app to `gh-pages` after changing its code or catalog. Editing the public input files above requires no atlas build.

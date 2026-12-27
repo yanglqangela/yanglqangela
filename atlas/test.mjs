@@ -1,3 +1,4 @@
+import { loadUpdates } from './live.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
@@ -179,4 +180,160 @@ test('custom 3D routes become visible on the first valid update and follow their
   assert.equal(uniforms.startPos.value.x, 88)
   obj.geometry.dispose()
   obj.material.dispose()
+})
+
+const mockPortfolio = (...projects) => JSON.stringify({ schemaVersion: 1, projects })
+const selected = (...ids) => ids.map((id) => byId.get(id))
+test('one request per public file, no credentials and no derived URLs', async () => {
+  const seen = new Set()
+  const options = []
+  const results = await loadUpdates(projects, async (url, opts) => {
+    seen.add(url)
+    options.push(opts)
+    throw Error('offline')
+  })
+  assert.equal(seen.size, 7)
+  assert.equal(seen.size, options.length)
+  for (const url of seen)
+    assert.match(url, /^https:\/\/raw\.githubusercontent\.com\/yanglqangela\/[\w-]+\/main\//)
+  for (const opts of options) {
+    assert.equal(opts.credentials, 'omit')
+    assert.equal(opts.redirect, 'error')
+    assert.equal(opts.referrerPolicy, 'no-referrer')
+    assert.equal(opts.headers, undefined)
+  }
+  for (const p of projects) {
+    assert.deepEqual(results.get(p.id).tech, p.tech)
+    assert.ok(results.get(p.id).sources.every((s) => !s.ok))
+  }
+})
+test('live summary and known technology edges follow the public source in both directions', async () => {
+  const [project] = selected('dosh')
+  const fallback = project.tech
+  const pitch = '跨品牌线索管理'
+  const mock = async () =>
+    new Response(
+      mockPortfolio({
+        slug: 'dosh-global',
+        pitch,
+        pitchEn: 'Buyer inquiries',
+        stack: ['Redis', 'Vue 3', 'vue', 'Fake toolkit'],
+        links: [{ url: 'https://example.org' }],
+      }),
+    )
+  const result = (await loadUpdates([project], mock)).get(project.id)
+  assert.equal(result.zh, pitch)
+  assert.equal(result.en, 'Buyer inquiries')
+  assert.deepEqual(result.tech, ['redis', 'vue'])
+  assert.ok(result.sources.every((s) => s.url.startsWith('https://github.com/yanglqangela/')))
+  try {
+    project.tech = result.tech
+    assert.ok(graphFor({ mode: 'stack', focus: 'redis' }).links.some((x) => x.source === 'dosh'))
+    assert.ok(!graphFor({ mode: 'map', focus: 'dosh' }).nodes.some((x) => x.id === 'nginx'))
+    assert.ok(search('redis').includes(project))
+    assert.ok(!search('next.js').includes(project))
+  } finally {
+    project.tech = fallback
+  }
+})
+test('requirements, package dependencies and a public project record contribute separate evidence', async () => {
+  const [project] = selected('radar')
+  const result = (
+    await loadUpdates([project], async (url) => {
+      if (url.endsWith('portfolio.json'))
+        return new Response(
+          mockPortfolio({ slug: 'job-radar', pitch: '岗位匹配', stack: ['React', 'Python'] }),
+        )
+      if (url.endsWith('requirements.txt'))
+        return new Response('sqlalchemy[asyncio]==2.0\n# pypdf\nTavily-Python>=0.5')
+      return new Response(
+        JSON.stringify({
+          dependencies: { react: '18', echarts: '6' },
+          devDependencies: { typescript: '5', vite: '6' },
+        }),
+      )
+    })
+  ).get('radar')
+  assert.equal(result.sources.length, 3)
+  assert.deepEqual(
+    new Set(result.tech),
+    new Set(['react', 'python', 'ts', 'echarts', 'vite', 'bm25', 'sqlalchemy', 'tavily']),
+  )
+  assert.equal(result.tech.length, 8)
+})
+test('a missing, malformed or oversized source preserves existing links while other files can update', async () => {
+  const [project] = selected('offer')
+  for (const failed of [
+    () => new Response('forbidden', { status: 403 }),
+    () => new Response('{'),
+    () => new Response('x'.repeat(262145)),
+    () => new Response('{"schemaVersion":2,"projects":[]}'),
+  ]) {
+    const result = (
+      await loadUpdates([project], async (url) => {
+        if (url.endsWith('portfolio.json')) return failed()
+        if (url.endsWith('pom.xml'))
+          return new Response(
+            '<project><artifactId>spring-boot-starter-web</artifactId><!-- <artifactId>redis</artifactId> --></project>',
+          )
+        return new Response('pypdf>=5\nFastAPI')
+      })
+    ).get('offer')
+    assert.deepEqual(result.tech, [...project.tech, 'pypdf'])
+    assert.deepEqual(
+      result.sources.map((s) => s.ok),
+      [false, true, true],
+    )
+    assert.equal(result.zh, undefined)
+  }
+})
+test('ambiguous or incompatible project records cannot replace curated content', async () => {
+  const item = { slug: 'skillshub', pitch: '技能管理', stack: ['Vue 3'] }
+  for (const data of [
+    mockPortfolio(item, item),
+    mockPortfolio({ ...item, stack: [null] }),
+    mockPortfolio({ ...item, slug: 'unknown' }),
+    mockPortfolio({ ...item, pitch: 'x'.repeat(341) }),
+  ]) {
+    const [project] = selected('skills')
+    const result = (await loadUpdates([project], async () => new Response(data))).get('skills')
+    assert.deepEqual(result.tech, project.tech)
+    assert.equal(result.zh, undefined)
+  }
+})
+test('home page provides a balanced pair of real links and two image sizes per row', async () => {
+  const md = await readFile('../README.md', 'utf8')
+  const rows = md
+    .split('<p align="center">')
+    .find((row) => row.includes('card-docqa'))
+    .split('</p>')[0]
+    .split('<br>')
+  assert.equal(rows.length, 3)
+  for (const row of rows) {
+    const cards = [
+      ...row.matchAll(
+        /<a href="(https:\/\/[^"]+)"><picture><source media="\(max-width: 600px\)" srcset="\.\/assets\/card-([\w-]+)-mobile.png"><img src="\.\/assets\/card-\2.png" width="(\d+)%" alt="[^"]+">/g,
+      ),
+    ]
+    assert.equal(cards.length, 2)
+    assert.equal(
+      cards.reduce((t, v) => t + Number(v[3]), 0),
+      98,
+    )
+    for (const [, url, name, width] of cards) {
+      assert.ok(
+        projects.some(
+          (p) =>
+            p.repo === url ||
+            p.sources.some((s) => s.url === url) ||
+            url === 'https://yanglqangela.github.io/yanglqangela/#focus=' + p.id,
+        ),
+      )
+      for (const mobile of [false, true]) {
+        const png = await readFile('../assets/card-' + name + (mobile ? '-mobile' : '') + '.png')
+        assert.equal(png.readUInt32BE(16), Number(width) * (mobile ? 12 : 24))
+        assert.equal(png.readUInt32BE(20), mobile ? 436 : 396)
+      }
+    }
+  }
 })

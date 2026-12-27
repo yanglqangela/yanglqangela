@@ -10,6 +10,9 @@ import { tr, initial, normalize, search, graphFor } from './model.js'
 import { table, pixel, ranked, stars, totals, statusOf, matches, statusLine, filters } from './ledger.js'
 import { projectSnapshot, projectStatus } from './pr-status.js'
 import progress from './progress.json' with { type: 'json' }
+import { visibleProjects, catalog } from './pr-catalog.js'
+import { publicStates } from './pr-live.js'
+import { sprite } from './pixels.js'
 
 test('unique IDs, valid references, no orphaned tools', () => {
   assert.equal(all.length, byId.size)
@@ -86,7 +89,9 @@ test('public PR snapshots omit monitor details and never publish unknown records
   const closed = sync({ ...row, state: 'CLOSED' }, sample, '2026-12-26')
   assert.equal(closed.asOf, '2026-12-26')
   assert.equal(closed.starsAsOf, '2026-12-25')
-  assert.deepEqual(closed.requests[url], { state: 'closed' })
+  assert.deepEqual(closed.requests, {})
+  assert.deepEqual(visibleProjects(closed.requests, [project]), [])
+  assert.deepEqual(sync(row, closed, '2026-12-27').requests, sample.requests)
   assert.deepEqual(projectStatus(url, { ...row, state: 'CLOSED', mergedAt: '2026-12-26T10:00:00Z' }), {
     state: 'merged',
   })
@@ -118,12 +123,23 @@ test('check outcomes and review requirements stay independent from the merge sta
   })
   assert.equal(status(['failure', 'skipped']).ci, 'failed')
   assert.equal(status(['success']).ci, 'passed')
+  assert.equal(
+    status([], {
+      workflows: [
+        { name: 'CI', created_at: '2026-12-27T08:47:06Z', conclusion: 'success' },
+        { name: 'CI', created_at: '2026-12-27T08:12:02Z', conclusion: 'skipped' },
+      ],
+      checks: [{ state: 'SKIPPED', name: 'old tests' }],
+    }).ci,
+    'ciPassed',
+  )
   assert.equal(status([], { requiredChecksMissing: ['test'] }).ci, 'missing')
   assert.equal(status(['success'], { milestone: { title: '<script>' } }).milestone, undefined)
 })
 test('filters count each PR once and show the same public links in both languages', () => {
   const prs = contributions.flatMap((p) => p.requests)
-  assert.equal(totals.all, totals.open + totals.draft + totals.closed + totals.merged)
+  assert.equal(totals.all, totals.open + totals.draft + totals.merged)
+  assert.ok(!filters.includes('closed'))
   assert.equal(totals.waiting, prs.filter((r) => statusOf(r).waiting > 0).length)
   for (const lang of ['en', 'zh']) {
     const t = (s) => tr(s, lang)
@@ -137,25 +153,87 @@ test('filters count each PR once and show the same public links in both language
     }
   }
 })
+test('only verified public state changes affect the snapshot and reopening restores a project', async () => {
+  const source = catalog.slice(0, 2)
+  const [a, b, c, d] = source.flatMap((p) => p.requests)
+  const previous = {
+    asOf: '2026-12-26',
+    requests: {
+      [a.url]: { state: 'open', waiting: 2 },
+      [b.url]: { state: 'draft' },
+      [c.url]: { state: 'open' },
+      [d.url]: { state: 'open' },
+    },
+  }
+  const row = ({ url, number }, state = 'open', merged_at = null) => ({
+    html_url: url,
+    number,
+    user: { login: 'yanglqangela', id: 162299059 },
+    pull_request: { html_url: url, merged_at },
+    state,
+    draft: false,
+  })
+  const read = (current, items) =>
+    publicStates(
+      current,
+      async () => ({ ok: true, json: async () => ({ items }) }),
+      new Date('2026-12-27'),
+      source,
+    )
+  const closed = await read(previous, [
+    row(a, 'closed'),
+    row(b),
+    row(c, 'closed', '2026-12-27T07:10:00Z'),
+    row(d, 'closed'),
+  ])
+  assert.deepEqual(closed.requests, { [b.url]: { state: 'open' }, [c.url]: { state: 'merged' } })
+  assert.deepEqual(
+    visibleProjects(closed.requests, source).map((p) => p.requests),
+    [[b, c]],
+  )
+  const reopened = await read(closed, [row(d)])
+  assert.equal(visibleProjects(reopened.requests, source).length, 2)
+  assert.equal(reopened.requests[c.url].state, 'merged')
+  assert.equal(await read(previous, [row(a), { ...row(d, 'closed'), user: { login: 'other' } }]), previous)
+  await assert.rejects(read(previous, [{ ...row(a), pull_request: {} }]))
+  await assert.rejects(publicStates(previous, async () => ({ ok: false })))
+  assert.equal(previous.requests[a.url].waiting, 2)
+})
+test('project cards, index icons and the public contribution list are consistent', async () => {
+  const md = await readFile('../README.md', 'utf8')
+  assert.equal((md.match(/<img src="\.\/assets\/card-/g) || []).length, projects.length)
+  assert.equal((md.match(/srcset="\.\/assets\/card-[\w-]+-mobile\.png"/g) || []).length, projects.length)
+  assert.equal(new Set(projects.map((p) => sprite(p.id))).size, projects.length)
+  for (const p of projects) assert.ok(md.includes('assets/oss/' + p.id + '.svg'))
+  assert.match(sprite('repo-new-example'), /crispEdges/)
+  assert.doesNotMatch(md, /status=closed|state-closed|\d+ closed/)
+  for (const p of catalog) {
+    const shown = contributions.find((x) => x.id === p.id)
+    assert.equal(byId.has(p.id), !!shown)
+    for (const r of p.requests) assert.equal(md.includes('"' + r.url + '"'), !!progress.requests[r.url])
+  }
+})
 test('untrusted hash parameters normalize to known graph nodes', () => {
   for (const s of [{}, { focus: '__proto__' }, { mode: 'open', focus: '<script>' }])
     assert.deepEqual(normalize(s), initial)
   assert.equal(normalize({ focus: 'fastapi', mode: 'open' }).mode, 'stack')
-  assert.equal(normalize({ focus: 'oss-echarts', mode: 'stack' }).mode, 'open')
+  if (byId.has('oss-echarts')) assert.equal(normalize({ focus: 'oss-echarts', mode: 'stack' }).mode, 'open')
   assert.equal(normalize({ focus: 'radar', group: 'life' }).group, 'all')
 })
-test('the contribution table groups actual PRs in descending star order and keeps personal merges separate', async () => {
+test('the contribution table prioritizes upstream merges, then stars, and keeps personal merges separate', async () => {
   const md = await readFile('../README.md', 'utf8')
   const tableMd = md.split('<!-- upstream-projects -->')[1].split('<!-- /upstream-projects -->')[0]
   const widget = table((s) => tr(s, 'zh'), pixel, 'oss-echarts')
-  const totals = ranked.map((n) => Number(stars(n).replaceAll(',', '')))
-  assert.ok(totals.every(Number.isSafeInteger))
+  const order = ranked.map((n) => [
+    Number(n.requests.some((r) => statusOf(r).state === 'merged')),
+    Number(stars(n).replaceAll(',', '')),
+  ])
+  assert.ok(order.every(([, n]) => Number.isSafeInteger(n)))
   assert.deepEqual(
-    totals,
-    [...totals].sort((a, b) => b - a),
+    order,
+    [...order].sort(([a, x], [b, y]) => b - a || y - x),
   )
-  assert.equal((widget.match(/<details open>/g) || []).length, 1)
-  assert.ok(widget.includes('<a href="https://github.com/apache/echarts/pull/22084"'))
+  assert.equal((widget.match(/<details open>/g) || []).length, Number(byId.has('oss-echarts')))
   assert.doesNotMatch(tableMd, /Merged PRs|\/yanglqangela\/(?:agent|first)\/pull\//)
   for (const html of [widget, tableMd]) {
     assert.equal((html.match(/<summary>/g) || []).length, contributions.length)
@@ -169,7 +247,7 @@ test('the contribution table groups actual PRs in descending star order and keep
 test('Chinese, English, dependency and PR discovery', () => {
   assert.equal(search('FastAPI')[0].id, 'fastapi')
   assert.equal(search('算力资产')[0].id, 'asset')
-  assert.equal(search('#22084')[0].id, 'oss-echarts')
+  assert.equal(search('#22084')[0]?.id, byId.get('oss-echarts')?.id)
   assert.ok(search('LangGraph').find((n) => n.id === 'offer'))
   assert.equal(search('zz-no-such-tool').length, 0)
 })
@@ -459,21 +537,22 @@ test('ambiguous or incompatible project records cannot replace curated content',
     assert.equal(result.zh, undefined)
   }
 })
-test('home page provides a balanced pair of real links and two image sizes per row', async () => {
+test('the featured DOHX card and staggered pairs have valid links and responsive artwork', async () => {
   const md = await readFile('../README.md', 'utf8')
   const rows = md
     .split('<p align="center">')
     .find((row) => row.includes('card-docqa'))
     .split('</p>')[0]
     .split('<br>')
-  assert.equal(rows.length, 3)
-  for (const row of rows) {
+  assert.equal(rows.length, 1 + (projects.length - 1) / 2)
+  for (const [index, row] of rows.entries()) {
     const cards = [
       ...row.matchAll(
         /<a href="(https:\/\/[^"]+)"><picture><source media="\(max-width: 600px\)" srcset="\.\/assets\/card-([\w-]+)-mobile.png"><img src="\.\/assets\/card-\2.png" width="(\d+)%" alt="[^"]+">/g,
       ),
     ]
-    assert.equal(cards.length, 2)
+    assert.equal(cards.length, index === 0 ? 1 : 2)
+    if (!index) assert.equal(cards[0][2], 'dohx')
     assert.equal(
       cards.reduce((t, v) => t + Number(v[3]), 0),
       98,
@@ -490,7 +569,7 @@ test('home page provides a balanced pair of real links and two image sizes per r
       for (const mobile of [false, true]) {
         const png = await readFile('../assets/card-' + name + (mobile ? '-mobile' : '') + '.png')
         assert.equal(png.readUInt32BE(16), Number(width) * (mobile ? 12 : 24))
-        assert.equal(png.readUInt32BE(20), mobile ? 436 : 396)
+        assert.equal(png.readUInt32BE(20), name === 'dohx' ? (mobile ? 416 : 360) : mobile ? 436 : 396)
       }
     }
   }

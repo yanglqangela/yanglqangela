@@ -25,9 +25,10 @@ import {
   ranked,
   filters,
   filtersHTML,
+  refreshContributions,
+  totals,
 } from './ledger.js'
 const $ = (id) => document.getElementById(id)
-const total = contributions.reduce((sum, p) => sum + p.requests.length, 0)
 const t = (s) => tr(s, locale)
 let state,
   locale,
@@ -132,7 +133,11 @@ function setMode(mode) {
           ? 'asset'
           : initial.focus
   if (mode === 'stack' && n.kind === 'oss') focus = n.id === 'oss-echarts' ? 'echarts' : initial.focus
-  if (mode === 'open') focus = n.id === 'echarts' || n.id === 'asset' ? 'oss-echarts' : contributions[0].id
+  if (mode === 'open')
+    focus =
+      (n.id === 'echarts' || n.id === 'asset') && byId.has('oss-echarts')
+        ? 'oss-echarts'
+        : (contributions[0]?.id ?? initial.focus)
   go({ mode, focus })
 }
 function groupButton(g) {
@@ -180,7 +185,8 @@ function privacy(n) {
     : ''
 }
 function selector(n, sub = '') {
-  const badge = n.kind === 'oss' ? pixel(n.id, 24) : icon(n.icon || 'code', 17)
+  if (!n) return ''
+  const badge = n.kind !== 'tech' ? pixel(n.id, 24) : icon(n.icon || 'code', 17)
   return `<button class="row" data-node="${n.id}" style="--tone:${groups[n.group].color}"><span class="badge">${badge}</span><span><b>${t(n.title)}${privacy(n)}</b><small>${t(sub || n.category || groups[n.group].name)}</small></span>${icon('right', 14)}</button>`
 }
 const liveProjects = new Map()
@@ -306,7 +312,7 @@ function renderPanel(n) {
     project ? '项目档案|Project' : n.kind === 'tech' ? '技术节点|Technology' : '贡献记录|Contribution',
   )
   const header = `<div class="sectionBar"><span>${unit}</span><div><button data-step="-1" aria-label="${t('上一项|Previous')}">${icon('left', 16)}</button><code>${counter}</code><button data-step="1" aria-label="${t('下一项|Next')}">${icon('right', 16)}</button></div></div>`
-  const title = `<div class="panelTitle"><span class="emblem">${n.kind === 'oss' ? pixel(n.id, 34) : icon(n.icon || 'code', 26)}</span><div><small>${t(n.category || groups[n.group].name)}${n.stage ? ' · ' + t(n.stage) : ''}${privacy(n)}</small><h2>${t(n.title)}</h2></div></div>`
+  const title = `<div class="panelTitle"><span class="emblem">${n.kind !== 'tech' ? pixel(n.id, 34) : icon(n.icon || 'code', 26)}</span><div><small>${t(n.category || groups[n.group].name)}${n.stage ? ' · ' + t(n.stage) : ''}${privacy(n)}</small><h2>${t(n.title)}</h2></div></div>`
   let contents = ''
   if (project) {
     const rel = related(n.id)
@@ -372,7 +378,7 @@ function renderHeading(n) {
   const count =
     state.group === 'all' ? projects.length : projects.filter((p) => p.group === state.group).length
   const subtitle = oss
-    ? `${contributions.length} ${t('个上游仓库|repositories')}  ·  ${total} ${t('个拉取请求|pull requests')}`
+    ? `${contributions.length} ${t('个上游仓库|repositories')}  ·  ${totals.all} ${t('个拉取请求|pull requests')}`
     : stack
       ? t(
           n.kind === 'tech'
@@ -400,6 +406,7 @@ function render() {
   const n = byId.get(state.focus)
   renderHeading(n)
   $('modes').innerHTML = modes
+    .filter((m) => m !== 'open' || contributions.length)
     .map(
       (m) =>
         `<button data-mode="${m}" aria-pressed="${state.mode === m}">${icon(modeIcons[m], 17)}${t(modeNames[m])}</button>`,
@@ -513,6 +520,21 @@ window.addEventListener('hashchange', read)
 read()
 view.start()
 refreshRepositories(refreshProjects())
+async function refreshPRs() {
+  try {
+    if (!(await refreshContributions())) return
+  } catch {
+    return // Keep the last verified snapshot offline or when rate limited.
+  }
+  state = normalize(state)
+  render()
+  if ($('finder').open) matches()
+  if (ledger.open) {
+    if (state.mode !== 'open') ledger.close()
+    else showLedger()
+  }
+}
+refreshPRs()
 let resizeTimer
 new ResizeObserver(() => {
   clearTimeout(resizeTimer)

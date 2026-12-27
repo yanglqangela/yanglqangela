@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { sprite } from './pixels.js'
 import { asOf, overview, snapshot, table } from './ledger.js'
 import { tr } from './model.js'
+import { contributions, projects } from './data.js'
 
 // Only replace the upstream PR table. Keep the project cards, index and personal merges.
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -20,6 +21,8 @@ function image(id, width, count = 0) {
   return '<img src="./assets/oss/' + name + '" alt="" width="' + width + '" align="absmiddle">'
 }
 image('lock', 16)
+for (const { id } of projects) image(id, 23)
+for (const id of ['repo-agent', 'repo-first']) image(id, 23)
 const section =
   '## ' +
   image('chest', 32) +
@@ -27,11 +30,13 @@ const section =
   overview() +
   '\n\n' +
   table((s) => tr(s, 'en'), image) +
-  '\n\n<sub>PR status updated ' +
+  '\n\n<sub>PR status auto-updated ' +
   asOf +
   ' · Stars on ' +
   snapshot +
-  ' · [Explore contributions in 3D](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow)</sub>'
+  ' · [Explore contributions in 3D](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=' +
+  (contributions[0]?.id || 'dohx') +
+  ')</sub>'
 const header = '<!-- upstream-projects -->'
 const next = md.slice(0, start) + header + '\n\n' + section + '\n\n' + md.slice(end)
 if (process.argv.includes('--check')) {

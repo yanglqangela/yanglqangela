@@ -1,31 +1,46 @@
-import { contributions } from './data.js'
+import { contributions, replaceContributions } from './data.js'
+import { publicStates } from './pr-live.js'
 import { sprite } from './pixels.js'
 import progress from './progress.json' with { type: 'json' }
 
 export const snapshot = progress.starsAsOf
-export const asOf = progress.asOf
+export let asOf = progress.asOf
+let current = progress
 const count = (p) => progress.stars[p.repo.slice('https://github.com/'.length)]
 export const stars = (p) => count(p).toLocaleString('en-US')
-export const ranked = [...contributions].sort((a, b) => count(b) - count(a))
-export const statusOf = (r) => progress.requests[r.url]
+export let ranked, totals, filters
+export const statusOf = (r) => current.requests[r.url]
 export const countLabel = (n) => n + (n === 1 ? ' PR' : ' PRs')
 const labels = {
   all: '全部|All',
+  merged: '已合并|Merged',
   open: '开放|Open',
   draft: '草稿|Draft',
-  merged: '已合并|Merged',
-  closed: '已关闭|Closed',
   waiting: 'CI 待批准|Awaiting CI approval',
 }
 export const matches = (r, filter) => {
   const { state, waiting } = statusOf(r)
   return filter === 'all' || (filter === 'waiting' ? !!waiting : state === filter)
 }
-const requests = contributions.flatMap((p) => p.requests)
-export const totals = Object.fromEntries(
-  Object.keys(labels).map((k) => [k, requests.filter((r) => matches(r, k)).length]),
-)
-export const filters = Object.keys(totals).filter((k) => totals[k] > 0)
+const hasMerge = (p) => p.requests.some((r) => matches(r, 'merged'))
+function updateTotals() {
+  ranked = [...contributions].sort((a, b) => Number(hasMerge(b)) - Number(hasMerge(a)) || count(b) - count(a))
+  const requests = contributions.flatMap((p) => p.requests)
+  totals = Object.fromEntries(
+    Object.keys(labels).map((k) => [k, requests.filter((r) => matches(r, k)).length]),
+  )
+  filters = Object.keys(totals).filter((k) => totals[k] > 0)
+}
+updateTotals()
+export async function refreshContributions(request) {
+  const next = await publicStates(current, request)
+  if (next === current) return false
+  current = next
+  asOf = next.asOf
+  replaceContributions(next.requests)
+  updateTotals()
+  return true
+}
 export function filtersHTML(t, active) {
   return filters
     .map(
@@ -35,7 +50,8 @@ export function filtersHTML(t, active) {
     .join('')
 }
 export function overview() {
-  const link = 'https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow&list=1'
+  if (!contributions.length) return ''
+  const link = 'https://yanglqangela.github.io/yanglqangela/#mode=open&focus=' + ranked[0].id + '&list=1'
   const parts = [`**${contributions.length} projects**`, `[${countLabel(totals.all)}](${link})`]
   for (const k of filters) {
     if (k === 'all' || k === 'waiting') continue
@@ -54,6 +70,7 @@ const checks = {
   skipped: 'CI 已跳过|CI skipped',
   missing: '必需检查未上报|Required check missing',
   passed: 'Actions 已通过|Actions passed',
+  ciPassed: 'CI 已通过|CI passed',
 }
 const reviews = {
   APPROVED: '已批准|Approved',
@@ -63,6 +80,8 @@ const reviews = {
 function details(p, t, short) {
   const parts = []
   if (p.conflict) parts.push(t('代码冲突|Merge conflict'))
+  if (p.discussion) parts.push(t('有未解决的讨论|Open discussion'))
+  if (p.botApproved && !p.review) parts.push(t('机器人评审通过|Bot review passed'))
   if (p.review && (!short || p.review !== 'REVIEW_REQUIRED')) parts.push(t(reviews[p.review]))
   if (p.waiting)
     parts.push(
@@ -102,11 +121,13 @@ export function table(t, image = pixel, selected = '', filter = 'all') {
   const link = readme ? '' : ' target="_blank" rel="noopener noreferrer"'
   const rows = []
   for (const p of ranked) {
-    const list = p.requests.filter((r) => matches(r, filter))
+    const list = p.requests
+      .filter((r) => matches(r, filter))
+      .sort((a, b) => Number(matches(b, 'merged')) - Number(matches(a, 'merged')))
     const n = list.length
     if (!n) continue
     const opened = readme
-      ? ['oss-v2rayN', 'oss-echarts'].includes(p.id)
+      ? hasMerge(p) || ['oss-v2rayN', 'oss-echarts'].includes(p.id)
       : p.id === selected || filter !== 'all'
     const same = list.every((r) => statusLine(r, t, true) === statusLine(list[0], t, true))
     const state = (r) =>
@@ -117,7 +138,9 @@ export function table(t, image = pixel, selected = '', filter = 'all') {
           '</strong>'
         : statusMark(r, t)
     const first = statusOf(list[0])
-    let summary = t('多种状态|Mixed status')
+    let summary = hasMerge(p)
+      ? list.filter((r) => matches(r, 'merged')).length + ' ' + t(labels.merged)
+      : t('多种状态|Mixed status')
     if (same) {
       const note = details(first, t, true)
       summary = state(list[0]) + (note ? ' · ' + note : '')

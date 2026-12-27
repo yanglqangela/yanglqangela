@@ -1,4 +1,5 @@
 import { icon } from './icons.js'
+import { sprite } from './pixels.js'
 import { tr } from './model.js'
 import { captions, frameFor } from './layout.js'
 
@@ -128,7 +129,8 @@ export function makeView(select, onMode) {
       button.dataset.id = n.id
       button.classList.toggle('private', Boolean(n.privateSource))
       button.setAttribute('aria-pressed', String(n.focus))
-      button.innerHTML = `<span class="core"></span><strong>${n.dot ? '' : icon(n.privateSource ? 'lock' : n.icon || (n.kind === 'oss' ? 'git' : 'code'), 14)}</strong>`
+      const marker = n.kind === 'project' || n.kind === 'oss' ? sprite(n.id) : icon(n.icon || 'code', 14)
+      button.innerHTML = `<span class="core"></span><strong>${n.dot ? '' : marker}${n.privateSource ? sprite('lock') : ''}</strong>`
       const title = tr(n.title, language)
       button.lastElementChild.append(
         n.id === 'dohx' ? 'DOHX' : n.evidence && title.length > 19 ? title.slice(0, 17) + '…' : title,

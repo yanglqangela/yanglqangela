@@ -11,7 +11,7 @@ Drag the sky to orbit, scroll or pinch to zoom, and drag individual nodes to mov
 - **Projects** keeps DOHX at the center of the overview. Select any planet to highlight its connections and read its workflow. Blue crystals represent technologies. A lock marks projects whose source is private.
 - **[Lab](https://yanglqangela.github.io/yanglqangela/#group=lab)** collects learning projects and smaller repositories. Their planets are smaller in the overview and grow when selected. Use the arrows to browse a group or search to reach a project outside the current view.
 - **Tech stack** connects projects to the tools they use. Open a project's evidence links to see implementations or published case notes. A portfolio record describes the scope of that case. The linked code may cover only part of it.
-- **Open source** groups contributions by upstream repository. Open the [PR list](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow&list=1) to filter by status or find workflows waiting for approval. Each gem represents one PR. Open counts exclude drafts. Closed counts exclude merges. The CI filter includes drafts and counts PRs, even when several workflows need approval. Follow a PR number for the latest checks and reviews.
+- **Open source** groups contributions by upstream repository. Open the [PR list](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow&list=1) to filter by status or find workflows waiting for approval. Each gem represents one PR. The list includes open PRs, drafts and merges. The CI filter counts each PR once, even when several workflows need approval. Follow a PR number for the latest checks and reviews.
 
 The map is rendered with [3d-force-graph](https://github.com/vasturiano/3d-force-graph) and [Three.js](https://github.com/mrdoob/three.js). An SVG view preserves navigation and references on devices without WebGL 2. The site runs from static files and makes no requests for GitHub credentials.
 
@@ -62,7 +62,9 @@ DOHX and DO&SH use a reviewed snapshot of their dependencies. The website shows 
 
 ## Editorial changes
 
-The profile and 3D view share the public PR list in `data.js`, dated status and star counts in `progress.json`, and icons in `pixels.js`. Run `npm run sync -- /path/to/pr-status.json` with verified public records to refresh the snapshot, profile table and SVG files. An optional second file maps upstream repository names to current star counts. The sync only exports status fields for listed public PRs by this account. Keep the full monitor file outside the repository. Dates change when the corresponding data changes.
+The profile and 3D view share a curated catalog in `pr-catalog.js`, dated status and star counts in `progress.json`, and pixel icons in `pixels.js`. On each visit the atlas checks public PR states with a single GitHub search. Only known URLs with a matching author and PR number can change. Missing results and network errors preserve the bundled data. Closing an unmerged PR removes it from the table, totals, search and map. Reopening it restores its entry.
+
+The profile README uses a published snapshot. The local monitor runs every two hours and publishes changes after verification. Run `npm run sync` to update public states, or `npm run sync -- /path/to/pr-status.json` with verified public records to include workflows and reviews. An optional second file maps upstream repository names to current star counts. Keep the full monitor file outside the repository. Dates change when the corresponding data changes.
 
 Use `npm run profile` to regenerate the table from the bundled snapshot. Run `npm test` and `npm run build` before publishing the profile and static site.
 

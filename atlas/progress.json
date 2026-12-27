@@ -83,12 +83,13 @@
       "cla": true
     },
     "https://github.com/stablyai/orca/pull/86191": {
-      "state": "draft",
-      "waiting": 3
+      "state": "open",
+      "waiting": 6,
+      "discussion": true
     },
     "https://github.com/farion1231/cc-switch/pull/11050": {
       "state": "open",
-      "waiting": 1
+      "ci": "ciPassed"
     },
     "https://github.com/2dust/v2rayN/pull/10977": {
       "state": "open",
@@ -99,15 +100,11 @@
       "waiting": 2
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30471": {
-      "state": "draft",
-      "ci": "skipped"
+      "state": "merged"
     },
     "https://github.com/assafelovic/gpt-researcher/pull/2647": {
       "state": "open",
       "waiting": 2
-    },
-    "https://github.com/DIYgod/RSSHub/pull/24358": {
-      "state": "closed"
     }
   }
 }

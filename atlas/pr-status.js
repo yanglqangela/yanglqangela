@@ -17,7 +17,11 @@ export function projectStatus(url, pr) {
   const out = { state }
   const jobs = pr.workflows
   const checks = pr.checks
-  const waiting = jobs.filter((w) => w.awaitingApproval || w.conclusion === 'action_required').length
+  const waiting = new Set(
+    jobs
+      .filter((w) => w.conclusion === 'action_required' || (!w.conclusion && w.awaitingApproval))
+      .map((w) => w.html_url || w),
+  ).size
   if (waiting) out.waiting = waiting
   const results = new Set([
     ...checks.map((c) => c.state.toLowerCase()),
@@ -27,6 +31,12 @@ export function projectStatus(url, pr) {
   if (has('failure', 'failed', 'error', 'timed_out')) out.ci = 'failed'
   else if (has('in_progress', 'queued', 'waiting', 'pending', 'requested')) out.ci = 'running'
   else if (has('cancelled', 'canceled')) out.ci = 'cancelled'
+  else if (
+    jobs
+      .filter((w) => w.name === 'CI')
+      .sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''))[0]?.conclusion === 'success'
+  )
+    out.ci = 'ciPassed'
   else if (has('skipped')) out.ci = 'skipped'
   else if (pr.requiredChecksMissing?.length) out.ci = 'missing'
   else if (jobs.length && jobs.every((w) => w.conclusion === 'success')) out.ci = 'passed'
@@ -35,6 +45,12 @@ export function projectStatus(url, pr) {
     out.assistantFailure = true
   if (checks.some((c) => c.name === 'license/cla' && c.state === 'SUCCESS')) out.cla = true
   if (pr.mergeable === 'CONFLICTING') out.conflict = true
+  if (pr.threads?.some((thread) => !thread.isResolved && !thread.isOutdated)) out.discussion = true
+  if (
+    checks.some((c) => c.name === 'cherry-review' && c.state === 'SUCCESS') &&
+    pr.reviews?.some((r) => r.author === 'cherry-pr-review' && r.state === 'APPROVED')
+  )
+    out.botApproved = true
   if (['CHANGES_REQUESTED', 'APPROVED', 'REVIEW_REQUIRED'].includes(pr.reviewDecision))
     out.review = pr.reviewDecision
   if (/^\d+\.\d+(?:\.\d+)?$/.test(pr.milestone?.title)) out.milestone = pr.milestone.title
@@ -49,7 +65,10 @@ export function projectSnapshot(projects, records, previous, counts, today) {
     const n = counts[name]
     if (!Number.isSafeInteger(n) || n < 0) throw Error('Missing star count for ' + name)
     stars[name] = n
-    for (const { url } of project.requests) requests[url] = projectStatus(url, records[url])
+    for (const { url } of project.requests) {
+      const status = projectStatus(url, records[url])
+      if (status.state !== 'closed') requests[url] = status
+    }
   }
   // Each date refers to the last change in that dataset, not the last poll.
   const changed = (key, data) => JSON.stringify(previous[key]) !== JSON.stringify(data)

@@ -9,6 +9,13 @@ export const tags = ['ai', 'work', 'life', 'discovered', 'lab']
 export const modes = ['map', 'stack', 'open']
 export const initial = { mode: 'map', focus: 'dohx', group: 'all' }
 export function normalize(state) {
+  if (
+    state.mode === 'open' &&
+    state.focus?.startsWith?.('oss-') &&
+    !byId.has(state.focus) &&
+    contributions.length
+  )
+    return { mode: 'open', focus: contributions[0].id, group: 'all' }
   const item = byId.get(state.focus === 'space' ? 'dohx' : state.focus)
   if (!item) return { ...initial }
   if (item.kind === 'oss') return { mode: 'open', focus: item.id, group: 'all' }

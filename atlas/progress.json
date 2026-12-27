@@ -2,9 +2,9 @@
   "asOf": "2026-12-27",
   "starsAsOf": "2026-12-27",
   "stars": {
-    "infiniflow/ragflow": 95942,
+    "infiniflow/ragflow": 95943,
     "apache/echarts": 68056,
-    "volcengine/OpenViking": 44143,
+    "volcengine/OpenViking": 44144,
     "date-fns/date-fns": 36673,
     "tornadoweb/tornado": 22207,
     "datawhalechina/hello-agents": 91121,
@@ -12,9 +12,9 @@
     "datawhalechina/all-in-rag": 13830,
     "trekhleb/learn-python": 18800,
     "javascript-tutorial/en.javascript.info": 25557,
-    "stablyai/orca": 216143,
+    "stablyai/orca": 216176,
     "farion1231/cc-switch": 164329,
-    "2dust/v2rayN": 123851,
+    "2dust/v2rayN": 123853,
     "CherryHQ/cherry-studio": 54852,
     "assafelovic/gpt-researcher": 31365,
     "DIYgod/RSSHub": 47822,
@@ -124,7 +124,6 @@
     "https://github.com/CherryHQ/cherry-studio/pull/30507": {
       "state": "open",
       "ci": "running",
-      "conflict": true,
       "discussion": true,
       "review": "REVIEW_REQUIRED",
       "title": "fix(agent): keep unloaded model rejections out of app error reports"
@@ -132,6 +131,7 @@
     "https://github.com/CherryHQ/cherry-studio/pull/30506": {
       "state": "open",
       "ci": "ciPassed",
+      "conflict": true,
       "discussion": true,
       "review": "REVIEW_REQUIRED",
       "title": "fix(skills): find Skills.sh descriptors under .agent-skills"
@@ -150,7 +150,7 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6624": {
       "state": "open",
       "waiting": 5,
-      "startupFailure": true,
+      "discussion": true,
       "title": "sample retrieval queries while preserving the full corpus"
     }
   },

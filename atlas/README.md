@@ -64,9 +64,7 @@ DOHX and DO&SH use a reviewed snapshot of their dependencies. The website shows 
 
 The profile and 3D view share curated descriptions in `pr-catalog.js`, dated status and star counts in `progress.json`, and pixel icons in `pixels.js`. The atlas starts with bundled data, reads the published snapshot from `main` and checks GitHub for newer public PRs on each visit. It verifies the author and PR links, groups new submissions by upstream repository and keeps personal PRs separate. Missing results and network errors preserve the last verified data. Closing an unmerged PR removes it from the table, totals, search and map. Reopening it restores its entry.
 
-[Sync PRs and profile](https://github.com/yanglqangela/yanglqangela/actions/workflows/sync-prs.yml) runs on GitHub Actions every two hours at minute 17 UTC. Use **Run workflow** on `main` to refresh on demand. The workflow uses the built-in `GITHUB_TOKEN` to discover public PRs, read current checks, workflow approvals and reviews, and update the two contribution sections. It refreshes star counts daily and when new upstreams appear. Dates reflect changes to the data.
-
-The workflow runs tests and builds the atlas before committing any changes. It can publish the README, the public snapshot and contribution icons. It never checks out PR code or publishes review text. No personal access token or local scheduler is needed. Changes to the site code still require a Pages release. PR updates are picked up on the next visit once GitHub's caches refresh.
+PR status on the profile is updated manually. The [sync workflow](https://github.com/yanglqangela/yanglqangela/actions/workflows/sync-prs.yml) is disabled. The date under the contribution table records the last change to its public snapshot.
 
 For local development, use `npm run sync` to check public PR states or `npm run profile` to regenerate the tables from the bundled snapshot. Run `npm test` and `npm run build` before publishing the profile and static site.
 

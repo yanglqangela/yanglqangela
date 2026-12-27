@@ -2,22 +2,23 @@
   "asOf": "2026-12-27",
   "starsAsOf": "2026-12-27",
   "stars": {
-    "infiniflow/ragflow": 95945,
+    "infiniflow/ragflow": 95949,
+    "bytedance/deer-flow": 86825,
     "apache/echarts": 68056,
-    "volcengine/OpenViking": 44147,
+    "volcengine/OpenViking": 44148,
     "date-fns/date-fns": 36673,
     "tornadoweb/tornado": 22207,
-    "datawhalechina/hello-agents": 91122,
+    "datawhalechina/hello-agents": 91126,
     "datawhalechina/self-llm": 33043,
     "datawhalechina/all-in-rag": 13830,
-    "trekhleb/learn-python": 18800,
+    "trekhleb/learn-python": 18801,
     "javascript-tutorial/en.javascript.info": 25557,
-    "stablyai/orca": 216289,
-    "farion1231/cc-switch": 164329,
+    "stablyai/orca": 216379,
+    "farion1231/cc-switch": 164398,
     "2dust/v2rayN": 123858,
-    "CherryHQ/cherry-studio": 54854,
-    "assafelovic/gpt-researcher": 31365,
-    "DIYgod/RSSHub": 47822,
+    "CherryHQ/cherry-studio": 54855,
+    "assafelovic/gpt-researcher": 31364,
+    "DIYgod/RSSHub": 47830,
     "embeddings-benchmark/mteb": 3558
   },
   "requests": {
@@ -32,6 +33,18 @@
     "https://github.com/infiniflow/ragflow/pull/23928": {
       "state": "open",
       "ci": "skipped"
+    },
+    "https://github.com/bytedance/deer-flow/pull/9910": {
+      "state": "open",
+      "ci": "running",
+      "cla": true,
+      "review": "REVIEW_REQUIRED"
+    },
+    "https://github.com/bytedance/deer-flow/pull/9909": {
+      "state": "open",
+      "ci": "running",
+      "cla": true,
+      "review": "REVIEW_REQUIRED"
     },
     "https://github.com/apache/echarts/pull/22084": {
       "state": "open",
@@ -100,6 +113,7 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6622": {
       "state": "open",
       "waiting": 5,
+      "ci": "missing",
       "startupFailure": true,
       "title": "docs: show repeated inputs per evaluation split in the task overview"
     },
@@ -119,6 +133,7 @@
       "state": "open",
       "ci": "failed",
       "discussion": true,
+      "botApproved": true,
       "review": "APPROVED",
       "title": "fix(agent): keep unloaded model rejections out of app error reports"
     },
@@ -137,6 +152,7 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6624": {
       "state": "open",
       "waiting": 5,
+      "ci": "missing",
       "discussion": true,
       "title": "Downsample retrieval queries and optionally limit the corpus"
     }

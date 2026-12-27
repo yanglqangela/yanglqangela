@@ -65,7 +65,7 @@ const section =
   overview() +
   '\n\n' +
   table((s) => tr(s, 'en'), image) +
-  '\n\n<sub>PR status auto-updated ' +
+  '\n\n<sub>PR status as of ' +
   asOf +
   ' · Stars on ' +
   snapshot +

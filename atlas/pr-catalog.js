@@ -11,6 +11,14 @@ const submitted = [
     ],
   ],
   [
+    'bytedance/deer-flow',
+    'DeerFlow',
+    [
+      [9910, '修复 Windows 下 pnpm 版本输出解码异常导致的安装中断|Keep Windows setup running when pnpm version output cannot be decoded'],
+      [9909, '说明模型如何读取聊天附件和查看图片|Explain how the model reads attachments and views images'],
+    ],
+  ],
+  [
     'apache/echarts',
     'Apache ECharts',
     [[22084, '修复断轴柱状图重叠|Prevent bar overlap across an axis break']],

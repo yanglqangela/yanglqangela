@@ -49,14 +49,14 @@
 
 ## <img src="./assets/oss/chest.svg" alt="" width="32" align="absmiddle"> Open source
 
-**15 projects** &nbsp;·&nbsp; [28 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1) &nbsp;·&nbsp; [4 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=merged) &nbsp;·&nbsp; [24 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=open)
+**15 projects** &nbsp;·&nbsp; [28 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1) &nbsp;·&nbsp; [5 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=merged) &nbsp;·&nbsp; [23 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=open)
 
 <table>
 <thead><tr><th align="left" width="210">Project</th><th align="right" width="124">Stars</th><th align="left" width="600">Pull requests &amp; status</th></tr></thead>
 <tbody>
 <tr>
 <td><a href="https://github.com/stablyai/orca"><img src="./assets/oss/oss-orca.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Orca</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>216,083</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>216,143</strong></td>
 <td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-orca.svg" alt="" width="55" align="absmiddle"> &nbsp; 2 Merged</summary>
 <a href="https://github.com/stablyai/orca/pull/86359">#86359</a> fix(opencode): apply the chosen model to the build agent when the primary agent is unknown<br><sub>Merged</sub><br>
 <a href="https://github.com/stablyai/orca/pull/86418">#86418</a> fix(dsh): suggest another model when the agent rejects a saved choice<br><sub>Merged</sub><br>
@@ -65,19 +65,19 @@
 </tr>
 <tr>
 <td><a href="https://github.com/CherryHQ/cherry-studio"><img src="./assets/oss/oss-cherry-studio.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Cherry Studio</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>54,849</strong></td>
-<td><details open><summary><strong>6 PRs</strong> <img src="./assets/oss/gems-oss-cherry-studio.svg" alt="" width="100" align="absmiddle"> &nbsp; 2 Merged</summary>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>54,852</strong></td>
+<td><details open><summary><strong>6 PRs</strong> <img src="./assets/oss/gems-oss-cherry-studio.svg" alt="" width="100" align="absmiddle"> &nbsp; 3 Merged</summary>
 <a href="https://github.com/CherryHQ/cherry-studio/pull/30471">#30471</a> Pass AiHubMix reasoning options to the chat endpoint<br><sub>Merged</sub><br>
 <a href="https://github.com/CherryHQ/cherry-studio/pull/30499">#30499</a> fix(composer): use the Return symbol in Chinese macOS agent hints<br><sub>Merged</sub><br>
-<a href="https://github.com/CherryHQ/cherry-studio/pull/30507">#30507</a> fix(agent): keep unloaded model rejections out of app error reports<br><sub>Open · Changes requested · Checks pending</sub><br>
-<a href="https://github.com/CherryHQ/cherry-studio/pull/30506">#30506</a> fix(skills): find Skills.sh descriptors under .agent-skills<br><sub>Open · Review required · Checks pending</sub><br>
-<a href="https://github.com/CherryHQ/cherry-studio/pull/30503">#30503</a> fix(model-drawer): let a custom model generate and edit images<br><sub>Open · Open discussion · Changes requested · Checks pending</sub><br>
-<a href="https://github.com/CherryHQ/cherry-studio/pull/30505">#30505</a> fix(voice): keep the local recognizer warm between dictations<br><sub>Open · Review required · CI passed</sub>
+<a href="https://github.com/CherryHQ/cherry-studio/pull/30505">#30505</a> fix(voice): keep the local recognizer warm between dictations<br><sub>Merged</sub><br>
+<a href="https://github.com/CherryHQ/cherry-studio/pull/30507">#30507</a> fix(agent): keep unloaded model rejections out of app error reports<br><sub>Open · Merge conflict · Open discussion · Review required · Checks pending</sub><br>
+<a href="https://github.com/CherryHQ/cherry-studio/pull/30506">#30506</a> fix(skills): find Skills.sh descriptors under .agent-skills<br><sub>Open · Open discussion · Review required · CI passed</sub><br>
+<a href="https://github.com/CherryHQ/cherry-studio/pull/30503">#30503</a> fix(model-drawer): let a custom model generate and edit images<br><sub>Open · Open discussion · Review required · Checks pending</sub>
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/2dust/v2rayN"><img src="./assets/oss/oss-v2rayN.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>v2rayN</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>123,850</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>123,851</strong></td>
 <td><details open><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-v2rayN.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
 <a href="https://github.com/2dust/v2rayN/pull/10977">#10977</a> Back up external config edits before saving<br>
 <a href="https://github.com/2dust/v2rayN/pull/10976">#10976</a> Sort by full download speed and round only for display
@@ -85,7 +85,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/infiniflow/ragflow"><img src="./assets/oss/oss-ragflow.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>RAGFlow</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>95,939</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>95,942</strong></td>
 <td><details><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-ragflow.svg" alt="" width="55" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI skipped · PR Assistant failed to start</summary>
 <a href="https://github.com/infiniflow/ragflow/pull/23926">#23926</a> Keep citations in copied answers<br>
 <a href="https://github.com/infiniflow/ragflow/pull/23927">#23927</a> Control prompt visibility in chat responses<br>
@@ -94,7 +94,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/datawhalechina/hello-agents"><img src="./assets/oss/oss-hello-agents.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Hello Agents</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,117</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,121</strong></td>
 <td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-hello-agents.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong></summary>
 <a href="https://github.com/datawhalechina/hello-agents/pull/1123">#1123</a> Handle missing tool arguments<br>
 <a href="https://github.com/datawhalechina/hello-agents/pull/1124">#1124</a> Avoid duplicate NPC messages
@@ -109,7 +109,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/volcengine/OpenViking"><img src="./assets/oss/oss-OpenViking.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>OpenViking</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>44,142</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>44,143</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-OpenViking.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · CLA signed</summary>
 <a href="https://github.com/volcengine/OpenViking/pull/9928">#9928</a> Support CLI path shorthand
 </details></td>
@@ -145,7 +145,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/tornadoweb/tornado"><img src="./assets/oss/oss-tornado.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Tornado</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>22,208</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>22,207</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-tornado.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · Actions passed</summary>
 <a href="https://github.com/tornadoweb/tornado/pull/4012">#4012</a> Demonstrate subdomain testing
 </details></td>
@@ -159,7 +159,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/datawhalechina/all-in-rag"><img src="./assets/oss/oss-all-in-rag.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>All-in-RAG</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>13,829</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>13,830</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-all-in-rag.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong></summary>
 <a href="https://github.com/datawhalechina/all-in-rag/pull/173">#173</a> Preview images in retrieval examples
 </details></td>

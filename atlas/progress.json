@@ -2,20 +2,20 @@
   "asOf": "2026-12-27",
   "starsAsOf": "2026-12-27",
   "stars": {
-    "infiniflow/ragflow": 95939,
+    "infiniflow/ragflow": 95942,
     "apache/echarts": 68056,
-    "volcengine/OpenViking": 44142,
+    "volcengine/OpenViking": 44143,
     "date-fns/date-fns": 36673,
-    "tornadoweb/tornado": 22208,
-    "datawhalechina/hello-agents": 91117,
+    "tornadoweb/tornado": 22207,
+    "datawhalechina/hello-agents": 91121,
     "datawhalechina/self-llm": 33043,
-    "datawhalechina/all-in-rag": 13829,
+    "datawhalechina/all-in-rag": 13830,
     "trekhleb/learn-python": 18800,
     "javascript-tutorial/en.javascript.info": 25557,
-    "stablyai/orca": 216083,
+    "stablyai/orca": 216143,
     "farion1231/cc-switch": 164329,
-    "2dust/v2rayN": 123850,
-    "CherryHQ/cherry-studio": 54849,
+    "2dust/v2rayN": 123851,
+    "CherryHQ/cherry-studio": 54852,
     "assafelovic/gpt-researcher": 31365,
     "DIYgod/RSSHub": 47822,
     "embeddings-benchmark/mteb": 3557
@@ -124,12 +124,15 @@
     "https://github.com/CherryHQ/cherry-studio/pull/30507": {
       "state": "open",
       "ci": "running",
-      "review": "CHANGES_REQUESTED",
+      "conflict": true,
+      "discussion": true,
+      "review": "REVIEW_REQUIRED",
       "title": "fix(agent): keep unloaded model rejections out of app error reports"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30506": {
       "state": "open",
-      "ci": "running",
+      "ci": "ciPassed",
+      "discussion": true,
       "review": "REVIEW_REQUIRED",
       "title": "fix(skills): find Skills.sh descriptors under .agent-skills"
     },
@@ -137,13 +140,11 @@
       "state": "open",
       "ci": "running",
       "discussion": true,
-      "review": "CHANGES_REQUESTED",
+      "review": "REVIEW_REQUIRED",
       "title": "fix(model-drawer): let a custom model generate and edit images"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30505": {
-      "state": "open",
-      "ci": "ciPassed",
-      "review": "REVIEW_REQUIRED",
+      "state": "merged",
       "title": "fix(voice): keep the local recognizer warm between dictations"
     },
     "https://github.com/embeddings-benchmark/mteb/pull/6624": {

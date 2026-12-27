@@ -201,10 +201,11 @@ test('only verified public state changes affect the snapshot and reopening resto
 })
 test('project cards, index icons and the public contribution list are consistent', async () => {
   const md = await readFile('../README.md', 'utf8')
-  assert.equal((md.match(/<img src="\.\/assets\/card-/g) || []).length, projects.length)
-  assert.equal((md.match(/srcset="\.\/assets\/card-[\w-]+-mobile\.png"/g) || []).length, projects.length)
+  const featured = ['docqa','dosh','research','asset','offer','skills']
+  assert.equal((md.match(/<img src="\.\/assets\/card-/g) || []).length, featured.length)
+  assert.equal((md.match(/srcset="\.\/assets\/card-[\w-]+-mobile\.png"/g) || []).length, featured.length)
   assert.equal(new Set(projects.map((p) => sprite(p.id))).size, projects.length)
-  for (const p of projects) assert.ok(md.includes('assets/oss/' + p.id + '.svg'))
+  for (const p of projects) assert.equal(md.includes('assets/oss/' + p.id + '.svg'),featured.includes(p.id))
   assert.match(sprite('repo-new-example'), /crispEdges/)
   assert.doesNotMatch(md, /status=closed|state-closed|\d+ closed/)
   for (const p of catalog) {
@@ -537,22 +538,22 @@ test('ambiguous or incompatible project records cannot replace curated content',
     assert.equal(result.zh, undefined)
   }
 })
-test('the featured DOHX card and staggered pairs have valid links and responsive artwork', async () => {
+test('the six curated cards stay independent from the number of projects and public PRs', async () => {
   const md = await readFile('../README.md', 'utf8')
   const rows = md
     .split('<p align="center">')
     .find((row) => row.includes('card-docqa'))
     .split('</p>')[0]
     .split('<br>')
-  assert.equal(rows.length, 1 + (projects.length - 1) / 2)
+  const pairs = [['docqa','dosh'], ['tokenstock','compute'], ['offerpilot','skillshub']]
+  assert.equal(rows.length, pairs.length)
   for (const [index, row] of rows.entries()) {
     const cards = [
       ...row.matchAll(
         /<a href="(https:\/\/[^"]+)"><picture><source media="\(max-width: 600px\)" srcset="\.\/assets\/card-([\w-]+)-mobile.png"><img src="\.\/assets\/card-\2.png" width="(\d+)%" alt="[^"]+">/g,
       ),
     ]
-    assert.equal(cards.length, index === 0 ? 1 : 2)
-    if (!index) assert.equal(cards[0][2], 'dohx')
+    assert.deepEqual(cards.map(card=>card[2]),pairs[index])
     assert.equal(
       cards.reduce((t, v) => t + Number(v[3]), 0),
       98,
@@ -569,7 +570,7 @@ test('the featured DOHX card and staggered pairs have valid links and responsive
       for (const mobile of [false, true]) {
         const png = await readFile('../assets/card-' + name + (mobile ? '-mobile' : '') + '.png')
         assert.equal(png.readUInt32BE(16), Number(width) * (mobile ? 12 : 24))
-        assert.equal(png.readUInt32BE(20), name === 'dohx' ? (mobile ? 416 : 360) : mobile ? 436 : 396)
+        assert.equal(png.readUInt32BE(20), mobile ? 436 : 396)
       }
     }
   }

@@ -12,7 +12,7 @@
     "datawhalechina/all-in-rag": 13830,
     "trekhleb/learn-python": 18800,
     "javascript-tutorial/en.javascript.info": 25557,
-    "stablyai/orca": 216206,
+    "stablyai/orca": 216217,
     "farion1231/cc-switch": 164329,
     "2dust/v2rayN": 123853,
     "CherryHQ/cherry-studio": 54853,
@@ -23,9 +23,7 @@
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
       "state": "open",
-      "ci": "skipped",
-      "startupFailure": true,
-      "assistantFailure": true
+      "ci": "skipped"
     },
     "https://github.com/infiniflow/ragflow/pull/23927": {
       "state": "open",
@@ -129,10 +127,7 @@
       "title": "fix(agent): keep unloaded model rejections out of app error reports"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30506": {
-      "state": "open",
-      "ci": "ciPassed",
-      "discussion": true,
-      "review": "REVIEW_REQUIRED",
+      "state": "merged",
       "title": "fix(skills): find Skills.sh descriptors under .agent-skills"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30503": {

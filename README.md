@@ -60,7 +60,7 @@
 <tr>
 <td><a href="https://github.com/stablyai/orca"><img src="./assets/oss/oss-orca.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Orca</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>215,824</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-orca.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-draft.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Draft</strong> · CI approval needed</summary>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-orca.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-draft.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
 <a href="https://github.com/stablyai/orca/pull/86191">#86191</a> Keep project removal separate from workspace deletion
 </details></td>
 </tr>
@@ -106,15 +106,8 @@
 <tr>
 <td><a href="https://github.com/CherryHQ/cherry-studio"><img src="./assets/oss/oss-cherry-studio.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Cherry Studio</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>54,845</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-cherry-studio.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-draft.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Draft</strong> · CI skipped</summary>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-cherry-studio.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-draft.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
 <a href="https://github.com/CherryHQ/cherry-studio/pull/30471">#30471</a> Pass AiHubMix reasoning options to the chat endpoint
-</details></td>
-</tr>
-<tr>
-<td><a href="https://github.com/DIYgod/RSSHub"><img src="./assets/oss/oss-RSSHub.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>RSSHub</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>47,822</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-RSSHub.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-closed.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Closed</strong></summary>
-<a href="https://github.com/DIYgod/RSSHub/pull/24358">#24358</a> Add a feed for WMO seasonal climate reports
 </details></td>
 </tr>
 <tr>

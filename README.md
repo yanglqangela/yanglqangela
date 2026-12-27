@@ -52,87 +52,132 @@
 
 ## <img src="./assets/oss/chest.svg" alt="" width="32" align="absmiddle"> Open source
 
+**16 projects** &nbsp;·&nbsp; [21 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow&list=1) &nbsp;·&nbsp; [18 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow&list=1&status=open) &nbsp;·&nbsp; [2 drafts](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow&list=1&status=draft) &nbsp;·&nbsp; [1 closed](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow&list=1&status=closed)
+
 <table>
-<thead><tr><th align="left" width="210">Project</th><th align="right" width="124">Stars</th><th align="left" width="600">Pull requests</th></tr></thead>
+<thead><tr><th align="left" width="210">Project</th><th align="right" width="124">Stars</th><th align="left" width="600">Pull requests &amp; status</th></tr></thead>
 <tbody>
 <tr>
+<td><a href="https://github.com/stablyai/orca"><img src="./assets/oss/oss-orca.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Orca</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>215,824</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-orca.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-draft.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Draft</strong> · CI approval needed</summary>
+<a href="https://github.com/stablyai/orca/pull/86191">#86191</a> Keep project removal separate from workspace deletion
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/farion1231/cc-switch"><img src="./assets/oss/oss-cc-switch.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>CC Switch</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>164,329</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-cc-switch.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
+<a href="https://github.com/farion1231/cc-switch/pull/11050">#11050</a> Copy published model IDs from aggregation settings
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/2dust/v2rayN"><img src="./assets/oss/oss-v2rayN.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>v2rayN</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>123,840</strong></td>
+<td><details open><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-v2rayN.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
+<a href="https://github.com/2dust/v2rayN/pull/10977">#10977</a> Back up external config edits before saving<br>
+<a href="https://github.com/2dust/v2rayN/pull/10976">#10976</a> Sort by full download speed and round only for display
+</details></td>
+</tr>
+<tr>
 <td><a href="https://github.com/infiniflow/ragflow"><img src="./assets/oss/oss-ragflow.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>RAGFlow</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>95,932</strong></td>
-<td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-ragflow.svg" alt="" width="55" align="absmiddle"></summary>
-<a href="https://github.com/infiniflow/ragflow/pull/23926">#23926</a> Keep citations in copied answers <a href="https://github.com/infiniflow/ragflow/pull/23926"><img align="absmiddle" height="16" alt="PR #23926 status" src="https://img.shields.io/github/issues/detail/state/infiniflow/ragflow/23926?label=&amp;style=flat"></a><br>
-<a href="https://github.com/infiniflow/ragflow/pull/23927">#23927</a> Control prompt visibility in chat responses <a href="https://github.com/infiniflow/ragflow/pull/23927"><img align="absmiddle" height="16" alt="PR #23927 status" src="https://img.shields.io/github/issues/detail/state/infiniflow/ragflow/23927?label=&amp;style=flat"></a><br>
-<a href="https://github.com/infiniflow/ragflow/pull/23928">#23928</a> Discover models from the Python SDK <a href="https://github.com/infiniflow/ragflow/pull/23928"><img align="absmiddle" height="16" alt="PR #23928 status" src="https://img.shields.io/github/issues/detail/state/infiniflow/ragflow/23928?label=&amp;style=flat"></a>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>95,937</strong></td>
+<td><details><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-ragflow.svg" alt="" width="55" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI skipped · PR Assistant failed to start</summary>
+<a href="https://github.com/infiniflow/ragflow/pull/23926">#23926</a> Keep citations in copied answers<br>
+<a href="https://github.com/infiniflow/ragflow/pull/23927">#23927</a> Control prompt visibility in chat responses<br>
+<a href="https://github.com/infiniflow/ragflow/pull/23928">#23928</a> Discover models from the Python SDK
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/datawhalechina/hello-agents"><img src="./assets/oss/oss-hello-agents.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Hello Agents</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,097</strong></td>
-<td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-hello-agents.svg" alt="" width="40" align="absmiddle"></summary>
-<a href="https://github.com/datawhalechina/hello-agents/pull/1123">#1123</a> Handle missing tool arguments <a href="https://github.com/datawhalechina/hello-agents/pull/1123"><img align="absmiddle" height="16" alt="PR #1123 status" src="https://img.shields.io/github/issues/detail/state/datawhalechina/hello-agents/1123?label=&amp;style=flat"></a><br>
-<a href="https://github.com/datawhalechina/hello-agents/pull/1124">#1124</a> Avoid duplicate NPC messages <a href="https://github.com/datawhalechina/hello-agents/pull/1124"><img align="absmiddle" height="16" alt="PR #1124 status" src="https://img.shields.io/github/issues/detail/state/datawhalechina/hello-agents/1124?label=&amp;style=flat"></a>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,100</strong></td>
+<td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-hello-agents.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong></summary>
+<a href="https://github.com/datawhalechina/hello-agents/pull/1123">#1123</a> Handle missing tool arguments<br>
+<a href="https://github.com/datawhalechina/hello-agents/pull/1124">#1124</a> Avoid duplicate NPC messages
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/apache/echarts"><img src="./assets/oss/oss-echarts.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Apache ECharts</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>68,056</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-echarts.svg" alt="" width="25" align="absmiddle"></summary>
-<a href="https://github.com/apache/echarts/pull/22084">#22084</a> Prevent bar overlap across an axis break <a href="https://github.com/apache/echarts/pull/22084"><img align="absmiddle" height="16" alt="PR #22084 status" src="https://img.shields.io/github/issues/detail/state/apache/echarts/22084?label=&amp;style=flat"></a>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>68,055</strong></td>
+<td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-echarts.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · Milestone 6.2.0</summary>
+<a href="https://github.com/apache/echarts/pull/22084">#22084</a> Prevent bar overlap across an axis break
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/CherryHQ/cherry-studio"><img src="./assets/oss/oss-cherry-studio.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Cherry Studio</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>54,845</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-cherry-studio.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-draft.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Draft</strong> · CI skipped</summary>
+<a href="https://github.com/CherryHQ/cherry-studio/pull/30471">#30471</a> Pass AiHubMix reasoning options to the chat endpoint
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/DIYgod/RSSHub"><img src="./assets/oss/oss-RSSHub.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>RSSHub</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>47,822</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-RSSHub.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-closed.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Closed</strong></summary>
+<a href="https://github.com/DIYgod/RSSHub/pull/24358">#24358</a> Add a feed for WMO seasonal climate reports
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/volcengine/OpenViking"><img src="./assets/oss/oss-OpenViking.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>OpenViking</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>44,136</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-OpenViking.svg" alt="" width="25" align="absmiddle"></summary>
-<a href="https://github.com/volcengine/OpenViking/pull/9928">#9928</a> Support CLI path shorthand <a href="https://github.com/volcengine/OpenViking/pull/9928"><img align="absmiddle" height="16" alt="PR #9928 status" src="https://img.shields.io/github/issues/detail/state/volcengine/OpenViking/9928?label=&amp;style=flat"></a>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>44,138</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-OpenViking.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · CLA signed</summary>
+<a href="https://github.com/volcengine/OpenViking/pull/9928">#9928</a> Support CLI path shorthand
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/date-fns/date-fns"><img src="./assets/oss/oss-date-fns.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>date-fns</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>36,673</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-date-fns.svg" alt="" width="25" align="absmiddle"></summary>
-<a href="https://github.com/date-fns/date-fns/pull/4712">#4712</a> Support German day-period abbreviations <a href="https://github.com/date-fns/date-fns/pull/4712"><img align="absmiddle" height="16" alt="PR #4712 status" src="https://img.shields.io/github/issues/detail/state/date-fns/date-fns/4712?label=&amp;style=flat"></a>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-date-fns.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
+<a href="https://github.com/date-fns/date-fns/pull/4712">#4712</a> Support German day-period abbreviations
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/datawhalechina/self-llm"><img src="./assets/oss/oss-self-llm.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Self-LLM</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>33,042</strong></td>
-<td><details open><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-self-llm.svg" alt="" width="40" align="absmiddle"></summary>
-<a href="https://github.com/datawhalechina/self-llm/pull/548">#548</a> Update Qwen3 deployment <a href="https://github.com/datawhalechina/self-llm/pull/548"><img align="absmiddle" height="16" alt="PR #548 status" src="https://img.shields.io/github/issues/detail/state/datawhalechina/self-llm/548?label=&amp;style=flat"></a><br>
-<a href="https://github.com/datawhalechina/self-llm/pull/549">#549</a> Correct BGE-M3 training input <a href="https://github.com/datawhalechina/self-llm/pull/549"><img align="absmiddle" height="16" alt="PR #549 status" src="https://img.shields.io/github/issues/detail/state/datawhalechina/self-llm/549?label=&amp;style=flat"></a>
+<td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-self-llm.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong></summary>
+<a href="https://github.com/datawhalechina/self-llm/pull/548">#548</a> Update Qwen3 deployment<br>
+<a href="https://github.com/datawhalechina/self-llm/pull/549">#549</a> Correct BGE-M3 training input
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/assafelovic/gpt-researcher"><img src="./assets/oss/oss-gpt-researcher.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>GPT Researcher</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>31,360</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-gpt-researcher.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
+<a href="https://github.com/assafelovic/gpt-researcher/pull/2647">#2647</a> Run provider diagnostics directly from a checkout
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/javascript-tutorial/en.javascript.info"><img src="./assets/oss/oss-en.javascript.info.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>JavaScript.info</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>25,557</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-en.javascript.info.svg" alt="" width="25" align="absmiddle"></summary>
-<a href="https://github.com/javascript-tutorial/en.javascript.info/pull/4014">#4014</a> Fix the IndexedDB example <a href="https://github.com/javascript-tutorial/en.javascript.info/pull/4014"><img align="absmiddle" height="16" alt="PR #4014 status" src="https://img.shields.io/github/issues/detail/state/javascript-tutorial/en.javascript.info/4014?label=&amp;style=flat"></a>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-en.javascript.info.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CLA signed</summary>
+<a href="https://github.com/javascript-tutorial/en.javascript.info/pull/4014">#4014</a> Fix the IndexedDB example
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/tornadoweb/tornado"><img src="./assets/oss/oss-tornado.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Tornado</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>22,208</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-tornado.svg" alt="" width="25" align="absmiddle"></summary>
-<a href="https://github.com/tornadoweb/tornado/pull/4012">#4012</a> Demonstrate subdomain testing <a href="https://github.com/tornadoweb/tornado/pull/4012"><img align="absmiddle" height="16" alt="PR #4012 status" src="https://img.shields.io/github/issues/detail/state/tornadoweb/tornado/4012?label=&amp;style=flat"></a>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-tornado.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · Actions passed</summary>
+<a href="https://github.com/tornadoweb/tornado/pull/4012">#4012</a> Demonstrate subdomain testing
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/trekhleb/learn-python"><img src="./assets/oss/oss-learn-python.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Learn Python</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>18,799</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-learn-python.svg" alt="" width="25" align="absmiddle"></summary>
-<a href="https://github.com/trekhleb/learn-python/pull/117">#117</a> Add numeric edge cases <a href="https://github.com/trekhleb/learn-python/pull/117"><img align="absmiddle" height="16" alt="PR #117 status" src="https://img.shields.io/github/issues/detail/state/trekhleb/learn-python/117?label=&amp;style=flat"></a>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-learn-python.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · Required check missing</summary>
+<a href="https://github.com/trekhleb/learn-python/pull/117">#117</a> Add numeric edge cases
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/datawhalechina/all-in-rag"><img src="./assets/oss/oss-all-in-rag.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>All-in-RAG</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>13,824</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-all-in-rag.svg" alt="" width="25" align="absmiddle"></summary>
-<a href="https://github.com/datawhalechina/all-in-rag/pull/173">#173</a> Preview images in retrieval examples <a href="https://github.com/datawhalechina/all-in-rag/pull/173"><img align="absmiddle" height="16" alt="PR #173 status" src="https://img.shields.io/github/issues/detail/state/datawhalechina/all-in-rag/173?label=&amp;style=flat"></a>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>13,825</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-all-in-rag.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong></summary>
+<a href="https://github.com/datawhalechina/all-in-rag/pull/173">#173</a> Preview images in retrieval examples
 </details></td>
 </tr>
 </tbody>
 </table>
 
-<sub>Stars on 2026-12-27 · [Explore contributions in 3D](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow)</sub>
+<sub>PR status updated 2026-12-27 · Stars on 2026-12-27 · [Explore contributions in 3D](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow)</sub>
 
 <!-- /upstream-projects -->
 

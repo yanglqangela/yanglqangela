@@ -11,7 +11,7 @@ Drag the sky to orbit, scroll or pinch to zoom, and drag individual nodes to mov
 - **Projects** keeps DOHX at the center of the overview. Select any planet to highlight its connections and read its workflow. Blue crystals represent technologies. A lock marks projects whose source is private.
 - **[Lab](https://yanglqangela.github.io/yanglqangela/#group=lab)** collects learning projects and smaller repositories. Their planets are smaller in the overview and grow when selected. Use the arrows to browse a group or search to reach a project outside the current view.
 - **Tech stack** connects projects to the tools they use. Open a project's evidence links to see implementations or published case notes. A portfolio record describes the scope of that case. The linked code may cover only part of it.
-- **Open source** groups submissions by upstream repository. Open **PR list** to compare star counts and expand a project's submissions. Each gem represents one pull request. Follow its number for the current review and merge status.
+- **Open source** groups contributions by upstream repository. Open the [PR list](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow&list=1) to filter by status or find workflows waiting for approval. Each gem represents one PR. Open counts exclude drafts. Closed counts exclude merges. The CI filter includes drafts and counts PRs, even when several workflows need approval. Follow a PR number for the latest checks and reviews.
 
 The map is rendered with [3d-force-graph](https://github.com/vasturiano/3d-force-graph) and [Three.js](https://github.com/mrdoob/three.js). An SVG view preserves navigation and references on devices without WebGL 2. The site runs from static files and makes no requests for GitHub credentials.
 
@@ -62,7 +62,9 @@ DOHX and DO&SH use a reviewed snapshot of their dependencies. The website shows 
 
 ## Editorial changes
 
-The profile and 3D view share the pull request list in `data.js`, dated star counts in `ledger.js` and icons in `pixels.js`. Run `npm run profile` after editing these inputs to refresh the profile table and SVG files. `npm test` checks that they match.
+The profile and 3D view share the public PR list in `data.js`, dated status and star counts in `progress.json`, and icons in `pixels.js`. Run `npm run sync -- /path/to/pr-status.json` with verified public records to refresh the snapshot, profile table and SVG files. An optional second file maps upstream repository names to current star counts. The sync only exports status fields for listed public PRs by this account. Keep the full monitor file outside the repository. Dates change when the corresponding data changes.
+
+Use `npm run profile` to regenerate the table from the bundled snapshot. Run `npm test` and `npm run build` before publishing the profile and static site.
 
 To give a project a custom description or business connections, add it to `data.js`, map its sources in `live.js`, and check desktop and mobile positions in `model.js`. The featured profile cards, business relationships and PR selections are hand-picked. The evidence links in the bundled data point to specific revisions so a visitor can still inspect the original examples. Labels in the bundled catalog use a Chinese and English pair separated by `|`. The tests compare the profile and the atlas contribution links.
 

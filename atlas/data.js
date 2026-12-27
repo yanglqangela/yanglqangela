@@ -537,6 +537,39 @@ const submitted = [
     'JavaScript.info',
     [[4014, '修正 IndexedDB 初始化示例|Fix the IndexedDB example']],
   ],
+  [
+    'stablyai/orca',
+    'Orca',
+    [[86191, '分离项目移除和工作区删除操作|Keep project removal separate from workspace deletion']],
+  ],
+  [
+    'farion1231/cc-switch',
+    'CC Switch',
+    [[11050, '在聚合设置中复制已发布的模型 ID|Copy published model IDs from aggregation settings']],
+  ],
+  [
+    '2dust/v2rayN',
+    'v2rayN',
+    [
+      [10977, '保存配置时备份外部修改|Back up external config edits before saving'],
+      [10976, '按原始下载速度排序，仅显示时取整|Sort by full download speed and round only for display'],
+    ],
+  ],
+  [
+    'CherryHQ/cherry-studio',
+    'Cherry Studio',
+    [[30471, '在聊天端点传递 AiHubMix GPT 推理选项|Pass AiHubMix reasoning options to the chat endpoint']],
+  ],
+  [
+    'assafelovic/gpt-researcher',
+    'GPT Researcher',
+    [[2647, '支持在源码目录直接运行服务商诊断|Run provider diagnostics directly from a checkout']],
+  ],
+  [
+    'DIYgod/RSSHub',
+    'RSSHub',
+    [[24358, '为世界气象组织全球季节气候报告添加订阅源|Add a feed for WMO seasonal climate reports']],
+  ],
 ]
 export const contributions = submitted.map(([repo, title, prs]) => ({
   id: 'oss-' + repo.split('/')[1],

@@ -1,0 +1,113 @@
+{
+  "asOf": "2026-12-27",
+  "starsAsOf": "2026-12-27",
+  "stars": {
+    "infiniflow/ragflow": 95937,
+    "apache/echarts": 68055,
+    "volcengine/OpenViking": 44138,
+    "date-fns/date-fns": 36673,
+    "tornadoweb/tornado": 22208,
+    "datawhalechina/hello-agents": 91100,
+    "datawhalechina/self-llm": 33042,
+    "datawhalechina/all-in-rag": 13825,
+    "trekhleb/learn-python": 18799,
+    "javascript-tutorial/en.javascript.info": 25557,
+    "stablyai/orca": 215824,
+    "farion1231/cc-switch": 164329,
+    "2dust/v2rayN": 123840,
+    "CherryHQ/cherry-studio": 54845,
+    "assafelovic/gpt-researcher": 31360,
+    "DIYgod/RSSHub": 47822
+  },
+  "requests": {
+    "https://github.com/infiniflow/ragflow/pull/23926": {
+      "state": "open",
+      "ci": "skipped",
+      "startupFailure": true,
+      "assistantFailure": true
+    },
+    "https://github.com/infiniflow/ragflow/pull/23927": {
+      "state": "open",
+      "ci": "skipped",
+      "startupFailure": true,
+      "assistantFailure": true
+    },
+    "https://github.com/infiniflow/ragflow/pull/23928": {
+      "state": "open",
+      "ci": "skipped",
+      "startupFailure": true,
+      "assistantFailure": true
+    },
+    "https://github.com/apache/echarts/pull/22084": {
+      "state": "open",
+      "waiting": 1,
+      "review": "REVIEW_REQUIRED",
+      "milestone": "6.2.0"
+    },
+    "https://github.com/volcengine/OpenViking/pull/9928": {
+      "state": "open",
+      "waiting": 4,
+      "cla": true,
+      "review": "REVIEW_REQUIRED"
+    },
+    "https://github.com/date-fns/date-fns/pull/4712": {
+      "state": "open",
+      "waiting": 5,
+      "review": "REVIEW_REQUIRED"
+    },
+    "https://github.com/tornadoweb/tornado/pull/4012": {
+      "state": "open",
+      "ci": "passed"
+    },
+    "https://github.com/datawhalechina/hello-agents/pull/1123": {
+      "state": "open"
+    },
+    "https://github.com/datawhalechina/hello-agents/pull/1124": {
+      "state": "open"
+    },
+    "https://github.com/datawhalechina/self-llm/pull/548": {
+      "state": "open"
+    },
+    "https://github.com/datawhalechina/self-llm/pull/549": {
+      "state": "open"
+    },
+    "https://github.com/datawhalechina/all-in-rag/pull/173": {
+      "state": "open"
+    },
+    "https://github.com/trekhleb/learn-python/pull/117": {
+      "state": "open",
+      "ci": "missing"
+    },
+    "https://github.com/javascript-tutorial/en.javascript.info/pull/4014": {
+      "state": "open",
+      "cla": true
+    },
+    "https://github.com/stablyai/orca/pull/86191": {
+      "state": "draft",
+      "waiting": 3
+    },
+    "https://github.com/farion1231/cc-switch/pull/11050": {
+      "state": "open",
+      "waiting": 1
+    },
+    "https://github.com/2dust/v2rayN/pull/10977": {
+      "state": "open",
+      "waiting": 1
+    },
+    "https://github.com/2dust/v2rayN/pull/10976": {
+      "state": "open",
+      "waiting": 2
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30471": {
+      "state": "draft",
+      "ci": "skipped"
+    },
+    "https://github.com/assafelovic/gpt-researcher/pull/2647": {
+      "state": "open",
+      "waiting": 2
+    },
+    "https://github.com/DIYgod/RSSHub/pull/24358": {
+      "state": "closed"
+    }
+  }
+}

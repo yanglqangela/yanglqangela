@@ -14,7 +14,18 @@ import { icon } from './icons.js'
 import { loadUpdates } from './live.js'
 import { discover, registerProjects } from './discovery.js'
 import { makeView } from './view.js'
-import { table, pixel, stars, snapshot, countLabel, ranked } from './ledger.js'
+import {
+  asOf,
+  cardStatus,
+  table,
+  pixel,
+  stars,
+  snapshot,
+  countLabel,
+  ranked,
+  filters,
+  filtersHTML,
+} from './ledger.js'
 const $ = (id) => document.getElementById(id)
 const total = contributions.reduce((sum, p) => sum + p.requests.length, 0)
 const t = (s) => tr(s, locale)
@@ -36,12 +47,25 @@ ledger.setAttribute('aria-labelledby', 'ledgerTitle')
 document.body.append(ledger)
 ledger.onclick = (e) => {
   if (e.target === ledger) ledger.close()
+  const button = e.target.closest('button[data-filter]')
+  if (!button) return
+  const filter = button.dataset.filter
+  for (const b of ledger.querySelectorAll('button[data-filter]')) b.setAttribute('aria-pressed', b === button)
+  ledger.querySelector('.pr-table').innerHTML = table(t, pixel, state.focus, filter)
+  ledger.scrollTop = 0
+  const params = new URLSearchParams(location.hash.slice(1))
+  params.set('list', '1')
+  params.set('status', filter)
+  history.replaceState(null, '', '#' + params.toString())
 }
 function showLedger() {
+  const fromHash = new URLSearchParams(location.hash.slice(1)).get('status')
+  const filter = filters.includes(fromHash) ? fromHash : 'all'
   ledger.innerHTML = `<section><div class="ledgerTitle"><h2 id="ledgerTitle">${pixel('chest', 30)} ${t(modeNames.open)}</h2>
     <button data-action="dismiss" aria-label="${t('关闭|Close')}">${icon('close')}</button></div>
-    ${table(t, pixel, state.focus)}
-    <p>${t('星标统计日期|Stars on')} ${snapshot} · ${t('点击 PR 编号查看最新状态|Select a PR number for its current status')}</p></section>`
+    <div class="pr-filters" role="group" aria-label="${t('按状态筛选|Filter by status')}">${filtersHTML(t, filter)}</div>
+    <div class="pr-table">${table(t, pixel, state.focus, filter)}</div>
+    <p>${t('状态更新|Status updated')} ${asOf} · ${t('星标统计日期|Stars on')} ${snapshot} · ${t('点击 PR 编号查看最新状态|Select a PR number for its current status')}</p></section>`
   ledger.showModal()
   ledger.scrollTop = 0
 }
@@ -61,13 +85,14 @@ function read() {
   state = normalize(Object.fromEntries(params))
   render()
   if (state.mode === 'open' && params.get('list') === '1') {
-    if (!ledger.open) showLedger()
+    showLedger()
   } else if (ledger.open) ledger.close()
 }
 ledger.onclose = () => {
   const params = new URLSearchParams(location.hash.slice(1))
   if (params.get('list') === '1') {
     params.delete('list')
+    params.delete('status')
     history.replaceState(null, '', '#' + params.toString())
   }
 }
@@ -318,7 +343,7 @@ function renderPanel(n) {
   } else {
     const count = n.requests.length
     contents = `<button class="tally" data-action="ledger" title="${t('星标统计日期|Stars on')} ${snapshot}">${pixel('star', 16)} ${stars(n)} <span>·</span> ${countLabel(count)} ${pixel(n.id, 10 + count * 15, count)} <strong>${t('全部贡献|View all')} ${icon('right', 14)}</strong></button>
-      <div class="requests">${n.requests.map((r) => ext(r.url, `<span><code>#${r.number}</code>${t(r.label)}</span>`)).join('')}</div>
+      <div class="requests">${n.requests.map((r) => ext(r.url, `<span><code>#${r.number}</code>${t(r.label)}${cardStatus(r, t)}</span>`)).join('')}</div>
       ${sourceLinks(n)}
       ${n.id === 'oss-echarts' ? '<h3>' + t('实际使用|Used in') + '</h3>' + selector(byId.get('asset')) : ''}
       <h3>${t('其他贡献|Other contributions')}</h3>

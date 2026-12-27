@@ -7,7 +7,9 @@ import { frameFor, orbitFit, avoidOcclusion, captions } from './layout.js'
 import { route, connect } from './orbits.js'
 import { all, byId, projects, tech, projectsUsing, groups, contributions, relations } from './data.js'
 import { tr, initial, normalize, search, graphFor } from './model.js'
-import { table, pixel, ranked, stars } from './ledger.js'
+import { table, pixel, ranked, stars, totals, statusOf, matches, statusLine, filters } from './ledger.js'
+import { projectSnapshot, projectStatus } from './pr-status.js'
+import progress from './progress.json' with { type: 'json' }
 
 test('unique IDs, valid references, no orphaned tools', () => {
   assert.equal(all.length, byId.size)
@@ -41,9 +43,99 @@ test('every upstream contribution corresponds to an existing PR in the profile',
     [...md.matchAll(/https:\/\/github.com\/(?!yanglqangela\/)[\w.-]+\/[\w.-]+\/pull\/\d+/g)].map((m) => m[0]),
   )
   const urls = contributions.flatMap((n) => n.requests.map((r) => r.url))
-  assert.equal(links.size, 14)
+  assert.deepEqual(links, new Set(Object.keys(progress.requests)))
+  assert.equal(links.size, totals.all)
   assert.equal(urls.length, links.size)
   assert.deepEqual(new Set(urls), links)
+})
+test('public PR snapshots omit monitor details and never publish unknown records', () => {
+  const url = 'https://github.com/example/tool/pull/12'
+  const project = { repo: 'https://github.com/example/tool', requests: [{ url }] }
+  const row = {
+    url,
+    author: 'yanglqangela',
+    isPublic: true,
+    headRepository: 'yanglqangela/tool',
+    state: 'OPEN',
+    isDraft: true,
+    workflows: [{ conclusion: 'action_required' }, { conclusion: 'action_required' }],
+    checks: [],
+    comments: [{ body: 'omitted' }],
+  }
+  const sync = (obj, previous = {}, date = '2026-12-25') =>
+    projectSnapshot(
+      [project],
+      { [url]: obj, unlisted: row },
+      previous,
+      { 'example/tool': 214, unlisted: 321 },
+      date,
+    )
+  const sample = sync(row)
+  assert.deepEqual(sample.requests, { [url]: { state: 'draft', waiting: 2 } })
+  assert.deepEqual(sample.stars, { 'example/tool': 214 })
+  assert.deepEqual(sync(row, sample, '2026-12-26'), sample)
+  for (const invalid of [
+    undefined,
+    { ...row, author: 'other' },
+    { ...row, isPublic: false },
+    { ...row, headRepository: 'someone/tool' },
+    { ...row, url: 'mismatch' },
+    { ...row, state: 'UNKNOWN' },
+  ])
+    assert.throws(() => sync(invalid))
+  const closed = sync({ ...row, state: 'CLOSED' }, sample, '2026-12-26')
+  assert.equal(closed.asOf, '2026-12-26')
+  assert.equal(closed.starsAsOf, '2026-12-25')
+  assert.deepEqual(closed.requests[url], { state: 'closed' })
+  assert.deepEqual(projectStatus(url, { ...row, state: 'CLOSED', mergedAt: '2026-12-26T10:00:00Z' }), {
+    state: 'merged',
+  })
+})
+test('check outcomes and review requirements stay independent from the merge state', () => {
+  const url = 'https://github.com/example/tool/pull/2'
+  const status = (workflows, fields = {}) =>
+    projectStatus(url, {
+      url,
+      author: 'yanglqangela',
+      isPublic: true,
+      headRepository: 'yanglqangela/tool',
+      state: 'OPEN',
+      isDraft: false,
+      checks: [],
+      workflows: workflows.map((conclusion) => ({ conclusion })),
+      ...fields,
+    })
+  assert.deepEqual(status([]), { state: 'open' })
+  assert.deepEqual(status(['startup_failure', 'skipped']), {
+    state: 'open',
+    ci: 'skipped',
+    startupFailure: true,
+  })
+  assert.deepEqual(status(['success', 'action_required'], { reviewDecision: 'REVIEW_REQUIRED' }), {
+    state: 'open',
+    waiting: 1,
+    review: 'REVIEW_REQUIRED',
+  })
+  assert.equal(status(['failure', 'skipped']).ci, 'failed')
+  assert.equal(status(['success']).ci, 'passed')
+  assert.equal(status([], { requiredChecksMissing: ['test'] }).ci, 'missing')
+  assert.equal(status(['success'], { milestone: { title: '<script>' } }).milestone, undefined)
+})
+test('filters count each PR once and show the same public links in both languages', () => {
+  const prs = contributions.flatMap((p) => p.requests)
+  assert.equal(totals.all, totals.open + totals.draft + totals.closed + totals.merged)
+  assert.equal(totals.waiting, prs.filter((r) => statusOf(r).waiting > 0).length)
+  for (const lang of ['en', 'zh']) {
+    const t = (s) => tr(s, lang)
+    for (const filter of filters) {
+      const html = table(t, pixel, 'oss-ragflow', filter)
+      assert.equal((html.match(/\/pull\/\d+"/g) || []).length, totals[filter])
+      for (const r of prs) {
+        assert.equal(html.includes('href="' + r.url + '"'), matches(r, filter))
+        assert.doesNotMatch(statusLine(r, t), /undefined|\|/)
+      }
+    }
+  }
 })
 test('untrusted hash parameters normalize to known graph nodes', () => {
   for (const s of [{}, { focus: '__proto__' }, { mode: 'open', focus: '<script>' }])

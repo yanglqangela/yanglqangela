@@ -977,6 +977,84 @@ aside p.desc,
   line-height: 1.55;
   font-size: 15px;
 }
+.pr-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+.pr-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 7px;
+  border: 1px solid #354152;
+  padding: 6px 10px;
+  background: #151d29;
+  color: #c9d3e4;
+  font-size: 13px;
+}
+.pr-filters button[aria-pressed='true'],
+.pr-filters button:hover {
+  background: #18375b;
+  border-color: #589ee9;
+  color: #f1f6ff;
+}
+.pr-filters b {
+  font-variant-numeric: tabular-nums;
+}
+.pr-filters [data-filter='open'] b,
+.pr-state.open {
+  color: #67dda1;
+}
+.pr-filters [data-filter='draft'] b,
+.pr-state.draft {
+  color: #b1bed1;
+}
+.pr-filters [data-filter='closed'] b,
+.pr-state.closed {
+  color: #ff8d9b;
+}
+.pr-filters [data-filter='merged'] b,
+.pr-state.merged {
+  color: #c7a3ff;
+}
+.pr-filters [data-filter='waiting'] b {
+  color: #ffce78;
+}
+.pr-state {
+  font-size: 0.9em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pr-state::before {
+  content: '';
+  display: inline-block;
+  vertical-align: 0.1em;
+  margin-right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pr-progress {
+  color: #b2c1d7;
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+}
+.pr-progress .pr-state {
+  margin-right: 5px;
+  font-size: inherit;
+}
+#ledger sub {
+  color: #b5c6dd;
+  font-size: 12px;
+  vertical-align: baseline;
+}
+#ledger details[open] summary {
+  margin-bottom: 5px;
+}
 #ledger td,
 #ledger th {
   padding: 9px 13px;
@@ -1019,6 +1097,14 @@ aside p.desc,
   }
   #ledger thead {
     display: none;
+  }
+  .pr-filters {
+    gap: 5px;
+  }
+  .pr-filters button {
+    padding: 6px 8px;
+    gap: 4px;
+    font-size: 12px;
   }
   #ledger table,
   #ledger tbody {

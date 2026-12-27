@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { sprite } from './pixels.js'
-import { snapshot, table } from './ledger.js'
+import { asOf, overview, snapshot, table } from './ledger.js'
 import { tr } from './model.js'
 
 // Only replace the upstream PR table. Keep the project cards, index and personal merges.
@@ -24,8 +24,12 @@ const section =
   '## ' +
   image('chest', 32) +
   ' Open source\n\n' +
+  overview() +
+  '\n\n' +
   table((s) => tr(s, 'en'), image) +
-  '\n\n<sub>Stars on ' +
+  '\n\n<sub>PR status updated ' +
+  asOf +
+  ' · Stars on ' +
   snapshot +
   ' · [Explore contributions in 3D](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow)</sub>'
 const header = '<!-- upstream-projects -->'

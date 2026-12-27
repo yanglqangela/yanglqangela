@@ -1,0 +1,62 @@
+// Publish only the fields needed to draw a status. Never copy the monitor record.
+export function projectStatus(url, pr) {
+  if (
+    !pr ||
+    pr.url !== url ||
+    pr.author !== 'yanglqangela' ||
+    pr.isPublic !== true ||
+    !pr.headRepository?.startsWith('yanglqangela/') ||
+    !['OPEN', 'CLOSED', 'MERGED'].includes(pr.state) ||
+    (pr.state === 'OPEN' && typeof pr.isDraft !== 'boolean')
+  ) {
+    throw Error('Unverified PR ' + url)
+  }
+  if (pr.mergedAt || pr.state === 'MERGED') return { state: 'merged' }
+  if (pr.state === 'CLOSED') return { state: 'closed' }
+  const state = pr.isDraft ? 'draft' : 'open'
+  const out = { state }
+  const jobs = pr.workflows
+  const checks = pr.checks
+  const waiting = jobs.filter((w) => w.awaitingApproval || w.conclusion === 'action_required').length
+  if (waiting) out.waiting = waiting
+  const results = new Set([
+    ...checks.map((c) => c.state.toLowerCase()),
+    ...jobs.map((w) => w.conclusion || w.status),
+  ])
+  const has = (...names) => names.some((n) => results.has(n))
+  if (has('failure', 'failed', 'error', 'timed_out')) out.ci = 'failed'
+  else if (has('in_progress', 'queued', 'waiting', 'pending', 'requested')) out.ci = 'running'
+  else if (has('cancelled', 'canceled')) out.ci = 'cancelled'
+  else if (has('skipped')) out.ci = 'skipped'
+  else if (pr.requiredChecksMissing?.length) out.ci = 'missing'
+  else if (jobs.length && jobs.every((w) => w.conclusion === 'success')) out.ci = 'passed'
+  if (has('startup_failure')) out.startupFailure = true
+  if (jobs.some((w) => w.name === 'PR Assistant' && w.conclusion === 'startup_failure'))
+    out.assistantFailure = true
+  if (checks.some((c) => c.name === 'license/cla' && c.state === 'SUCCESS')) out.cla = true
+  if (pr.mergeable === 'CONFLICTING') out.conflict = true
+  if (['CHANGES_REQUESTED', 'APPROVED', 'REVIEW_REQUIRED'].includes(pr.reviewDecision))
+    out.review = pr.reviewDecision
+  if (/^\d+\.\d+(?:\.\d+)?$/.test(pr.milestone?.title)) out.milestone = pr.milestone.title
+  return out
+}
+
+export function projectSnapshot(projects, records, previous, counts, today) {
+  const stars = {},
+    requests = {}
+  for (const project of projects) {
+    const name = project.repo.slice('https://github.com/'.length)
+    const n = counts[name]
+    if (!Number.isSafeInteger(n) || n < 0) throw Error('Missing star count for ' + name)
+    stars[name] = n
+    for (const { url } of project.requests) requests[url] = projectStatus(url, records[url])
+  }
+  // Each date refers to the last change in that dataset, not the last poll.
+  const changed = (key, data) => JSON.stringify(previous[key]) !== JSON.stringify(data)
+  return {
+    asOf: changed('requests', requests) ? today : previous.asOf,
+    starsAsOf: changed('stars', stars) ? today : previous.starsAsOf,
+    stars,
+    requests,
+  }
+}

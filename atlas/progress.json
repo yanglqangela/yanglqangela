@@ -84,8 +84,7 @@
     },
     "https://github.com/stablyai/orca/pull/86191": {
       "state": "open",
-      "waiting": 6,
-      "discussion": true
+      "ci": "running"
     },
     "https://github.com/farion1231/cc-switch/pull/11050": {
       "state": "open",

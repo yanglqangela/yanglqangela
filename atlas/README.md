@@ -1,6 +1,6 @@
 # Project atlas
 
-[Explore in 3D](https://yanglqangela.github.io/yanglqangela/) · [中文](https://yanglqangela.github.io/yanglqangela/#mode=map&focus=docqa&lang=zh) · [English](https://yanglqangela.github.io/yanglqangela/#mode=map&focus=docqa&lang=en)
+[Explore in 3D](https://yanglqangela.github.io/yanglqangela/) · [中文](https://yanglqangela.github.io/yanglqangela/#mode=map&focus=dohx&lang=zh) · [English](https://yanglqangela.github.io/yanglqangela/#mode=map&focus=dohx&lang=en)
 
 Select a project to see its workflow and evidence. Open **Tech stack** to explore its tools. Select a tool to reverse the lookup. Press `/` to search by name, business area, technology or PR number. The URL records the current selection and language.
 
@@ -8,10 +8,10 @@ Drag the sky to orbit, scroll or pinch to zoom, and drag individual nodes to mov
 
 ## Reading the map
 
-- **Projects** shows selected connections. Planets represent projects and blue crystals represent technologies. Select a planet to bring it to the center and read what each connection means. Some projects share a business problem. Others are linked because one hosts a case study of the other.
+- **Projects** keeps DOHX at the center of the overview. Select any planet to highlight its connections and read its workflow. Blue crystals represent technologies. A lock marks projects whose source is private.
 - **[Lab](https://yanglqangela.github.io/yanglqangela/#group=lab)** collects learning projects and smaller repositories. Their planets are smaller in the overview and grow when selected. Use the arrows to browse a group or search to reach a project outside the current view.
 - **Tech stack** connects projects to the tools they use. Open a project's evidence links to see implementations or published case notes. A portfolio record describes the scope of that case. The linked code may cover only part of it.
-- **Open source** groups submissions by upstream repository. Follow each PR for its current status. A contribution link alone does not imply that the library was used in a product.
+- **Open source** groups submissions by upstream repository. Open **PR list** to compare star counts and expand a project's submissions. Each gem represents one pull request. Follow its number for the current review and merge status.
 
 The map is rendered with [3d-force-graph](https://github.com/vasturiano/3d-force-graph) and [Three.js](https://github.com/mrdoob/three.js). An SVG view preserves navigation and references on devices without WebGL 2. The site runs from static files and makes no requests for GitHub credentials.
 
@@ -52,11 +52,17 @@ The atlas checks the README for a clear purpose and usage instructions. It looks
 
 Each visit checks up to ten uncached repositories, starting with the most recently pushed. The browser can reuse a result for 24 hours while the repository name, ID and update times stay the same. Incomplete checks expire after five minutes. If GitHub cannot supply a list, the bundled projects and three published Lab examples remain available.
 
-### DO&SH and Job Radar
+### Private projects
+
+[DOHX](https://yanglqangela.github.io/yanglqangela/#focus=dohx) describes the Java implementation. Its 13-module Spring Boot backend serves the web and mobile applications. The atlas keeps this implementation separate from the earlier portfolio prototype.
+
+DOHX and DO&SH use a reviewed snapshot of their dependencies. The website shows their workflows and technology links without requesting private files or publishing private repository URLs. Updates to private code need a new source review and a refresh of the bundled summary.
 
 [Job Radar's portfolio](https://github.com/yanglqangela/job-radar/blob/main/content/portfolio.json) includes the [DO&SH case study](https://yanglqangela.github.io/job-radar/#/project/dosh-global). The two planets link to each other through that record. The [DO&SH planet](https://yanglqangela.github.io/yanglqangela/#focus=dosh) gains a source link once the account has a matching public repository with code. Names such as `dosh-global` and `DO-SH` work automatically. For a different name, add the `atlas-dosh` topic to the source repository. An ambiguous match leaves the case study in place without guessing a source link.
 
 ## Editorial changes
+
+The profile and 3D view share the pull request list in `data.js`, dated star counts in `ledger.js` and icons in `pixels.js`. Run `npm run profile` after editing these inputs to refresh the profile table and SVG files. `npm test` checks that they match.
 
 To give a project a custom description or business connections, add it to `data.js`, map its sources in `live.js`, and check desktop and mobile positions in `model.js`. The featured profile cards, business relationships and PR selections are hand-picked. The evidence links in the bundled data point to specific revisions so a visitor can still inspect the original examples. Labels in the bundled catalog use a Chinese and English pair separated by `|`. The tests compare the profile and the atlas contribution links.
 

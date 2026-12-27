@@ -9,7 +9,6 @@ export const slugs = {
   dosh: 'dosh-global',
   research: 'cpi',
   learn: 'zhixing-code',
-  space: 'dohx-main',
   skills: 'skillshub',
   crm: 'crm-hermes-mvp',
   asset: 'compute-asset-platform',
@@ -19,11 +18,17 @@ const names = new Map(
 )
 for (const [name, id] of Object.entries({
   'spring-boot-starter-web': 'spring',
+  'spring-boot-starter-webmvc': 'spring',
+  'spring-boot-starter-data-redis': 'redis',
+  'mysql-connector-j': 'mysql',
+  'spring-boot-starter-flyway': 'flyway',
+  'mybatis-plus-spring-boot4-starter': 'mybatis',
   'tavily-python': 'tavily',
   'element-plus': 'element',
   'llm / web search': 'websearch',
   '@dcloudio/uni-app': 'uni',
   pg: 'postgres',
+  psycopg: 'postgres',
   mysql2: 'mysql',
 }))
   names.set(name, id)
@@ -52,7 +57,14 @@ function record(raw, id) {
   if (!plain(item.pitch) || !Array.isArray(item.stack) || !item.stack.every(plain)) return
   const tools = mapTools(item.stack)
   if (!tools.length) return
-  return { zh: plain(item.pitch), en: plain(item.pitchEn), role: plain(item.role), tools }
+  // The portfolio describes the DO&SH case. Its short stack predates the
+  // source review and cannot replace the implementation's dependencies.
+  return {
+    zh: plain(item.pitch),
+    en: plain(item.pitchEn),
+    role: plain(item.role),
+    tools: id === 'dosh' ? [] : tools,
+  }
 }
 function requirements(text) {
   const packages = text.split(/\r?\n/).flatMap((line) => {

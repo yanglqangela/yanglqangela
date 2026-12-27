@@ -8,6 +8,8 @@ const reserved = new Set([
   account,
   account + '.github.io',
   '.github',
+  'dohx-main',
+  'dohx',
   ...Object.values(slugs),
   ...projects.flatMap((p) => [p.repo?.split('/').at(-1), ...p.title.toLowerCase().split('|')]),
 ])
@@ -37,6 +39,7 @@ function original(r) {
 function doshMatch(r) {
   if (Array.isArray(r.topics) && r.topics.includes('atlas-dosh')) return 3
   const name = r.name.toLowerCase().replace(/[-._]/g, '')
+  if (/^do(?:and)?shoverseaswebsite(?:geo)?$/.test(name)) return 4
   if (/^do(?:and)?shglobal$/.test(name)) return 2
   return /^do(?:and)?sh$/.test(name) ? 1 : 0
 }
@@ -54,19 +57,36 @@ async function doshSource(repos, fetcher) {
   if (!possible.length || (possible.length > 1 && doshMatch(possible[0]) === doshMatch(possible[1]))) return
   const repo = possible[0]
   const loaded = new Map()
-  for (const file of ['package.json', 'web/package.json', 'frontend/package.json']) {
-    const body = await readPublic(
-      'https://raw.githubusercontent.com/' + repo.full_name + '/HEAD/' + file,
-      fetcher,
+  const tree = await repositoryTree(repo, fetcher)
+  const manifests = tree && manifestPaths(tree).slice(0, 6)
+  if (manifests?.length) {
+    await Promise.all(
+      manifests.map(async (path) => {
+        const body = await readPublic(
+          'https://raw.githubusercontent.com/' + repo.full_name + '/HEAD/' + path,
+          fetcher,
+        )
+        if (body) loaded.set(path, body)
+      }),
     )
-    if (body) {
-      loaded.set(file, body)
-      break
-    }
-    if (body === undefined) break
   }
+  if (!loaded.size)
+    for (const file of ['package.json', 'web/package.json', 'frontend/package.json']) {
+      const body = await readPublic(
+        'https://raw.githubusercontent.com/' + repo.full_name + '/HEAD/' + file,
+        fetcher,
+      )
+      if (body) {
+        loaded.set(file, body)
+        break
+      }
+      if (body === undefined) break
+    }
   if (!repo.language && !loaded.size) return
-  return { url: owner + repo.name, tools: toolsFor(repo, [], loaded).filter((id) => knownTools.has(id)) }
+  return {
+    url: owner + repo.name,
+    tools: toolsFor(repo, tree || [], loaded).filter((id) => knownTools.has(id)),
+  }
 }
 function exercise(r) {
   const topics = Array.isArray(r.topics) ? r.topics : []
@@ -254,6 +274,32 @@ function toolsFor(repo, files, loaded) {
   return [...ids].slice(0, 10)
 }
 
+async function repositoryTree(repo, fetcher) {
+  const treeText = await readPublic(
+    api + 'repos/' + repo.full_name + '/git/trees/HEAD?recursive=1',
+    fetcher,
+    2500000,
+  )
+  try {
+    const result = JSON.parse(treeText)
+    if (result?.truncated === false && Array.isArray(result.tree)) return result.tree
+  } catch {
+    /* A separate REST quota applies to trees. */
+  }
+}
+function manifestPaths(tree) {
+  return tree
+    .filter(
+      (e) =>
+        e.type === 'blob' &&
+        e.mode !== '120000' &&
+        e.size < 262144 &&
+        !ignore.test(e.path) &&
+        /^(?:[\w-]+\/){0,3}(?:package\.json|requirements\.txt|pom\.xml)$/.test(e.path),
+    )
+    .map((e) => e.path)
+    .sort((a, b) => a.length - b.length)
+}
 async function inspect(repo, fetcher) {
   if (exercise(repo)) return null
   const base = 'https://raw.githubusercontent.com/' + repo.full_name + '/HEAD/'
@@ -263,18 +309,7 @@ async function inspect(repo, fetcher) {
   let purpose = readme && documentation(readme, repo.description)
   if (readme !== null && !purpose) return null
   if (readme === null && notes.has(repo.id)) return null
-  const treeText = await readPublic(
-    api + 'repos/' + repo.full_name + '/git/trees/HEAD?recursive=1',
-    fetcher,
-    2500000,
-  )
-  let tree
-  try {
-    const result = JSON.parse(treeText)
-    if (result?.truncated === false && Array.isArray(result.tree)) tree = result.tree
-  } catch {
-    /* A separate REST quota applies to trees. */
-  }
+  let tree = await repositoryTree(repo, fetcher)
   if (readme === null) {
     if (!tree) return
     const alt = tree.find(
@@ -332,18 +367,7 @@ async function inspect(repo, fetcher) {
     if (!assessFiles(tree)) return
   } else {
     if (!assessFiles(tree)) return null
-    const paths = tree
-      .filter(
-        (e) =>
-          e.type === 'blob' &&
-          e.mode !== '120000' &&
-          e.size < 262144 &&
-          !ignore.test(e.path) &&
-          /^(?:[\w-]+\/){0,3}(?:package\.json|requirements\.txt|pom\.xml)$/.test(e.path),
-      )
-      .map((e) => e.path)
-      .sort((a, b) => a.length - b.length)
-    await load(paths.slice(0, 3))
+    await load(manifestPaths(tree).slice(0, 3))
   }
   const evidence = assessFiles(tree)
   const tools = toolsFor(repo, tree, loaded)

@@ -7,6 +7,7 @@ import { frameFor, orbitFit, avoidOcclusion, captions } from './layout.js'
 import { route, connect } from './orbits.js'
 import { all, byId, projects, tech, projectsUsing, groups, contributions, relations } from './data.js'
 import { tr, initial, normalize, search, graphFor } from './model.js'
+import { table, pixel, ranked, stars } from './ledger.js'
 
 test('unique IDs, valid references, no orphaned tools', () => {
   assert.equal(all.length, byId.size)
@@ -23,7 +24,8 @@ test('unique IDs, valid references, no orphaned tools', () => {
     assert.equal(p.tech.length, new Set(p.tech).size)
     assert.equal(p.flow.length, 3)
     assert.ok(p.pos.every(Number.isFinite))
-    assert.ok(p.sources.length)
+    assert.ok(p.sources.length || p.privateSource)
+    if (p.privateSource) assert.ok(!p.repo)
     for (const id of p.tech) assert.equal(byId.get(id).kind, 'tech')
     for (const s of p.sources) assert.equal(new URL(s.url).protocol, 'https:')
   }
@@ -50,12 +52,52 @@ test('untrusted hash parameters normalize to known graph nodes', () => {
   assert.equal(normalize({ focus: 'oss-echarts', mode: 'stack' }).mode, 'open')
   assert.equal(normalize({ focus: 'radar', group: 'life' }).group, 'all')
 })
+test('the contribution table groups actual PRs in descending star order and keeps personal merges separate', async () => {
+  const md = await readFile('../README.md', 'utf8')
+  const tableMd = md.split('<!-- upstream-projects -->')[1].split('<!-- /upstream-projects -->')[0]
+  const widget = table((s) => tr(s, 'zh'), pixel, 'oss-echarts')
+  const totals = ranked.map((n) => Number(stars(n).replaceAll(',', '')))
+  assert.ok(totals.every(Number.isSafeInteger))
+  assert.deepEqual(
+    totals,
+    [...totals].sort((a, b) => b - a),
+  )
+  assert.equal((widget.match(/<details open>/g) || []).length, 1)
+  assert.ok(widget.includes('<a href="https://github.com/apache/echarts/pull/22084"'))
+  assert.doesNotMatch(tableMd, /Merged PRs|\/yanglqangela\/(?:agent|first)\/pull\//)
+  for (const html of [widget, tableMd]) {
+    assert.equal((html.match(/<summary>/g) || []).length, contributions.length)
+    for (const p of contributions) {
+      assert.ok(html.includes(stars(p)))
+      for (const r of p.requests) assert.ok(html.includes('>#' + r.number + '</a>'))
+    }
+  }
+  for (const url of ['agent/pull/1', 'first/pull/3']) assert.ok(md.includes('/yanglqangela/' + url))
+})
 test('Chinese, English, dependency and PR discovery', () => {
   assert.equal(search('FastAPI')[0].id, 'fastapi')
   assert.equal(search('算力资产')[0].id, 'asset')
   assert.equal(search('#22084')[0].id, 'oss-echarts')
   assert.ok(search('LangGraph').find((n) => n.id === 'offer'))
   assert.equal(search('zz-no-such-tool').length, 0)
+})
+test('DOHX holds the overview center when opening another project, including DO&SH', () => {
+  assert.equal(initial.focus, 'dohx')
+  assert.equal(normalize({ focus: 'space' }).focus, 'dohx')
+  assert.equal(search('帝欧焕新')[0].id, 'dohx')
+  assert.equal(search('dohx')[0].id, 'dohx')
+  for (const compact of [false, true])
+    for (const focus of ['dohx', 'dosh', 'docqa']) {
+      const { nodes } = graphFor({ ...initial, focus }, compact)
+      const center = nodes.find((n) => n.id === 'dohx')
+      assert.equal(Math.hypot(...center.anchor), 0)
+      assert.deepEqual(
+        nodes.filter((n) => n.rings).map((n) => n.id),
+        ['dohx'],
+      )
+      assert.ok(center.radius > nodes.find((n) => n.id === 'dosh').radius)
+      assert.equal(nodes.find((n) => n.focus).id, focus)
+    }
 })
 for (const compact of [false, true]) {
   test(
@@ -207,14 +249,38 @@ test('one request per public file, no credentials and no derived URLs', async ()
     assert.ok(results.get(p.id).sources.every((s) => !s.ok))
   }
 })
+test('public case notes cannot replace either private implementation with a prototype', async () => {
+  const pair = selected('dohx', 'dosh')
+  const result = await loadUpdates(pair, async (url) => {
+    assert.ok(url.endsWith('/job-radar/main/content/portfolio.json'))
+    return new Response(
+      mockPortfolio(
+        { slug: 'dohx-main', pitch: 'old prototype', stack: ['Express', 'React'] },
+        { slug: 'dosh-global', pitch: '品牌案例', stack: ['Next.js'] },
+      ),
+    )
+  })
+  for (const p of pair) {
+    assert.ok(p.privateSource && !p.repo)
+    assert.deepEqual(result.get(p.id).tech, p.tech)
+    assert.ok(p.sources.every((s) => s.url.startsWith('https://yanglqangela.github.io/job-radar/')))
+  }
+  assert.equal(result.get('dohx').zh, undefined)
+  assert.equal(result.get('dohx').sources.length, 0)
+  assert.equal(result.get('dosh').zh, '品牌案例')
+  for (const id of ['spring', 'java', 'mysql', 'redis', 'mybatis', 'vue', 'uni', 'react'])
+    assert.ok(pair[0].tech.includes(id))
+  for (const id of ['next', 'langchain', 'fastapi', 'postgres', 'sqlalchemy', 'minio'])
+    assert.ok(pair[1].tech.includes(id))
+})
 test('live summary and known technology edges follow the public source in both directions', async () => {
-  const [project] = selected('dosh')
+  const [project] = selected('skills')
   const fallback = project.tech
   const pitch = '跨品牌线索管理'
   const mock = async () =>
     new Response(
       mockPortfolio({
-        slug: 'dosh-global',
+        slug: 'skillshub',
         pitch,
         pitchEn: 'Buyer inquiries',
         stack: ['Redis', 'Vue 3', 'vue', 'Fake toolkit'],
@@ -224,14 +290,14 @@ test('live summary and known technology edges follow the public source in both d
   const result = (await loadUpdates([project], mock)).get(project.id)
   assert.equal(result.zh, pitch)
   assert.equal(result.en, 'Buyer inquiries')
-  assert.deepEqual(result.tech, ['redis', 'vue'])
+  assert.deepEqual(result.tech, ['vue', 'redis'])
   assert.ok(result.sources.every((s) => s.url.startsWith('https://github.com/yanglqangela/')))
   try {
     project.tech = result.tech
-    assert.ok(graphFor({ mode: 'stack', focus: 'redis' }).links.some((x) => x.source === 'dosh'))
-    assert.ok(!graphFor({ mode: 'map', focus: 'dosh' }).nodes.some((x) => x.id === 'nginx'))
+    assert.ok(graphFor({ mode: 'stack', focus: 'redis' }).links.some((x) => x.source === project.id))
+    assert.ok(!graphFor({ mode: 'stack', focus: project.id }).nodes.some((x) => x.id === 'vite'))
     assert.ok(search('redis').includes(project))
-    assert.ok(!search('next.js').includes(project))
+    assert.ok(!search('vite').includes(project))
   } finally {
     project.tech = fallback
   }

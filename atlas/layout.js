@@ -5,19 +5,15 @@ export function arrange(nodes, compact, mode, group) {
   const bounds = compact ? [432, 600] : [974, 666]
   const overview = mode === 'map' && group === 'all'
   const focus = nodes.find((n) => n.focus)
-  const center = nodes[0]
-  if (overview && center !== focus) {
-    const slot = focus.anchor
-    focus.anchor = center.anchor
-    center.anchor = slot
-  }
   for (const n of nodes) {
     const [x, y, z] = n.anchor
     const scale = (eye - z) / eye
     n.anchor = [x * scale, y * scale, z]
     ;[n.x, n.y, n.z] = n.anchor
     n.dot = n.kind === 'tech' && !n.big
-    const main = n.focus && (overview || mode === 'stack')
+    // Keep the overview steady as visitors inspect projects around DOHX.
+    n.central = overview && n.id === 'dohx'
+    const main = n.central || (n.focus && mode === 'stack')
     const size = n.dot
       ? 8.6
       : main || n.kind === 'hub'
@@ -31,7 +27,7 @@ export function arrange(nodes, compact, mode, group) {
               : 30
     // Keep small, remote objects legible while retaining perspective foreshortening.
     n.radius = size * Math.sqrt(scale) * (compact ? 0.73 : 1)
-    n.rings = (n.focus && n.kind !== 'tech') || n.kind === 'hub'
+    n.rings = n.central || (!overview && n.focus && n.kind !== 'tech') || n.kind === 'hub'
   }
   return { eye, bounds, key: [mode, group, compact, mode === 'stack' ? focus.id : ''].join('/') }
 }
@@ -82,7 +78,7 @@ export function avoidOcclusion({ nodes, eye }, frame, m, zoom) {
     const u = (m[0] * x + m[4] * y + m[8] * z) * scale
     const v = (m[1] * x + m[5] * y + m[9] * z) * scale
     const r = n.radius * scale
-    return { n, u, v, x: u, y: v, r, scale, weight: n.focus ? 0.18 : n.dot ? 1.45 : 1 }
+    return { n, u, v, x: u, y: v, r, scale, weight: n.central ? 0 : n.focus ? 0.18 : n.dot ? 1.45 : 1 }
   })
   for (let pass = 0; pass < 10; pass++) {
     let moved = false
@@ -157,6 +153,14 @@ export function captions(points, frame) {
       [x + pad + hw, cy],
       [x - pad - hw, cy],
     ]
+    // A small planet can sit between longer labels on narrow screens.
+    // Try aligning the caption's left or right edge with its planet too.
+    if (n.group === 'lab') {
+      for (const side of [-1, 1]) {
+        const dx = side * Math.max(0, hw - r)
+        for (const dy of [1, -1]) slots.push([cx + dx, y + dy * (pad + hh)])
+      }
+    }
     const valid = ([a, b]) =>
       a - hw >= 1 &&
       a + hw <= w - 1 &&

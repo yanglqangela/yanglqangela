@@ -10,14 +10,14 @@
   <a href="https://yanglqangela.github.io/yanglqangela/">
     <picture>
       <source media="(max-width: 600px)" srcset="./assets/atlas-mobile.png">
-      <img src="./assets/atlas.png" width="100%" alt="Explore the 3D project atlas. Trace projects, experiments, shared tools and open-source contributions.">
+      <img src="./assets/atlas.png" width="100%" alt="Explore the 3D project atlas centered on DOHX. Trace projects, experiments, shared tools and open-source contributions.">
     </picture>
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/yanglqangela/kb-agent"><picture><source media="(max-width: 600px)" srcset="./assets/card-docqa-mobile.png"><img src="./assets/card-docqa.png" width="58%" alt="DocQA · Trace AI answers to the documents they cite. LangGraph and FastAPI."></picture></a>
-  <a href="https://yanglqangela.github.io/yanglqangela/#focus=dosh"><picture><source media="(max-width: 600px)" srcset="./assets/card-dosh-mobile.png"><img src="./assets/card-dosh.png" width="40%" alt="DO&amp;SH · Manage two brands and buyer inquiries in one CMS. Next.js and TypeScript."></picture></a><br>
+  <a href="https://yanglqangela.github.io/yanglqangela/#focus=dosh"><picture><source media="(max-width: 600px)" srcset="./assets/card-dosh-mobile.png"><img src="./assets/card-dosh.png" width="40%" alt="DO&amp;SH · Private · Manage two brands and buyer inquiries in one CMS. Next.js and TypeScript."></picture></a><br>
   <a href="https://yanglqangela.github.io/job-radar/#/project/cpi"><picture><source media="(max-width: 600px)" srcset="./assets/card-tokenstock-mobile.png"><img src="./assets/card-tokenstock.png" width="41%" alt="TokenStock · Trace claims in AI research briefs to web evidence. React and web search."></picture></a>
   <a href="https://yanglqangela.github.io/yanglqangela/#focus=asset"><picture><source media="(max-width: 600px)" srcset="./assets/card-compute-mobile.png"><img src="./assets/card-compute.png" width="57%" alt="Compute Assets · Track server capacity and leases. Vue, ECharts and FastAPI."></picture></a><br>
   <a href="https://yanglqangela.github.io/job-radar/#/project/lq-agent"><picture><source media="(max-width: 600px)" srcset="./assets/card-offerpilot-mobile.png"><img src="./assets/card-offerpilot.png" width="52%" alt="OfferPilot · Match jobs, tailor a résumé and prepare for interviews. Spring Boot and LangGraph."></picture></a>
@@ -36,8 +36,9 @@
 
 | Project | What people can do | Core technologies |
 | :--- | :--- | :--- |
+| <img src="./assets/oss/lock.svg" width="15" alt="Private"> [DOHX](https://yanglqangela.github.io/yanglqangela/#focus=dohx) | Track renovation orders from quote and payment through installation and handover. | Spring Boot, MySQL, React, uni-app |
 | [OfferPilot](https://yanglqangela.github.io/yanglqangela/#focus=offer) | Tailor a résumé to a job, track the application and revisit interview notes. | Spring Boot, FastAPI, LangGraph |
-| [DO&SH](https://yanglqangela.github.io/job-radar/#/project/dosh-global) | Publish catalogs for two brands and manage buyer inquiries in one place. | Next.js, TypeScript, nginx |
+| <img src="./assets/oss/lock.svg" width="15" alt="Private"> [DO&SH](https://yanglqangela.github.io/yanglqangela/#focus=dosh) · [Case study](https://yanglqangela.github.io/job-radar/#/project/dosh-global) | Publish catalogs for two brands and manage buyer inquiries in one place. | Next.js, FastAPI, PostgreSQL, LangChain |
 | [Compute Assets](https://yanglqangela.github.io/yanglqangela/#focus=asset) | Track servers from purchase to repair and review available capacity by month. | Vue, FastAPI, Apache ECharts |
 | [TokenStock](https://yanglqangela.github.io/yanglqangela/#focus=research) | Trace claims in a company research report back to the evidence collected for it. | React, TypeScript, Vite |
 | [DocQA](https://github.com/yanglqangela/kb-agent) | Follow the agent’s tool calls and check the sources it cites. | Python, LangGraph, SQLite |
@@ -47,40 +48,93 @@
 
 </details>
 
-## Open source
+<!-- upstream-projects -->
 
-| Pull request | Change | Status |
-| :--- | :--- | :---: |
-| [RAGFlow](https://github.com/infiniflow/ragflow) [#23926](https://github.com/infiniflow/ragflow/pull/23926) | Keep source links when copying an agent’s reply as Markdown. | [![PR #23926 status](https://img.shields.io/github/issues/detail/state/infiniflow/ragflow/23926?label=PR&style=flat-square)](https://github.com/infiniflow/ragflow/pull/23926) |
-| [Apache ECharts](https://github.com/apache/echarts) [#22084](https://github.com/apache/echarts/pull/22084) | Prevent bars from overlapping when an axis has a break. | [![PR #22084 status](https://img.shields.io/github/issues/detail/state/apache/echarts/22084?label=PR&style=flat-square)](https://github.com/apache/echarts/pull/22084) |
-| [OpenViking](https://github.com/volcengine/OpenViking) [#9928](https://github.com/volcengine/OpenViking/pull/9928) | Let CLI commands accept short paths like `ov ls resources/`. | [![PR #9928 status](https://img.shields.io/github/issues/detail/state/volcengine/OpenViking/9928?label=PR&style=flat-square)](https://github.com/volcengine/OpenViking/pull/9928) |
-| [date-fns](https://github.com/date-fns/date-fns) [#4712](https://github.com/date-fns/date-fns/pull/4712) | Format German AM and PM labels while still parsing `vorm.` and `nachm.`. | [![PR #4712 status](https://img.shields.io/github/issues/detail/state/date-fns/date-fns/4712?label=PR&style=flat-square)](https://github.com/date-fns/date-fns/pull/4712) |
+## <img src="./assets/oss/chest.svg" alt="" width="32" align="absmiddle"> Open source
 
-<details>
-<summary><strong>Agents and APIs</strong> &nbsp;·&nbsp; RAGFlow and Hello Agents</summary>
+<table>
+<thead><tr><th align="left" width="210">Project</th><th align="right" width="124">Stars</th><th align="left" width="600">Pull requests</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/infiniflow/ragflow"><img src="./assets/oss/oss-ragflow.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>RAGFlow</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>95,932</strong></td>
+<td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-ragflow.svg" alt="" width="55" align="absmiddle"></summary>
+<a href="https://github.com/infiniflow/ragflow/pull/23926">#23926</a> Keep citations in copied answers <a href="https://github.com/infiniflow/ragflow/pull/23926"><img align="absmiddle" height="16" alt="PR #23926 status" src="https://img.shields.io/github/issues/detail/state/infiniflow/ragflow/23926?label=&amp;style=flat"></a><br>
+<a href="https://github.com/infiniflow/ragflow/pull/23927">#23927</a> Control prompt visibility in chat responses <a href="https://github.com/infiniflow/ragflow/pull/23927"><img align="absmiddle" height="16" alt="PR #23927 status" src="https://img.shields.io/github/issues/detail/state/infiniflow/ragflow/23927?label=&amp;style=flat"></a><br>
+<a href="https://github.com/infiniflow/ragflow/pull/23928">#23928</a> Discover models from the Python SDK <a href="https://github.com/infiniflow/ragflow/pull/23928"><img align="absmiddle" height="16" alt="PR #23928 status" src="https://img.shields.io/github/issues/detail/state/infiniflow/ragflow/23928?label=&amp;style=flat"></a>
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/datawhalechina/hello-agents"><img src="./assets/oss/oss-hello-agents.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Hello Agents</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,097</strong></td>
+<td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-hello-agents.svg" alt="" width="40" align="absmiddle"></summary>
+<a href="https://github.com/datawhalechina/hello-agents/pull/1123">#1123</a> Handle missing tool arguments <a href="https://github.com/datawhalechina/hello-agents/pull/1123"><img align="absmiddle" height="16" alt="PR #1123 status" src="https://img.shields.io/github/issues/detail/state/datawhalechina/hello-agents/1123?label=&amp;style=flat"></a><br>
+<a href="https://github.com/datawhalechina/hello-agents/pull/1124">#1124</a> Avoid duplicate NPC messages <a href="https://github.com/datawhalechina/hello-agents/pull/1124"><img align="absmiddle" height="16" alt="PR #1124 status" src="https://img.shields.io/github/issues/detail/state/datawhalechina/hello-agents/1124?label=&amp;style=flat"></a>
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/apache/echarts"><img src="./assets/oss/oss-echarts.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Apache ECharts</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>68,056</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-echarts.svg" alt="" width="25" align="absmiddle"></summary>
+<a href="https://github.com/apache/echarts/pull/22084">#22084</a> Prevent bar overlap across an axis break <a href="https://github.com/apache/echarts/pull/22084"><img align="absmiddle" height="16" alt="PR #22084 status" src="https://img.shields.io/github/issues/detail/state/apache/echarts/22084?label=&amp;style=flat"></a>
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/volcengine/OpenViking"><img src="./assets/oss/oss-OpenViking.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>OpenViking</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>44,136</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-OpenViking.svg" alt="" width="25" align="absmiddle"></summary>
+<a href="https://github.com/volcengine/OpenViking/pull/9928">#9928</a> Support CLI path shorthand <a href="https://github.com/volcengine/OpenViking/pull/9928"><img align="absmiddle" height="16" alt="PR #9928 status" src="https://img.shields.io/github/issues/detail/state/volcengine/OpenViking/9928?label=&amp;style=flat"></a>
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/date-fns/date-fns"><img src="./assets/oss/oss-date-fns.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>date-fns</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>36,673</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-date-fns.svg" alt="" width="25" align="absmiddle"></summary>
+<a href="https://github.com/date-fns/date-fns/pull/4712">#4712</a> Support German day-period abbreviations <a href="https://github.com/date-fns/date-fns/pull/4712"><img align="absmiddle" height="16" alt="PR #4712 status" src="https://img.shields.io/github/issues/detail/state/date-fns/date-fns/4712?label=&amp;style=flat"></a>
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/datawhalechina/self-llm"><img src="./assets/oss/oss-self-llm.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Self-LLM</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>33,042</strong></td>
+<td><details open><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-self-llm.svg" alt="" width="40" align="absmiddle"></summary>
+<a href="https://github.com/datawhalechina/self-llm/pull/548">#548</a> Update Qwen3 deployment <a href="https://github.com/datawhalechina/self-llm/pull/548"><img align="absmiddle" height="16" alt="PR #548 status" src="https://img.shields.io/github/issues/detail/state/datawhalechina/self-llm/548?label=&amp;style=flat"></a><br>
+<a href="https://github.com/datawhalechina/self-llm/pull/549">#549</a> Correct BGE-M3 training input <a href="https://github.com/datawhalechina/self-llm/pull/549"><img align="absmiddle" height="16" alt="PR #549 status" src="https://img.shields.io/github/issues/detail/state/datawhalechina/self-llm/549?label=&amp;style=flat"></a>
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/javascript-tutorial/en.javascript.info"><img src="./assets/oss/oss-en.javascript.info.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>JavaScript.info</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>25,557</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-en.javascript.info.svg" alt="" width="25" align="absmiddle"></summary>
+<a href="https://github.com/javascript-tutorial/en.javascript.info/pull/4014">#4014</a> Fix the IndexedDB example <a href="https://github.com/javascript-tutorial/en.javascript.info/pull/4014"><img align="absmiddle" height="16" alt="PR #4014 status" src="https://img.shields.io/github/issues/detail/state/javascript-tutorial/en.javascript.info/4014?label=&amp;style=flat"></a>
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/tornadoweb/tornado"><img src="./assets/oss/oss-tornado.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Tornado</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>22,208</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-tornado.svg" alt="" width="25" align="absmiddle"></summary>
+<a href="https://github.com/tornadoweb/tornado/pull/4012">#4012</a> Demonstrate subdomain testing <a href="https://github.com/tornadoweb/tornado/pull/4012"><img align="absmiddle" height="16" alt="PR #4012 status" src="https://img.shields.io/github/issues/detail/state/tornadoweb/tornado/4012?label=&amp;style=flat"></a>
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/trekhleb/learn-python"><img src="./assets/oss/oss-learn-python.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Learn Python</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>18,799</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-learn-python.svg" alt="" width="25" align="absmiddle"></summary>
+<a href="https://github.com/trekhleb/learn-python/pull/117">#117</a> Add numeric edge cases <a href="https://github.com/trekhleb/learn-python/pull/117"><img align="absmiddle" height="16" alt="PR #117 status" src="https://img.shields.io/github/issues/detail/state/trekhleb/learn-python/117?label=&amp;style=flat"></a>
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/datawhalechina/all-in-rag"><img src="./assets/oss/oss-all-in-rag.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>All-in-RAG</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>13,824</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-all-in-rag.svg" alt="" width="25" align="absmiddle"></summary>
+<a href="https://github.com/datawhalechina/all-in-rag/pull/173">#173</a> Preview images in retrieval examples <a href="https://github.com/datawhalechina/all-in-rag/pull/173"><img align="absmiddle" height="16" alt="PR #173 status" src="https://img.shields.io/github/issues/detail/state/datawhalechina/all-in-rag/173?label=&amp;style=flat"></a>
+</details></td>
+</tr>
+</tbody>
+</table>
 
-| Pull request | Change | Status |
-| :--- | :--- | :---: |
-| [RAGFlow](https://github.com/infiniflow/ragflow) [#23927](https://github.com/infiniflow/ragflow/pull/23927) | Let clients hide the prompt in both regular and streaming chat responses with `?include_prompt=false`. | [![PR #23927 status](https://img.shields.io/github/issues/detail/state/infiniflow/ragflow/23927?label=PR&style=flat-square)](https://github.com/infiniflow/ragflow/pull/23927) |
-| [RAGFlow](https://github.com/infiniflow/ragflow) [#23928](https://github.com/infiniflow/ragflow/pull/23928) | List models in the Python SDK and filter them by capability, such as chat or reranking. | [![PR #23928 status](https://img.shields.io/github/issues/detail/state/infiniflow/ragflow/23928?label=PR&style=flat-square)](https://github.com/infiniflow/ragflow/pull/23928) |
-| [Hello Agents](https://github.com/datawhalechina/hello-agents) [#1123](https://github.com/datawhalechina/hello-agents/pull/1123) | Keep city and server lookups working when the weather assistant omits tool arguments. | [![PR #1123 status](https://img.shields.io/github/issues/detail/state/datawhalechina/hello-agents/1123?label=PR&style=flat-square)](https://github.com/datawhalechina/hello-agents/pull/1123) |
-| [Hello Agents](https://github.com/datawhalechina/hello-agents) [#1124](https://github.com/datawhalechina/hello-agents/pull/1124) | Prevent duplicate messages in Godot, preserve the next draft and allow retries after a timeout. | [![PR #1124 status](https://img.shields.io/github/issues/detail/state/datawhalechina/hello-agents/1124?label=PR&style=flat-square)](https://github.com/datawhalechina/hello-agents/pull/1124) |
+<sub>Stars on 2026-12-27 · [Explore contributions in 3D](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow)</sub>
 
-</details>
-
-<details>
-<summary><strong>Tutorials and examples</strong> &nbsp;·&nbsp; Python, JavaScript and machine learning</summary>
-
-| Pull request | Change | Status |
-| :--- | :--- | :---: |
-| [Self-LLM](https://github.com/datawhalechina/self-llm) [#548](https://github.com/datawhalechina/self-llm/pull/548) | Update the Qwen3-8B launch command for vLLM and separate reasoning from the final answer. | [![PR #548 status](https://img.shields.io/github/issues/detail/state/datawhalechina/self-llm/548?label=PR&style=flat-square)](https://github.com/datawhalechina/self-llm/pull/548) |
-| [Self-LLM](https://github.com/datawhalechina/self-llm) [#549](https://github.com/datawhalechina/self-llm/pull/549) | Convert MBPP training data from JSONL to JSON so the BGE-M3 notebook reads all 427 examples. | [![PR #549 status](https://img.shields.io/github/issues/detail/state/datawhalechina/self-llm/549?label=PR&style=flat-square)](https://github.com/datawhalechina/self-llm/pull/549) |
-| [All-in-RAG](https://github.com/datawhalechina/all-in-rag) [#173](https://github.com/datawhalechina/all-in-rag/pull/173) | Preview diagrams and recipe photos locally without changing the text used for retrieval. | [![PR #173 status](https://img.shields.io/github/issues/detail/state/datawhalechina/all-in-rag/173?label=PR&style=flat-square)](https://github.com/datawhalechina/all-in-rag/pull/173) |
-| [Learn Python](https://github.com/trekhleb/learn-python) [#117](https://github.com/trekhleb/learn-python/pull/117) | Add runnable examples of numeric limits, division by zero, complex arithmetic and short-circuit evaluation. | [![PR #117 status](https://img.shields.io/github/issues/detail/state/trekhleb/learn-python/117?label=PR&style=flat-square)](https://github.com/trekhleb/learn-python/pull/117) |
-| [JavaScript.info](https://github.com/javascript-tutorial/en.javascript.info) [#4014](https://github.com/javascript-tutorial/en.javascript.info/pull/4014) | Use the `openDb` API provided by the version of `idb` in the IndexedDB tutorial. | [![PR #4014 status](https://img.shields.io/github/issues/detail/state/javascript-tutorial/en.javascript.info/4014?label=PR&style=flat-square)](https://github.com/javascript-tutorial/en.javascript.info/pull/4014) |
-| [Tornado](https://github.com/tornadoweb/tornado) [#4012](https://github.com/tornadoweb/tornado/pull/4012) | Test subdomain routing with the `Host` header while keeping the request on the local server. | [![PR #4012 status](https://img.shields.io/github/issues/detail/state/tornadoweb/tornado/4012?label=PR&style=flat-square)](https://github.com/tornadoweb/tornado/pull/4012) |
-
-</details>
+<!-- /upstream-projects -->
 
 <details>
 <summary><strong>Merged in my own projects</strong> &nbsp;·&nbsp; FastAPI and semantic search</summary>

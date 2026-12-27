@@ -7,9 +7,9 @@ export function tr(s, locale) {
 }
 export const tags = ['ai', 'work', 'life', 'discovered', 'lab']
 export const modes = ['map', 'stack', 'open']
-export const initial = { mode: 'map', focus: 'docqa', group: 'all' }
+export const initial = { mode: 'map', focus: 'dohx', group: 'all' }
 export function normalize(state) {
-  const item = byId.get(state.focus)
+  const item = byId.get(state.focus === 'space' ? 'dohx' : state.focus)
   if (!item) return { ...initial }
   if (item.kind === 'oss') return { mode: 'open', focus: item.id, group: 'all' }
   if (item.kind === 'tech' || state.mode === 'stack') return { mode: 'stack', focus: item.id, group: 'all' }
@@ -79,15 +79,16 @@ const hub = {
   url: owner.slice(0, -1),
 }
 const mobilePos = {
-  docqa: [-26, -31, 53],
+  dohx: [0, 0, 0],
+  docqa: [53, 207, 37],
   offer: [-147, -171, 82],
   radar: [-159, 34, -77],
   research: [-137, 178, 87],
   asset: [53, -154, 119],
   crm: [139, -35, 44],
-  dosh: [-21, 125, -124],
-  skills: [137, 105, -68],
-  space: [53, 207, 37],
+  dosh: [137, 105, -68],
+  skills: [-21, 125, -124],
+  spring: [-34, -115, -65],
   learn: [158, -219, -29],
   paw: [-42, -234, -85],
   fastapi: [62, -72, -135],
@@ -174,7 +175,10 @@ export function graphFor(view, compact = false) {
       ),
     ]
     for (const p of fresh) {
-      const side = compact && p.id === 'repo-myagentstudy' && [-164, 113, 68]
+      const side =
+        compact &&
+        p.id === 'repo-myagentstudy' &&
+        (fresh.some((n) => n.group === 'discovered') ? [-171, -39, 68] : [-164, 113, 68])
       add(p, side || freeSlot(nodes, compact, false))
       if (!p.tech.some((id) => present.has(id))) {
         add(byId.get(p.tech[0]), freeSlot(nodes, compact, true))

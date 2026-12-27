@@ -28,7 +28,7 @@ test('DO&SH stays a single case with a portfolio relationship until verified ori
       discover((u, o) =>
         u.endsWith('package.json')
           ? Response.json({ dependencies: { next: '15', react: '19' } })
-          : respond([item])(u, o),
+          : respond([item], [file('site/package.json')])(u, o),
       )
     const record = await scan(r)
     assert.equal(record.matches.length, 0)
@@ -45,6 +45,28 @@ test('DO&SH stays a single case with a portfolio relationship until verified ori
   const ambiguous = await discover(respond([repo(86, 'do-sh'), repo(87, 'do_sh')]))
   assert.equal(ambiguous.dosh, undefined)
   assert.equal((await discover(respond([repo(88, 'job-radar')]))).dosh, undefined)
+})
+test('the overseas site can attach mixed nested manifests only after public verification', async () => {
+  const site = repo(91, 'DO-SH-overseas-website-GEO', { language: 'TypeScript' })
+  const fixture = respond(
+    [site],
+    [
+      file('web_store/package.json'),
+      file('api/requirements.txt'),
+      file('vendor/node_modules/old/package.json'),
+    ],
+  )
+  const record = await discover((u, o) =>
+    u.endsWith('/web_store/package.json')
+      ? Response.json({ dependencies: { next: '14', react: '18' } })
+      : fixture(u, o),
+  )
+  assert.equal(record.matches.length, 0)
+  assert.ok(record.dosh.url.endsWith(site.name))
+  for (const t of ['next', 'react', 'python', 'fastapi']) assert.ok(record.dosh.tools.includes(t))
+  const hidden = await discover(respond([{ ...site, private: true, visibility: 'private' }]))
+  assert.equal(hidden.dosh, undefined)
+  assert.equal(hidden.matches.length, 0)
 })
 const tree = [
   'src/api.py',

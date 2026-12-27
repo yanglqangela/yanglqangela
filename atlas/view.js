@@ -121,11 +121,18 @@ export function makeView(select, onMode) {
         .filter(Boolean)
         .join(' ')
       button.style.setProperty('--ink', n.color)
-      button.setAttribute('aria-label', tr(n.title, language))
+      button.setAttribute(
+        'aria-label',
+        tr(n.title, language) + (n.privateSource ? tr('，私有源码|, private source', language) : ''),
+      )
+      button.dataset.id = n.id
+      button.classList.toggle('private', Boolean(n.privateSource))
       button.setAttribute('aria-pressed', String(n.focus))
-      button.innerHTML = `<span class="core"></span><strong>${n.dot ? '' : icon(n.icon || (n.kind === 'oss' ? 'git' : 'code'), 14)}</strong>`
+      button.innerHTML = `<span class="core"></span><strong>${n.dot ? '' : icon(n.privateSource ? 'lock' : n.icon || (n.kind === 'oss' ? 'git' : 'code'), 14)}</strong>`
       const title = tr(n.title, language)
-      button.lastElementChild.append(n.evidence && title.length > 19 ? title.slice(0, 17) + '…' : title)
+      button.lastElementChild.append(
+        n.id === 'dohx' ? 'DOHX' : n.evidence && title.length > 19 ? title.slice(0, 17) + '…' : title,
+      )
       button.onclick = () => select(n.id)
       frag.appendChild(button)
       buttons.set(n.id, button)

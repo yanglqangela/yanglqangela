@@ -14,6 +14,7 @@ import { icon } from './icons.js'
 import { loadUpdates } from './live.js'
 import { discover, registerProjects } from './discovery.js'
 import { makeView } from './view.js'
+import { table, pixel, stars, snapshot, countLabel, ranked } from './ledger.js'
 const $ = (id) => document.getElementById(id)
 const total = contributions.reduce((sum, p) => sum + p.requests.length, 0)
 const t = (s) => tr(s, locale)
@@ -29,6 +30,21 @@ const view = makeView(select, (flag) => {
 const modeNames = { map: '项目全景|Projects', stack: '技术栈|Tech stack', open: '开源贡献|Open source' }
 const modeIcons = { map: 'map', stack: 'layers', open: 'git' }
 const arrow = icon('arrow', 16)
+const ledger = document.createElement('dialog')
+ledger.id = 'ledger'
+ledger.setAttribute('aria-labelledby', 'ledgerTitle')
+document.body.append(ledger)
+ledger.onclick = (e) => {
+  if (e.target === ledger) ledger.close()
+}
+function showLedger() {
+  ledger.innerHTML = `<section><div class="ledgerTitle"><h2 id="ledgerTitle">${pixel('chest', 30)} ${t(modeNames.open)}</h2>
+    <button data-action="dismiss" aria-label="${t('关闭|Close')}">${icon('close')}</button></div>
+    ${table(t, pixel, state.focus)}
+    <p>${t('星标统计日期|Stars on')} ${snapshot} · ${t('点击 PR 编号查看最新状态|Select a PR number for its current status')}</p></section>`
+  ledger.showModal()
+  ledger.scrollTop = 0
+}
 const touchLayout = matchMedia('(pointer: coarse), (max-width: 760px)')
 touchLayout.addEventListener('change', controls)
 function ext(href, label, cls = '') {
@@ -44,6 +60,16 @@ function read() {
   locale = lang.toLowerCase().startsWith('zh') ? 'zh' : 'en'
   state = normalize(Object.fromEntries(params))
   render()
+  if (state.mode === 'open' && params.get('list') === '1') {
+    if (!ledger.open) showLedger()
+  } else if (ledger.open) ledger.close()
+}
+ledger.onclose = () => {
+  const params = new URLSearchParams(location.hash.slice(1))
+  if (params.get('list') === '1') {
+    params.delete('list')
+    history.replaceState(null, '', '#' + params.toString())
+  }
 }
 function go(next, lang = locale) {
   const was = location.hash
@@ -75,8 +101,12 @@ function setMode(mode) {
   let focus = n.id
   if (mode === 'map' && n.kind !== 'project')
     focus =
-      n.kind === 'tech' ? (projectsUsing(n.id)[0]?.id ?? 'docqa') : n.id === 'oss-echarts' ? 'asset' : 'docqa'
-  if (mode === 'stack' && n.kind === 'oss') focus = n.id === 'oss-echarts' ? 'echarts' : 'docqa'
+      n.kind === 'tech'
+        ? (projectsUsing(n.id)[0]?.id ?? initial.focus)
+        : n.id === 'oss-echarts'
+          ? 'asset'
+          : initial.focus
+  if (mode === 'stack' && n.kind === 'oss') focus = n.id === 'oss-echarts' ? 'echarts' : initial.focus
   if (mode === 'open') focus = n.id === 'echarts' || n.id === 'asset' ? 'oss-echarts' : contributions[0].id
   go({ mode, focus })
 }
@@ -115,12 +145,18 @@ function expandMap(on) {
   document.querySelector(on ? '[data-action=shrink]' : '[data-action=expand]').focus({ preventScroll: true })
 }
 function sourceLinks(n) {
-  const links = n.repo ? [ext(n.repo, t('项目仓库|Repository'), 'primary')] : []
+  const links = n.repo && !n.privateSource ? [ext(n.repo, t('项目仓库|Repository'), 'primary')] : []
   for (const l of n.sources || []) links.push(ext(l.url, t(l.name), links.length ? '' : 'primary'))
-  return `<div class="links">${links.join('')}</div>`
+  return links.length ? `<div class="links">${links.join('')}</div>` : ''
+}
+function privacy(n) {
+  return n.privateSource
+    ? `<span class="privateMark" title="${t('技术栈已通过源码核对|Stack verified against the source')}">${icon('lock', 13)}${t('私有|Private')}</span>`
+    : ''
 }
 function selector(n, sub = '') {
-  return `<button class="row" data-node="${n.id}" style="--tone:${groups[n.group].color}"><span class="badge">${icon(n.icon || 'code', 17)}</span><span><b>${t(n.title)}</b><small>${t(sub || n.category || groups[n.group].name)}</small></span>${icon('right', 14)}</button>`
+  const badge = n.kind === 'oss' ? pixel(n.id, 24) : icon(n.icon || 'code', 17)
+  return `<button class="row" data-node="${n.id}" style="--tone:${groups[n.group].color}"><span class="badge">${badge}</span><span><b>${t(n.title)}${privacy(n)}</b><small>${t(sub || n.category || groups[n.group].name)}</small></span>${icon('right', 14)}</button>`
 }
 const liveProjects = new Map()
 
@@ -204,6 +240,7 @@ async function refreshRepositories(curatedReady) {
   if (discovery.dosh) {
     await curatedReady
     const project = byId.get('dosh')
+    project.privateSource = false
     project.repo = discovery.dosh.url
     project.stage = '关联公开仓库|Public repository'
     project.tech = [...new Set([...project.tech, ...discovery.dosh.tools])]
@@ -244,7 +281,7 @@ function renderPanel(n) {
     project ? '项目档案|Project' : n.kind === 'tech' ? '技术节点|Technology' : '贡献记录|Contribution',
   )
   const header = `<div class="sectionBar"><span>${unit}</span><div><button data-step="-1" aria-label="${t('上一项|Previous')}">${icon('left', 16)}</button><code>${counter}</code><button data-step="1" aria-label="${t('下一项|Next')}">${icon('right', 16)}</button></div></div>`
-  const title = `<div class="panelTitle"><span class="emblem">${icon(n.icon || (n.kind === 'oss' ? 'git' : 'code'), 26)}</span><div><small>${t(n.category || groups[n.group].name)}${n.stage ? ' · ' + t(n.stage) : ''}</small><h2>${t(n.title)}</h2></div></div>`
+  const title = `<div class="panelTitle"><span class="emblem">${n.kind === 'oss' ? pixel(n.id, 34) : icon(n.icon || 'code', 26)}</span><div><small>${t(n.category || groups[n.group].name)}${n.stage ? ' · ' + t(n.stage) : ''}${privacy(n)}</small><h2>${t(n.title)}</h2></div></div>`
   let contents = ''
   if (project) {
     const rel = related(n.id)
@@ -267,7 +304,7 @@ function renderPanel(n) {
     contents = `${intro}
       <h3 class="withAction">${t('技术栈|Technologies')}<button data-mode="${toStack ? 'stack' : 'map'}">${t(toStack ? '展开关系|Explore stack' : '返回全景|View map')} ${icon('right', 13)}</button></h3>
       <div class="chips">${projectChips(n)}</div>
-      ${n.evidence ? '' : `<details class="liveSources"><summary>${t('正在读取公开资料…|Loading public sources…')}</summary><div></div></details>`}
+      ${n.evidence || n.id === 'dohx' ? '' : `<details class="liveSources"><summary>${t('正在读取公开资料…|Loading public sources…')}</summary><div></div></details>`}
       ${sourceLinks(n)}
       ${n.id === 'asset' ? selector(byId.get('oss-echarts'), '查看 ECharts 贡献|See ECharts contribution') : ''}
       ${rel.length ? '<h3>' + t(n.evidence ? '相同技术的项目|Shared technologies' : '相关项目|Shared work') + '</h3>' + rel.map((x) => selector(x.project, x.label)).join('') : ''}`
@@ -279,14 +316,15 @@ function renderPanel(n) {
       ${used.map((p) => selector(p)).join('')}
       ${n.id === 'echarts' ? selector(byId.get('oss-echarts'), '查看 ECharts 贡献|See contribution') : ''}`
   } else {
-    contents = `<p class="desc">${t('以下是我向上游项目提交的改动。点击 PR 查看讨论、检查和最新合并状态。|These are my submissions to the upstream project. Open a pull request to see its reviews, checks and merge status.')}</p>
+    const count = n.requests.length
+    contents = `<button class="tally" data-action="ledger" title="${t('星标统计日期|Stars on')} ${snapshot}">${pixel('star', 16)} ${stars(n)} <span>·</span> ${countLabel(count)} ${pixel(n.id, 10 + count * 15, count)} <strong>${t('全部贡献|View all')} ${icon('right', 14)}</strong></button>
       <div class="requests">${n.requests.map((r) => ext(r.url, `<span><code>#${r.number}</code>${t(r.label)}</span>`)).join('')}</div>
       ${sourceLinks(n)}
       ${n.id === 'oss-echarts' ? '<h3>' + t('实际使用|Used in') + '</h3>' + selector(byId.get('asset')) : ''}
       <h3>${t('其他贡献|Other contributions')}</h3>
-      ${contributions
+      ${ranked
         .filter((p) => p !== n)
-        .map((p) => selector(p, p.requests.map((r) => '#' + r.number).join(' · ')))
+        .map((p) => selector(p, stars(p) + ' ' + t('星标|stars') + ' · ' + countLabel(p.requests.length)))
         .join('')}`
   }
   const pane = $('inspector')
@@ -328,7 +366,9 @@ function renderLegend() {
     state.mode === 'map'
       ? ['all', ...visible].map(groupButton).join('') +
         `<button data-mode="stack" class="legendTool" style="--ink:${groups.tech.color}"><i></i>${t('技术|Tools')}</button>`
-      : `<button data-action="home">${icon('left', 16)}${t('返回全景|All projects')}</button>`
+      : (state.mode === 'open'
+          ? `<button data-action="ledger">${pixel('chest', 18)}${t('贡献列表|PR list')}</button>`
+          : '') + `<button data-action="home">${icon('left', 16)}${t('返回全景|All projects')}</button>`
 }
 function render() {
   document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en'
@@ -376,6 +416,8 @@ document.addEventListener('click', (e) => {
     const next = list[(list.indexOf(current) + Number(step) + list.length) % list.length]
     select(next.id)
   } else if (action === 'expand' || action === 'shrink') expandMap(!expanded)
+  else if (action === 'ledger') showLedger()
+  else if (action === 'dismiss') ledger.close()
   else if (action === 'home') go(initial)
   else if (action === 'reset') {
     spinning = false
@@ -422,7 +464,7 @@ $('finder').onclick = (e) => {
   if (e.target === $('finder')) $('finder').close()
 }
 document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (ledger.open || e.ctrlKey || e.metaKey || e.altKey) return
   if (!$('finder').open) {
     if (e.key === 'Escape' && expanded) expandMap(false)
     if (e.key === '/') {

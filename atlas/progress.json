@@ -1,25 +1,25 @@
 {
-  "asOf": "2026-12-27",
-  "starsAsOf": "2026-12-27",
+  "asOf": "2026-12-28",
+  "starsAsOf": "2026-12-28",
   "stars": {
-    "infiniflow/ragflow": 95949,
-    "bytedance/deer-flow": 86825,
-    "apache/echarts": 68056,
-    "volcengine/OpenViking": 44148,
-    "date-fns/date-fns": 36673,
+    "infiniflow/ragflow": 95963,
+    "bytedance/deer-flow": 86845,
+    "apache/echarts": 68060,
+    "volcengine/OpenViking": 44154,
+    "date-fns/date-fns": 36674,
     "tornadoweb/tornado": 22207,
-    "datawhalechina/hello-agents": 91126,
-    "datawhalechina/self-llm": 33043,
-    "datawhalechina/all-in-rag": 13830,
-    "trekhleb/learn-python": 18801,
-    "javascript-tutorial/en.javascript.info": 25557,
-    "stablyai/orca": 216379,
-    "farion1231/cc-switch": 164398,
-    "2dust/v2rayN": 123858,
-    "CherryHQ/cherry-studio": 54855,
-    "assafelovic/gpt-researcher": 31364,
-    "DIYgod/RSSHub": 47830,
-    "embeddings-benchmark/mteb": 3558
+    "datawhalechina/hello-agents": 91156,
+    "datawhalechina/self-llm": 33042,
+    "datawhalechina/all-in-rag": 13837,
+    "trekhleb/learn-python": 18805,
+    "javascript-tutorial/en.javascript.info": 25559,
+    "stablyai/orca": 217221,
+    "farion1231/cc-switch": 164455,
+    "2dust/v2rayN": 123874,
+    "CherryHQ/cherry-studio": 54865,
+    "assafelovic/gpt-researcher": 31369,
+    "DIYgod/RSSHub": 47837,
+    "embeddings-benchmark/mteb": 3560
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -36,15 +36,12 @@
     },
     "https://github.com/bytedance/deer-flow/pull/9910": {
       "state": "open",
-      "ci": "running",
+      "ci": "passed",
       "cla": true,
       "review": "REVIEW_REQUIRED"
     },
     "https://github.com/bytedance/deer-flow/pull/9909": {
-      "state": "open",
-      "ci": "running",
-      "cla": true,
-      "review": "REVIEW_REQUIRED"
+      "state": "merged"
     },
     "https://github.com/apache/echarts/pull/22084": {
       "state": "open",
@@ -130,11 +127,7 @@
       "title": "fix(dsh): suggest another model when the agent rejects a saved choice"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30507": {
-      "state": "open",
-      "ci": "failed",
-      "discussion": true,
-      "botApproved": true,
-      "review": "APPROVED",
+      "state": "merged",
       "title": "fix(agent): keep unloaded model rejections out of app error reports"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30506": {

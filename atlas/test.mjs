@@ -123,6 +123,10 @@ test('check outcomes and review requirements stay independent from the merge sta
   })
   assert.equal(status(['failure', 'skipped']).ci, 'failed')
   assert.equal(status(['success']).ci, 'passed')
+  const optionalJob = { checks: [{ state: 'SKIPPED', name: 'issue-triage' }] }
+  assert.equal(status(['success', 'success'], optionalJob).ci, 'passed')
+  assert.equal(status(['success', 'skipped'], optionalJob).ci, 'skipped')
+  assert.equal(status([], optionalJob).ci, 'skipped')
   assert.equal(
     status([], {
       workflows: [

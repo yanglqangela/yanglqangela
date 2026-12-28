@@ -14,9 +14,20 @@ const submitted = [
     'bytedance/deer-flow',
     'DeerFlow',
     [
+      [9936, 'InfoQuest 拒绝访问时提示可替换的服务|Suggest alternatives when InfoQuest denies access'],
       [9910, '修复 Windows 下 pnpm 版本输出解码异常导致的安装中断|Keep Windows setup running when pnpm version output cannot be decoded'],
       [9909, '说明模型如何读取聊天附件和查看图片|Explain how the model reads attachments and views images'],
     ],
+  ],
+  [
+    'react/react-native',
+    'React Native',
+    [[61361, 'Android 应用回到前台时显示等待中的弹窗|Show pending alerts when an Android app returns to the foreground']],
+  ],
+  [
+    'ant-design/ant-design',
+    'Ant Design',
+    [[60426, '在表格筛选子菜单中保持父选项高亮|Keep the parent filter highlighted while navigating a table submenu']],
   ],
   [
     'apache/echarts',

@@ -34,6 +34,8 @@ export function openStatus(pr) {
     ...jobs.map((w) => w.conclusion || w.status),
   ])
   const has = (...names) => names.some((n) => results.has(n))
+  // A successful workflow may skip individual jobs, such as issue triage on a PR.
+  const workflowsPassed = jobs.length > 0 && jobs.every((w) => w.conclusion === 'success')
   if (has('failure', 'failed', 'error', 'timed_out', 'stale')) out.ci = 'failed'
   else if (has('in_progress', 'queued', 'waiting', 'pending', 'requested')) out.ci = 'running'
   else if (has('cancelled', 'canceled')) out.ci = 'cancelled'
@@ -43,9 +45,9 @@ export function openStatus(pr) {
       .sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''))[0]?.conclusion === 'success'
   )
     out.ci = 'ciPassed'
-  else if (has('skipped')) out.ci = 'skipped'
+  else if (has('skipped') && !workflowsPassed) out.ci = 'skipped'
   else if (pr.requiredChecksMissing?.length) out.ci = 'missing'
-  else if (jobs.length && jobs.every((w) => w.conclusion === 'success')) out.ci = 'passed'
+  else if (workflowsPassed) out.ci = 'passed'
   if (has('startup_failure')) out.startupFailure = true
   if (jobs.some((w) => w.name === 'PR Assistant' && w.conclusion === 'startup_failure'))
     out.assistantFailure = true

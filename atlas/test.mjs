@@ -282,6 +282,12 @@ test('untrusted hash parameters normalize to known graph nodes', () => {
 test('the contribution table prioritizes upstream merges, then stars, and keeps personal merges separate', async () => {
   const md = await readFile('../README.md', 'utf8')
   const tableMd = md.split('<!-- upstream-projects -->')[1].split('<!-- /upstream-projects -->')[0]
+  const [highlights, full] = tableMd.split(/<details>\s*<summary><strong>View all contributions<\/strong>/)
+  assert.ok(full)
+  const merged = Object.keys(progress.requests).filter((url) => progress.requests[url].state === 'merged')
+  const visible = [...highlights.matchAll(/href="(https:\/\/github\.com\/[^"]+\/pull\/\d+)"/g)].map((m) => m[1])
+  assert.deepEqual(visible.sort(), merged.sort())
+  assert.equal(visible.length, totals.merged)
   const widget = table((s) => tr(s, 'zh'), pixel, 'oss-echarts')
   const order = ranked.map((n) => [
     Number(n.requests.some((r) => statusOf(r).state === 'merged')),
@@ -294,11 +300,14 @@ test('the contribution table prioritizes upstream merges, then stars, and keeps 
   )
   assert.equal((widget.match(/<details open>/g) || []).length, Number(byId.has('oss-echarts')))
   assert.doesNotMatch(tableMd, /Merged PRs|\/yanglqangela\/(?:agent|first)\/pull\//)
-  for (const html of [widget, tableMd]) {
+  for (const html of [widget, full]) {
     assert.equal((html.match(/<summary>/g) || []).length, contributions.length)
     for (const p of contributions) {
       assert.ok(html.includes(stars(p)))
-      for (const r of p.requests) assert.ok(html.includes('>#' + r.number + '</a>'))
+      for (const r of p.requests) {
+        assert.ok(html.includes('href="' + r.url + '"'))
+        assert.ok(html.includes('>#' + r.number + '</a>'))
+      }
     }
   }
   for (const url of ['agent/pull/1', 'first/pull/3']) assert.ok(md.includes('/yanglqangela/' + url))

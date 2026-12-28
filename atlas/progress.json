@@ -91,7 +91,8 @@
     },
     "https://github.com/stablyai/orca/pull/86191": {
       "state": "open",
-      "waiting": 3
+      "waiting": 3,
+      "ci": "missing"
     },
     "https://github.com/2dust/v2rayN/pull/10977": {
       "state": "open",
@@ -153,8 +154,8 @@
     },
     "https://github.com/bytedance/deer-flow/pull/9936": {
       "state": "open",
-      "waiting": 1,
-      "ci": "running",
+      "ci": "passed",
+      "cla": true,
       "review": "REVIEW_REQUIRED"
     },
     "https://github.com/ant-design/ant-design/pull/60426": {

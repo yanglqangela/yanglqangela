@@ -47,7 +47,33 @@
 
 <!-- upstream-projects -->
 
-## <img src="./assets/oss/chest.svg" alt="" width="32" align="absmiddle"> Open source
+## <img src="./assets/trophy.svg" alt="" width="32" align="absmiddle"> Open Source Contributions
+
+**[9 merged PRs](https://github.com/search?type=pullrequests&q=author%3Ayanglqangela+is%3Apr+is%3Apublic+-user%3Ayanglqangela+is%3Amerged)** · **3 projects**
+
+<table>
+<thead><tr><th align="left" width="210">Project</th><th align="left" width="550">PRs</th><th width="130">Status</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/stablyai/orca"><img src="./assets/oss/oss-orca.svg" alt="" width="24" align="absmiddle">&nbsp;<strong>Orca</strong></a></td>
+<td><a href="https://github.com/stablyai/orca/pull/86418">#86418</a> <a href="https://github.com/stablyai/orca/pull/86359">#86359</a></td>
+<td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/bytedance/deer-flow"><img src="./assets/oss/oss-deer-flow.svg" alt="" width="24" align="absmiddle">&nbsp;<strong>DeerFlow</strong></a></td>
+<td><a href="https://github.com/bytedance/deer-flow/pull/9909">#9909</a></td>
+<td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/CherryHQ/cherry-studio"><img src="./assets/oss/oss-cherry-studio.svg" alt="" width="24" align="absmiddle">&nbsp;<strong>Cherry Studio</strong></a></td>
+<td><a href="https://github.com/CherryHQ/cherry-studio/pull/30507">#30507</a> <a href="https://github.com/CherryHQ/cherry-studio/pull/30506">#30506</a> <a href="https://github.com/CherryHQ/cherry-studio/pull/30505">#30505</a> <a href="https://github.com/CherryHQ/cherry-studio/pull/30503">#30503</a> <a href="https://github.com/CherryHQ/cherry-studio/pull/30499">#30499</a> <a href="https://github.com/CherryHQ/cherry-studio/pull/30471">#30471</a></td>
+<td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
+</tr>
+</tbody>
+</table>
+
+<details>
+<summary><strong>View all contributions</strong> · 33 PRs</summary>
 
 **18 projects** &nbsp;·&nbsp; [33 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1) &nbsp;·&nbsp; [9 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=merged) &nbsp;·&nbsp; [24 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=open)
 
@@ -60,7 +86,7 @@
 <td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-orca.svg" alt="" width="55" align="absmiddle"> &nbsp; 2 Merged</summary>
 <a href="https://github.com/stablyai/orca/pull/86359">#86359</a> fix(opencode): apply the chosen model to the build agent when the primary agent is unknown<br><sub>Merged</sub><br>
 <a href="https://github.com/stablyai/orca/pull/86418">#86418</a> fix(dsh): suggest another model when the agent rejects a saved choice<br><sub>Merged</sub><br>
-<a href="https://github.com/stablyai/orca/pull/86191">#86191</a> Keep project removal separate from workspace deletion<br><sub>Open · 3 workflows need approval</sub>
+<a href="https://github.com/stablyai/orca/pull/86191">#86191</a> Keep project removal separate from workspace deletion<br><sub>Open · 3 workflows need approval · Required check missing</sub>
 </details></td>
 </tr>
 <tr>
@@ -68,7 +94,7 @@
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>86,853</strong></td>
 <td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-deer-flow.svg" alt="" width="55" align="absmiddle"> &nbsp; 1 Merged</summary>
 <a href="https://github.com/bytedance/deer-flow/pull/9909">#9909</a> Explain how the model reads attachments and views images<br><sub>Merged</sub><br>
-<a href="https://github.com/bytedance/deer-flow/pull/9936">#9936</a> Suggest alternatives when InfoQuest denies access<br><sub>Open · Review required · 1 workflow needs approval · Checks pending</sub><br>
+<a href="https://github.com/bytedance/deer-flow/pull/9936">#9936</a> Suggest alternatives when InfoQuest denies access<br><sub>Open · Review required · Actions passed · CLA signed</sub><br>
 <a href="https://github.com/bytedance/deer-flow/pull/9910">#9910</a> Keep Windows setup running when pnpm version output cannot be decoded<br><sub>Open · Review required · Actions passed · CLA signed</sub>
 </details></td>
 </tr>
@@ -200,6 +226,8 @@
 
 <sub>PR status as of 2026-12-28 · Stars on 2026-12-28 · [Explore contributions in 3D](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow)</sub>
 
+</details>
+
 <!-- /upstream-projects -->
 
 <!-- personal-pull-requests -->
@@ -215,3 +243,35 @@
 </details>
 
 <!-- /personal-pull-requests -->
+
+## <img src="./assets/toolbox.svg" width="32" align="absmiddle" alt=""> Tech Stack
+
+<p align="center">
+  <a href="https://yanglqangela.github.io/yanglqangela/#mode=stack&amp;focus=python">
+    <picture>
+      <source media="(max-width: 640px)" srcset="./assets/stack-mobile.webp">
+      <img src="./assets/stack.webp" width="100%" alt="Python, TypeScript, Java, React, Vue, FastAPI, Spring Boot, PostgreSQL, Redis and Docker">
+    </picture>
+  </a>
+</p>
+
+<details>
+<summary><strong>Languages, frameworks &amp; infrastructure</strong></summary>
+
+- **Languages** — Python · TypeScript · Java · JavaScript
+- **AI &amp; retrieval** — [LangGraph](https://yanglqangela.github.io/yanglqangela/#mode=stack&focus=langgraph) · LangChain · BM25 · Tavily
+- **Web &amp; visualization** — React · Next.js · Vue 3 · [Apache ECharts](https://yanglqangela.github.io/yanglqangela/#mode=stack&focus=echarts) · Three.js
+- **Backend &amp; infrastructure** — [FastAPI](https://yanglqangela.github.io/yanglqangela/#mode=stack&focus=fastapi) · Spring Boot · Node.js · PostgreSQL · MySQL · Redis · Docker · nginx
+
+</details>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="./assets/activity-mobile-still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/activity-still.svg">
+    <source media="(max-width: 640px)" srcset="./assets/activity-mobile.svg">
+    <img src="./assets/activity.svg" width="100%" alt="GitHub contributions by day for yanglqangela over the year shown">
+  </picture>
+</p>
+
+<!-- Technology marks from Devicon v2.17.0 (https://github.com/devicons/devicon). See assets/DEVICON-LICENSE.txt. -->

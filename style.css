@@ -1,3 +1,8 @@
+@font-face {
+  font-family: 'Atlas Pixel';
+  src: url(./atlas-pixel.woff2) format('woff2');
+  font-display: swap;
+}
 * {
   box-sizing: border-box;
 }
@@ -10,6 +15,12 @@
   --text: #f1f5ff;
   --accent: #59ecd6;
   --mono: 'SFMono-Regular', Consolas, monospace;
+  --pixel: 'Atlas Pixel', var(--mono);
+  --corners: polygon(0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0, calc(100% - 4px) 0,
+    calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px),
+    2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px));
 }
 body {
   margin: 0;
@@ -92,25 +103,27 @@ header {
   justify-content: space-between;
 }
 .identity {
-  font: 700 18px var(--mono);
-  letter-spacing: -0.9px;
+  font: 22px var(--pixel);
+  text-shadow: 0 2px #343963;
   gap: 11px;
 }
 .identity img {
-  border-radius: 9px;
+  clip-path: var(--corners);
+  image-rendering: pixelated;
 }
 nav {
   gap: 4px;
 }
 nav button,
 #legend button {
-  border-radius: 9px;
+  border-radius: 0;
   color: #a9b7d1;
-  font-weight: 500;
+  font-family: var(--pixel);
 }
 nav button {
-  padding: 10px 18px;
-  font-size: 14px;
+  padding: 9px 18px;
+  font-size: 16px;
+  gap: 9px;
 }
 nav button:hover,
 #legend button:hover {
@@ -120,15 +133,16 @@ nav button:hover,
 nav button[aria-pressed='true'] {
   background: #112a33;
   color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
 }
 .actions {
   gap: 12px;
 }
 .actions button {
-  font-size: 13px;
+  font: 14px var(--pixel);
   height: 36px;
   border: 1px solid #2a3854;
-  border-radius: 9px;
+  border-radius: 2px;
   color: #adc0dc;
   background: #101a2d;
 }
@@ -176,6 +190,7 @@ main {
   inset: 0;
   pointer-events: none;
   background: url(./galaxy.webp) center / cover;
+  image-rendering: pixelated;
   opacity: 0.93;
 }
 #space,
@@ -219,22 +234,23 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: clamp(24px, 2.4vw, 35px);
-  letter-spacing: -0.04em;
+  font: clamp(24px, 2.6vw, 36px) var(--pixel);
+  text-shadow: 0 3px #333e67;
+  letter-spacing: 0.02em;
   line-height: 1.22;
 }
 h1::after {
   content: '';
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  width: 0.34em;
+  height: 0.34em;
   background: var(--accent);
-  border-radius: 50%;
+  clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%);
   margin-left: 9px;
   box-shadow: 0 0 14px #50ecc466;
 }
 #heading p {
-  font-size: 13px;
+  font: 14px var(--pixel);
   color: var(--muted);
   margin-top: 7px;
   white-space: pre-wrap;
@@ -247,7 +263,7 @@ h1::after {
   gap: 2px;
 }
 #legend button {
-  font-size: 13px;
+  font-size: 14px;
   padding: 6px 10px;
 }
 #legend [aria-pressed='true'] {
@@ -257,7 +273,7 @@ h1::after {
 #legend i {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--ink);
   box-shadow: 0 0 8px color-mix(in srgb, var(--ink) 45%, transparent);
 }
@@ -276,10 +292,10 @@ h1::after {
   font-size: 12px;
 }
 #help span {
-  font: bold 11px var(--mono);
+  font: 14px var(--pixel);
   letter-spacing: 0.04em;
   border: 1px solid #304658;
-  border-radius: 5px;
+  border-radius: 0;
   color: #73dacf;
   padding: 4px 6px;
 }
@@ -294,7 +310,8 @@ h1::after {
 #tools button {
   background: #111b30;
   border: 1px solid #2b3854;
-  border-radius: 9px;
+  border-radius: 2px;
+  box-shadow: inset 0 -3px #070e21, inset 0 2px #22304c;
   width: 36px;
   height: 36px;
   color: #b4c4da;
@@ -325,28 +342,15 @@ h1::after {
 }
 .flat .node .core {
   pointer-events: auto;
-  background:
-    radial-gradient(circle at 29% 19%, #fff9, transparent 18%),
-    radial-gradient(
-      circle at 27% 21%,
-      var(--ink) 4%,
-      color-mix(in srgb, var(--ink) 56%, #122d53) 35%,
-      #05091a 69%,
-      #182754 81%,
-      var(--ink)
-    );
-  box-shadow:
-    inset 2px 2px 2px #eeffff9c,
-    0 0 var(--r) color-mix(in srgb, var(--ink) 38%, transparent);
+  box-shadow: 0 0 var(--r) color-mix(in srgb, var(--ink) 38%, transparent);
 }
-.flat .ringed .core:before {
-  content: '';
+.flat .core canvas {
   position: absolute;
-  inset: 15% -48%;
-  transform: rotate(-18deg);
-  border-bottom: calc(var(--r) * 0.12) solid color-mix(in srgb, var(--ink) 80%, white);
-  border-radius: 50%;
-  box-shadow: 0 3px 1px var(--ink);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+  pointer-events: none;
 }
 .flat .gem .core {
   border-radius: 1px;
@@ -362,42 +366,36 @@ h1::after {
   gap: 5px;
   align-items: center;
   white-space: nowrap;
-  font:
-    600 14px/1.4 'Segoe UI',
-    system-ui,
-    'Microsoft YaHei',
-    sans-serif;
-  letter-spacing: -0.01em;
+  font: 16px/1.25 var(--pixel);
+  font-synthesis: none;
   padding: 3px 6px;
   pointer-events: auto;
-  background: radial-gradient(ellipse closest-side, #030717f0, #03081694 75%, transparent 145%);
+  background: #060b20cb;
   color: #eef5ff;
   text-shadow:
     0 1px 3px #010411,
     0 0 7px #020417;
-  border-radius: 6px;
+  clip-path: var(--corners);
 }
 .node strong svg {
   color: var(--ink);
   filter: drop-shadow(0 1px 2px #030412);
 }
 .node.focus strong {
-  font-weight: 700;
-  color: var(--ink);
-  font-size: 17px;
+  color: #f8f8ff;
+  font-size: 20px;
   gap: 6px;
   padding: 4px 10px;
-  background: color-mix(in srgb, var(--ink) 8%, #030919dd);
-  border: 1px solid color-mix(in srgb, var(--ink) 46%, transparent);
-  box-shadow: 0 3px 16px #0004;
-  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 14%, #030919);
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 -3px #0005;
 }
 .node.focus strong svg {
   height: 17px;
   width: 17px;
 }
 .node.dot strong {
-  font: 500 12px/1.35 var(--mono);
+  font: 13px/1.35 var(--pixel);
   color: #b4ceed;
 }
 .node.dot.active strong {
@@ -431,7 +429,7 @@ aside {
   justify-content: space-between;
   margin-bottom: 27px;
   color: #a4b5d0;
-  font-size: 12px;
+  font: 14px var(--pixel);
   letter-spacing: 0.08em;
 }
 .sectionBar > div {
@@ -441,7 +439,7 @@ aside {
   width: 26px;
   height: 26px;
   border: 1px solid #2e4158;
-  border-radius: 7px;
+  border-radius: 2px;
 }
 code {
   font-family: var(--mono);
@@ -455,15 +453,16 @@ code {
   color: var(--tone);
   background: color-mix(in srgb, var(--tone) 8%, #101930);
   border: 1px solid color-mix(in srgb, var(--tone) 24%, #101930);
-  border-radius: 15px;
+  clip-path: var(--corners);
+  box-shadow: inset 0 -3px #05092580;
   width: 54px;
   height: 54px;
   flex-shrink: 0;
 }
 h2 {
-  font-size: clamp(24px, 2.1vw, 32px);
+  font: clamp(24px, 2.1vw, 32px) var(--pixel);
   line-height: 1.24;
-  letter-spacing: -0.035em;
+  text-shadow: 0 2px #39355b;
   overflow-wrap: anywhere;
 }
 .panelTitle small {
@@ -489,7 +488,7 @@ aside p.desc {
 .flow span {
   border: 1px solid #293951;
   background: #152137;
-  border-radius: 7px;
+  border-radius: 2px;
   flex: 1;
   text-align: center;
   padding: 7px 2px;
@@ -497,8 +496,7 @@ aside p.desc {
   color: #d5e0f4;
 }
 h3 {
-  font-size: 14px;
-  font-weight: 600;
+  font: 16px var(--pixel);
   letter-spacing: 0.01em;
   margin: 23px 0 10px;
 }
@@ -518,9 +516,9 @@ footer {
   gap: 7px;
 }
 .chips button {
-  font: 13px var(--mono);
+  font: 14px var(--pixel);
   border: 1px solid #2b3a55;
-  border-radius: 7px;
+  border-radius: 2px;
   background: #152038;
   color: #c0d2f1;
   padding: 6px 9px;
@@ -543,7 +541,7 @@ footer a {
 .links .primary {
   padding: 9px 13px;
   background: var(--tone);
-  border-radius: 8px;
+  border-radius: 2px;
   font-weight: 650;
   color: #091625;
   gap: 8px;
@@ -578,8 +576,7 @@ footer a {
   display: block;
 }
 .row b {
-  font-size: 14px;
-  font-weight: 600;
+  font: 16px var(--pixel);
 }
 .row small {
   font-size: 12px;
@@ -588,7 +585,6 @@ footer a {
 .badge {
   width: 32px;
   height: 32px;
-  border-radius: 9px;
 }
 .requests a {
   font-size: 14px;
@@ -730,6 +726,7 @@ dialog::backdrop {
     flex: 1;
     padding: 8px 2px;
     font-size: 13px;
+    gap: 4px;
   }
   main {
     display: block;
@@ -744,7 +741,7 @@ dialog::backdrop {
     left: 18px;
   }
   h1 {
-    font-size: 22px;
+    font-size: 24px;
   }
   #heading p {
     font-size: 12px;
@@ -787,11 +784,11 @@ dialog::backdrop {
     max-width: calc(100% - 200px);
   }
   .node strong {
-    font-size: 11px;
+    font-size: 12px;
     padding: 2px 3px;
   }
   .node.focus strong {
-    font-size: 13px;
+    font-size: 15px;
   }
   .node.dot strong {
     font-size: 10px;
@@ -828,6 +825,12 @@ dialog::backdrop {
   }
 }
 @media (max-width: 350px) {
+  nav button {
+    font-size: 12px;
+  }
+  nav button .pixel {
+    display: none;
+  }
   #legend .legendTool {
     display: none;
   }
@@ -1144,7 +1147,7 @@ aside p.desc,
   color: #ffdc94;
   border: 1px solid #ebb96544;
   background: #e6aa4710;
-  border-radius: 6px;
+  border-radius: 2px;
   white-space: nowrap;
 }
 .node.private strong svg:last-of-type {

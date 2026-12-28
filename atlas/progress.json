@@ -2,26 +2,26 @@
   "asOf": "2026-12-28",
   "starsAsOf": "2026-12-28",
   "stars": {
-    "infiniflow/ragflow": 96058,
-    "bytedance/deer-flow": 86871,
-    "apache/echarts": 68068,
-    "volcengine/OpenViking": 44174,
+    "infiniflow/ragflow": 96143,
+    "bytedance/deer-flow": 86941,
+    "react/react-native": 127256,
+    "ant-design/ant-design": 100819,
+    "apache/echarts": 68069,
+    "volcengine/OpenViking": 44185,
     "date-fns/date-fns": 36674,
-    "tornadoweb/tornado": 22207,
-    "datawhalechina/hello-agents": 91207,
-    "datawhalechina/self-llm": 33044,
-    "datawhalechina/all-in-rag": 13854,
-    "trekhleb/learn-python": 18809,
-    "javascript-tutorial/en.javascript.info": 25558,
-    "stablyai/orca": 218435,
-    "farion1231/cc-switch": 164455,
-    "2dust/v2rayN": 123918,
-    "CherryHQ/cherry-studio": 54878,
-    "assafelovic/gpt-researcher": 31372,
-    "DIYgod/RSSHub": 47837,
-    "embeddings-benchmark/mteb": 3562,
-    "react/react-native": 127254,
-    "ant-design/ant-design": 100813
+    "tornadoweb/tornado": 22208,
+    "datawhalechina/hello-agents": 91239,
+    "datawhalechina/self-llm": 33045,
+    "datawhalechina/all-in-rag": 13858,
+    "trekhleb/learn-python": 18810,
+    "javascript-tutorial/en.javascript.info": 25560,
+    "stablyai/orca": 219080,
+    "farion1231/cc-switch": 164651,
+    "2dust/v2rayN": 123933,
+    "CherryHQ/cherry-studio": 54886,
+    "assafelovic/gpt-researcher": 31377,
+    "DIYgod/RSSHub": 47850,
+    "embeddings-benchmark/mteb": 3562
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -30,11 +30,18 @@
     },
     "https://github.com/infiniflow/ragflow/pull/23927": {
       "state": "open",
-      "ci": "skipped"
+      "ci": "skipped",
+      "startupFailure": true,
+      "assistantFailure": true
     },
     "https://github.com/infiniflow/ragflow/pull/23928": {
       "state": "open",
-      "ci": "skipped"
+      "ci": "skipped",
+      "startupFailure": true,
+      "assistantFailure": true
+    },
+    "https://github.com/bytedance/deer-flow/pull/9936": {
+      "state": "merged"
     },
     "https://github.com/bytedance/deer-flow/pull/9910": {
       "state": "open",
@@ -44,6 +51,18 @@
     },
     "https://github.com/bytedance/deer-flow/pull/9909": {
       "state": "merged"
+    },
+    "https://github.com/react/react-native/pull/61361": {
+      "state": "open",
+      "waiting": 4,
+      "ci": "failed",
+      "review": "REVIEW_REQUIRED"
+    },
+    "https://github.com/ant-design/ant-design/pull/60426": {
+      "state": "open",
+      "waiting": 7,
+      "ci": "running",
+      "review": "REVIEW_REQUIRED"
     },
     "https://github.com/apache/echarts/pull/22084": {
       "state": "open",
@@ -91,19 +110,20 @@
     },
     "https://github.com/stablyai/orca/pull/86191": {
       "state": "open",
-      "waiting": 3,
-      "ci": "missing"
+      "waiting": 2,
+      "ci": "skipped",
+      "conflict": true
     },
-    "https://github.com/2dust/v2rayN/pull/10977": {
-      "state": "open",
-      "waiting": 1
-    },
-    "https://github.com/2dust/v2rayN/pull/10976": {
-      "state": "open",
-      "waiting": 2
+    "https://github.com/CherryHQ/cherry-studio/pull/30645": {
+      "state": "merged"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30471": {
       "state": "merged"
+    },
+    "https://github.com/assafelovic/gpt-researcher/pull/2670": {
+      "state": "open",
+      "waiting": 2,
+      "review": "REVIEW_REQUIRED"
     },
     "https://github.com/assafelovic/gpt-researcher/pull/2647": {
       "state": "open",
@@ -113,8 +133,8 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6622": {
       "state": "open",
       "waiting": 5,
-      "startupFailure": true,
       "ci": "missing",
+      "startupFailure": true,
       "title": "docs: show repeated inputs per evaluation split in the task overview"
     },
     "https://github.com/stablyai/orca/pull/86359": {
@@ -148,44 +168,21 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6624": {
       "state": "open",
       "waiting": 5,
-      "discussion": true,
       "ci": "missing",
+      "discussion": true,
       "title": "Downsample retrieval queries and optionally limit the corpus"
     },
-    "https://github.com/bytedance/deer-flow/pull/9936": {
+    "https://github.com/stablyai/orca/pull/88867": {
       "state": "open",
-      "ci": "passed",
-      "cla": true,
-      "review": "REVIEW_REQUIRED"
+      "waiting": 3,
+      "ci": "missing",
+      "title": "feat(plugins): let authors select the files installed from a plugin source"
     },
-    "https://github.com/ant-design/ant-design/pull/60426": {
+    "https://github.com/stablyai/orca/pull/88852": {
       "state": "open",
-      "waiting": 6,
-      "ci": "running",
-      "review": "REVIEW_REQUIRED"
-    },
-    "https://github.com/react/react-native/pull/61361": {
-      "state": "open",
-      "waiting": 4,
-      "ci": "failed",
-      "review": "REVIEW_REQUIRED"
-    },
-    "https://github.com/CherryHQ/cherry-studio/pull/30645": {
-      "state": "open",
-      "ci": "ciPassed",
-      "review": "REVIEW_REQUIRED",
-      "title": "fix(agent): classify native 403 quota rejections as provider failures"
-    },
-    "https://github.com/assafelovic/gpt-researcher/pull/2670": {
-      "state": "open",
-      "waiting": 2,
-      "review": "REVIEW_REQUIRED",
-      "title": "fix(searx): retry a timed-out SearXNG search once"
-    },
-    "https://github.com/2dust/v2rayN/pull/10986": {
-      "state": "open",
-      "waiting": 1,
-      "title": "feat(windows): preview and import selected system proxy exceptions"
+      "waiting": 3,
+      "ci": "missing",
+      "title": "feat(plugins): report the focused workspace's host in reads and change events"
     }
   },
   "personal": {

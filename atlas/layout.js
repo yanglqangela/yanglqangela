@@ -1,3 +1,5 @@
+import { ringExtent } from './planets.js'
+
 // Store an art-directed first view, then unproject it onto planes at different
 // distances. OrbitControls moves around those world positions, including on mobile.
 export function arrange(nodes, compact, mode, group) {
@@ -125,8 +127,9 @@ export function avoidOcclusion({ nodes, eye }, frame, m, zoom) {
 
 // Work in screen pixels for typography. Reserve space for all visible bodies
 // first, then place names in priority order without drawing on another planet.
-export function captions(points, frame) {
+export function captions(points, frame, view) {
   const { w, h, top, bottom } = frame
+  const [ringX, ringY] = ringExtent(view)
   const seen = []
   for (const p of points.sort((a, b) => a.z - b.z)) {
     p.visible = p.z > 0 && p.x + p.r > 0 && p.y + p.r > top - 5 && p.x - p.r < w && p.y - p.r < h - bottom + 5
@@ -145,20 +148,22 @@ export function captions(points, frame) {
   for (const p of ordered) {
     const { x, y, r, hw, hh, n } = p
     const pad = r + (n.rings ? Math.max(6, r * 0.24) : n.dot ? 1 : Math.max(4, r * 0.14))
+    const padX = n.rings ? Math.max(pad, r * ringX + 4) : pad
+    const padY = n.rings ? Math.max(pad, r * ringY + 4) : pad
     const cx = clamp(x, hw + 4, w - hw - 4)
     const cy = clamp(y, top + hh - 2, h - bottom - hh + 4)
     const slots = [
-      [cx, y + pad + hh],
-      [cx, y - pad - hh],
-      [x + pad + hw, cy],
-      [x - pad - hw, cy],
+      [cx, y + padY + hh],
+      [cx, y - padY - hh],
+      [x + padX + hw, cy],
+      [x - padX - hw, cy],
     ]
     // A small planet can sit between longer labels on narrow screens.
     // Try aligning the caption's left or right edge with its planet too.
     if (n.group === 'lab') {
       for (const side of [-1, 1]) {
         const dx = side * Math.max(0, hw - r)
-        for (const dy of [1, -1]) slots.push([cx + dx, y + dy * (pad + hh)])
+        for (const dy of [1, -1]) slots.push([cx + dx, y + dy * (padY + hh)])
       }
     }
     const valid = ([a, b]) =>
@@ -167,11 +172,12 @@ export function captions(points, frame) {
       b - hh >= top - 5 &&
       b + hh <= h - bottom + 5 &&
       !placed.some((q) => Math.abs(a - q.tx) < hw + q.hw + 2 && Math.abs(b - q.ty) < hh + q.hh + 2) &&
-      !seen.some(
-        (q) =>
-          q !== p &&
-          Math.hypot(Math.max(0, Math.abs(a - q.x) - hw), Math.max(0, Math.abs(b - q.y) - hh)) < q.r + 2,
-      )
+      !seen.some((q) => {
+        if (q === p) return false
+        const dx = Math.max(0, Math.abs(a - q.x) - hw)
+        const dy = Math.max(0, Math.abs(b - q.y) - hh)
+        return Math.hypot(dx, dy) < q.r + 2 || (q.n.rings && dx < q.r * ringX + 2 && dy < q.r * ringY + 2)
+      })
     let slot = slots.find(valid)
     if (!slot && (p.hover || n.focus)) slot = [cx, clamp(slots[0][1], top + hh, h - bottom - hh)]
     if (!slot) continue

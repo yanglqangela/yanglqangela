@@ -40,7 +40,7 @@ const view = makeView(select, (flag) => {
   controls()
 })
 const modeNames = { map: '项目全景|Projects', stack: '技术栈|Tech stack', open: '开源贡献|Open source' }
-const modeIcons = { map: 'map', stack: 'layers', open: 'git' }
+const modeIcons = { map: 'dosh', stack: 'skills', open: 'chest' }
 const arrow = icon('arrow', 16)
 const ledger = document.createElement('dialog')
 ledger.id = 'ledger'
@@ -409,7 +409,7 @@ function render() {
     .filter((m) => m !== 'open' || contributions.length)
     .map(
       (m) =>
-        `<button data-mode="${m}" aria-pressed="${state.mode === m}">${icon(modeIcons[m], 17)}${t(modeNames[m])}</button>`,
+        `<button data-mode="${m}" aria-pressed="${state.mode === m}">${pixel(modeIcons[m], 19)}${t(modeNames[m])}</button>`,
     )
     .join('')
   $('search').innerHTML =
@@ -519,6 +519,8 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('hashchange', read)
 read()
 view.start()
+// Label widths can change after the first paint or on a slow font load.
+document.fonts.ready.then(updateMap)
 refreshRepositories(refreshProjects())
 async function refreshPRs() {
   try {

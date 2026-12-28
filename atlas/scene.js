@@ -118,6 +118,7 @@ export function scene(host, select, position) {
           const z = -(m[2] * n.x + m[6] * n.y + m[10] * n.z + m[14])
           return { n, x, y, z, r: (n.radius * focal) / Math.max(z, 1), hover: n.id === hover }
         }),
+        m,
       )
     }
     raf = requestAnimationFrame(render)

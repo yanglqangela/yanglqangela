@@ -2,6 +2,21 @@ import { icon } from './icons.js'
 import { sprite } from './pixels.js'
 import { tr } from './model.js'
 import { captions, frameFor } from './layout.js'
+import { planetPixels } from './planets.js'
+
+function staticPlanet(node) {
+  const { side, radius, paint } = planetPixels(node)
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = side
+  canvas.style.width = `calc(${side / radius} * var(--r))`
+  const ctx = canvas.getContext('2d')
+  const image = ctx.createImageData(side, side)
+  image.data.set(paint())
+  // Static artwork has no depth buffer. All covered pixels are opaque.
+  for (let i = 3; i < image.data.length; i += 4) if (image.data[i]) image.data[i] = 255
+  ctx.putImageData(image, 0, 0)
+  return canvas
+}
 
 // SVG follows the same home projection and selection model, even if the
 // WebGL context is lost after the simulation has resolved its link endpoints.
@@ -63,7 +78,7 @@ export function makeView(select, onMode) {
     frame,
     ready = false,
     buttons = new Map()
-  function position(points) {
+  function position(points, view) {
     for (const p of points) {
       const el = buttons.get(p.n.id)
       if (!el) return
@@ -71,7 +86,7 @@ export function makeView(select, onMode) {
       p.hh = el.hh
       p.hover ||= el === document.activeElement
     }
-    for (const p of captions(points, frame)) {
+    for (const p of captions(points, frame, view)) {
       const { n, x, y, r, z, tx, ty } = p
       const el = buttons.get(n.id)
       const text = el.lastElementChild
@@ -131,6 +146,7 @@ export function makeView(select, onMode) {
       button.setAttribute('aria-pressed', String(n.focus))
       const marker = n.kind === 'project' || n.kind === 'oss' ? sprite(n.id) : icon(n.icon || 'code', 14)
       button.innerHTML = `<span class="core"></span><strong>${n.dot ? '' : marker}${n.privateSource ? sprite('lock') : ''}</strong>`
+      if (!ready && n.kind !== 'tech') button.firstElementChild.append(staticPlanet(n))
       const title = tr(n.title, language)
       button.lastElementChild.append(
         n.id === 'dohx' ? 'DOHX' : n.evidence && title.length > 19 ? title.slice(0, 17) + '…' : title,

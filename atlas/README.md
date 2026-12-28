@@ -15,6 +15,8 @@ Drag the sky to orbit, scroll or pinch to zoom, and drag individual nodes to mov
 
 The map is rendered with [3d-force-graph](https://github.com/vasturiano/3d-force-graph) and [Three.js](https://github.com/mrdoob/three.js). An SVG view preserves navigation and references on devices without WebGL 2. The site runs from static files and makes no requests for GitHub credentials.
 
+The profile cover and both map views share the pixel worlds in `planets.js`. Each sampled pixel contains color and depth, so the rings pass in front of and behind the planet as the camera orbits. Headings and labels use a local subset of [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10) with [font licenses](./FONT-LICENSE.txt). Project descriptions use system fonts.
+
 The map starts with a curated composition. Coordinates in `data.js` define the opening projection and each project's depth. `layout.js` converts these into 3D anchors. During rotation it separates overlapping silhouettes in the camera plane while preserving their depth. The overview limits the number of new planets on screen so the labels stay readable.
 
 ## Local development

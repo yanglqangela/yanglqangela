@@ -2,8 +2,10 @@ import { loadUpdates } from './live.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { PerspectiveCamera } from 'three'
+import { NearestFilter, PerspectiveCamera, Raycaster, Vector3 } from 'three'
 import { frameFor, orbitFit, avoidOcclusion, captions } from './layout.js'
+import { planetPixels, ringExtent } from './planets.js'
+import { world } from './worlds.js'
 import { route, connect } from './orbits.js'
 import { all, byId, projects, tech, projectsUsing, groups, contributions, relations } from './data.js'
 import { tr, initial, normalize, search, graphFor } from './model.js'
@@ -429,6 +431,57 @@ test('captions move away from other planets and reserve the selected label', () 
       assert.ok(d >= other.r)
     }
   }
+})
+
+test('pixel planets keep a stable silhouette, moving terrain and depth on both sides of the rings', () => {
+  const { nodes } = graphFor(initial)
+  const { side, paint } = planetPixels(nodes.find((n) => n.id === 'dohx'))
+  const pixels = paint().slice()
+  const depths = (data) => data.filter((_, i) => i % 4 === 3)
+  const depth = depths(pixels)
+  assert.equal(depth[0], 0)
+  assert.ok(depth[(side / 2) * (side + 1)] > 128)
+  assert.ok(depth.some((z) => z > 0 && z < 128))
+  assert.ok(depth.some((z) => z > 192))
+  assert.notDeepEqual(paint(undefined, 7), pixels)
+  assert.deepEqual(depths(paint(undefined, 7)), depth)
+  const camera = new PerspectiveCamera()
+  camera.rotation.x = 0.9
+  camera.updateMatrixWorld()
+  assert.notDeepEqual(depths(paint(camera.matrixWorldInverse.elements)), depth)
+  assert.deepEqual(paint(), pixels)
+})
+
+test('3D worlds pick the sphere only and release their pixel texture', () => {
+  const node = graphFor(initial).nodes.find((n) => n.id === 'dohx')
+  const body = world(node, { value: 0 })
+  const pick = (x) =>
+    new Raycaster(new Vector3(x, 0, 4 * node.radius), new Vector3(0, 0, -1)).intersectObject(body)
+  assert.ok(pick(0).length)
+  assert.equal(pick(node.radius * 1.5).length, 0)
+  const surface = body.children.find((obj) => obj.material.uniforms.globe)
+  const texture = surface.material.uniforms.globe.value
+  assert.equal(texture.magFilter, NearestFilter)
+  const camera = new PerspectiveCamera()
+  surface.onBeforeRender(null, null, camera)
+  assert.deepEqual(texture.image.data, planetPixels(node).paint())
+  let released = false
+  texture.addEventListener('dispose', () => (released = true))
+  body.traverse((obj) => {
+    obj.geometry.dispose()
+    obj.material.dispose()
+  })
+  assert.ok(released)
+})
+
+test('captions avoid the projected rings even outside the solid planet', () => {
+  const center = { n: { rings: true, focus: true }, x: 180, y: 180, r: 50, z: 5, hw: 40, hh: 10 }
+  const tool = { n: { dot: true }, x: 280, y: 140, r: 9, z: 4, hw: 24, hh: 8 }
+  captions([center, tool], { w: 360, h: 380, top: 32, bottom: 48 })
+  const [rx, ry] = ringExtent()
+  assert.ok(tool.tx !== undefined)
+  assert.ok(Math.abs(tool.tx - center.x) > center.r * rx + tool.hw ||
+    Math.abs(tool.ty - center.y) > center.r * ry + tool.hh)
 })
 
 test('custom 3D routes become visible on the first valid update and follow their endpoints', () => {

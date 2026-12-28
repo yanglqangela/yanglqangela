@@ -1,4 +1,5 @@
 import { build } from 'esbuild'
+import { createHash } from 'node:crypto'
 import { readFile, writeFile, mkdir, copyFile, readdir, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
 const outdir = 'dist'
@@ -17,8 +18,15 @@ const result = await build({
   legalComments: 'linked',
   metafile: true,
 })
-for (const file of ['index.html', 'style.css', 'mark.svg', 'stars.svg', 'galaxy.webp'])
+for (const file of ['style.css', 'mark.svg', 'stars.svg', 'galaxy.webp', 'atlas-pixel.woff2', 'FONT-LICENSE.txt'])
   await copyFile(file, join(outdir, file))
+// Returning visitors should receive the matching styles and renderer together.
+let html = await readFile('index.html', 'utf8')
+for (const file of ['app.js', 'style.css']) {
+  const hash = createHash('sha256').update(await readFile(join(outdir, file))).digest('hex').slice(0, 10)
+  html = html.replace('./' + file, './' + file + '?v=' + hash)
+}
+await writeFile(join(outdir, 'index.html'), html)
 await writeFile(join(outdir, '.nojekyll'), '')
 // Include licenses for bundled third-party modules, including their transitive dependencies.
 const packages = new Set(

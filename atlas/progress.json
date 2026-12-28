@@ -2,26 +2,26 @@
   "asOf": "2026-12-28",
   "starsAsOf": "2026-12-28",
   "stars": {
-    "infiniflow/ragflow": 95983,
-    "bytedance/deer-flow": 86853,
-    "apache/echarts": 68062,
-    "volcengine/OpenViking": 44162,
-    "date-fns/date-fns": 36675,
+    "infiniflow/ragflow": 96058,
+    "bytedance/deer-flow": 86871,
+    "apache/echarts": 68068,
+    "volcengine/OpenViking": 44174,
+    "date-fns/date-fns": 36674,
     "tornadoweb/tornado": 22207,
-    "datawhalechina/hello-agents": 91181,
-    "datawhalechina/self-llm": 33041,
-    "datawhalechina/all-in-rag": 13844,
-    "trekhleb/learn-python": 18805,
+    "datawhalechina/hello-agents": 91207,
+    "datawhalechina/self-llm": 33044,
+    "datawhalechina/all-in-rag": 13854,
+    "trekhleb/learn-python": 18809,
     "javascript-tutorial/en.javascript.info": 25558,
-    "stablyai/orca": 217853,
+    "stablyai/orca": 218435,
     "farion1231/cc-switch": 164455,
-    "2dust/v2rayN": 123896,
-    "CherryHQ/cherry-studio": 54873,
-    "assafelovic/gpt-researcher": 31370,
+    "2dust/v2rayN": 123918,
+    "CherryHQ/cherry-studio": 54878,
+    "assafelovic/gpt-researcher": 31372,
     "DIYgod/RSSHub": 47837,
     "embeddings-benchmark/mteb": 3562,
-    "react/react-native": 127253,
-    "ant-design/ant-design": 100811
+    "react/react-native": 127254,
+    "ant-design/ant-design": 100813
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -113,8 +113,8 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6622": {
       "state": "open",
       "waiting": 5,
-      "ci": "missing",
       "startupFailure": true,
+      "ci": "missing",
       "title": "docs: show repeated inputs per evaluation split in the task overview"
     },
     "https://github.com/stablyai/orca/pull/86359": {
@@ -148,8 +148,8 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6624": {
       "state": "open",
       "waiting": 5,
-      "ci": "missing",
       "discussion": true,
+      "ci": "missing",
       "title": "Downsample retrieval queries and optionally limit the corpus"
     },
     "https://github.com/bytedance/deer-flow/pull/9936": {
@@ -169,6 +169,23 @@
       "waiting": 4,
       "ci": "failed",
       "review": "REVIEW_REQUIRED"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30645": {
+      "state": "open",
+      "ci": "ciPassed",
+      "review": "REVIEW_REQUIRED",
+      "title": "fix(agent): classify native 403 quota rejections as provider failures"
+    },
+    "https://github.com/assafelovic/gpt-researcher/pull/2670": {
+      "state": "open",
+      "waiting": 2,
+      "review": "REVIEW_REQUIRED",
+      "title": "fix(searx): retry a timed-out SearXNG search once"
+    },
+    "https://github.com/2dust/v2rayN/pull/10986": {
+      "state": "open",
+      "waiting": 1,
+      "title": "feat(windows): preview and import selected system proxy exceptions"
     }
   },
   "personal": {

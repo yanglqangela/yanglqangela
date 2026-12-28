@@ -78,6 +78,7 @@ const submitted = [
     '2dust/v2rayN',
     'v2rayN',
     [
+      [10986, '预览 Windows 系统代理例外并导入选中项|Preview Windows proxy exceptions and import the selected entries'],
       [10977, '保存配置时备份外部修改|Back up external config edits before saving'],
       [10976, '按原始下载速度排序，仅显示时取整|Sort by full download speed and round only for display'],
     ],
@@ -85,12 +86,18 @@ const submitted = [
   [
     'CherryHQ/cherry-studio',
     'Cherry Studio',
-    [[30471, '在聊天端点传递 AiHubMix GPT 推理选项|Pass AiHubMix reasoning options to the chat endpoint']],
+    [
+      [30645, '将原生智能体遇到的 403 配额错误归为服务商错误|Classify 403 quota errors from native agents as provider failures'],
+      [30471, '在聊天端点传递 AiHubMix GPT 推理选项|Pass AiHubMix reasoning options to the chat endpoint'],
+    ],
   ],
   [
     'assafelovic/gpt-researcher',
     'GPT Researcher',
-    [[2647, '支持在源码目录直接运行服务商诊断|Run provider diagnostics directly from a checkout']],
+    [
+      [2670, 'SearXNG 搜索超时后自动重试一次|Retry a timed-out SearXNG search once'],
+      [2647, '支持在源码目录直接运行服务商诊断|Run provider diagnostics directly from a checkout'],
+    ],
   ],
   [
     'DIYgod/RSSHub',

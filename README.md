@@ -270,7 +270,7 @@
     <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="./assets/activity-mobile-still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/activity-still.svg">
     <source media="(max-width: 640px)" srcset="./assets/activity-mobile.svg">
-    <img src="./assets/activity.svg" width="100%" alt="GitHub contributions by day for yanglqangela over the year shown">
+    <img src="./assets/activity.svg" width="100%" alt="A pixel skyline showing yanglqangela’s GitHub contributions as golden windows over the year shown">
   </picture>
 </p>
 

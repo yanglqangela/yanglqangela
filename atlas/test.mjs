@@ -15,6 +15,23 @@ import progress from './progress.json' with { type: 'json' }
 import { visibleProjects, catalog } from './pr-catalog.js'
 import { publicStates } from './pr-live.js'
 import { sprite } from './pixels.js'
+import { renderCity } from './city.mjs'
+
+test('the contribution skyline keeps one visible gold window per contribution across motion modes', () => {
+  for (const mobile of [false, true]) {
+    for (const count of [0, 1, 248]) {
+      const data = { count, from: '2025-12-28', to: '2026-12-28' }
+      const still = renderCity(data, mobile, false)
+      const animated = renderCity(data, mobile, true)
+      const panes = (svg) => svg.match(/id="gold-windows"[^>]* d="([^"]*)"/)[1].split('M').slice(1)
+      assert.equal(panes(still).length, count)
+      assert.equal(new Set(panes(still)).size, count)
+      assert.deepEqual(panes(still), panes(animated))
+      assert.doesNotMatch(still, /@keyframes/)
+      assert.match(animated, /prefers-reduced-motion:no-preference/)
+    }
+  }
+})
 
 test('unique IDs, valid references, no orphaned tools', () => {
   assert.equal(all.length, byId.size)

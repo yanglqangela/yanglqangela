@@ -2,23 +2,23 @@
   "asOf": "2026-12-29",
   "starsAsOf": "2026-12-29",
   "stars": {
-    "infiniflow/ragflow": 96291,
-    "bytedance/deer-flow": 87164,
-    "react/react-native": 127260,
+    "infiniflow/ragflow": 96321,
+    "bytedance/deer-flow": 87245,
+    "react/react-native": 127262,
     "ant-design/ant-design": 100823,
-    "apache/echarts": 68079,
-    "volcengine/OpenViking": 44214,
-    "date-fns/date-fns": 36673,
+    "apache/echarts": 68081,
+    "volcengine/OpenViking": 44223,
+    "date-fns/date-fns": 36674,
     "tornadoweb/tornado": 22206,
-    "datawhalechina/hello-agents": 91286,
+    "datawhalechina/hello-agents": 91308,
     "datawhalechina/self-llm": 33045,
-    "datawhalechina/all-in-rag": 13868,
-    "trekhleb/learn-python": 18814,
+    "datawhalechina/all-in-rag": 13870,
+    "trekhleb/learn-python": 18813,
     "javascript-tutorial/en.javascript.info": 25560,
-    "stablyai/orca": 220408,
+    "stablyai/orca": 220958,
     "farion1231/cc-switch": 164651,
     "2dust/v2rayN": 123933,
-    "CherryHQ/cherry-studio": 54913,
+    "CherryHQ/cherry-studio": 54920,
     "assafelovic/gpt-researcher": 31387,
     "DIYgod/RSSHub": 47850,
     "embeddings-benchmark/mteb": 3562
@@ -34,7 +34,8 @@
     },
     "https://github.com/infiniflow/ragflow/pull/23928": {
       "state": "open",
-      "ci": "skipped"
+      "ci": "passed",
+      "review": "APPROVED"
     },
     "https://github.com/bytedance/deer-flow/pull/9936": {
       "state": "merged"
@@ -127,6 +128,7 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6622": {
       "state": "open",
       "waiting": 5,
+      "startupFailure": true,
       "ci": "missing",
       "title": "docs: show repeated inputs per evaluation split in the task overview"
     },
@@ -168,41 +170,33 @@
     "https://github.com/stablyai/orca/pull/88867": {
       "state": "open",
       "waiting": 3,
-      "ci": "skipped",
       "title": "feat(plugins): let authors select the files installed from a plugin source"
     },
     "https://github.com/stablyai/orca/pull/88852": {
       "state": "open",
       "waiting": 3,
-      "ci": "skipped",
       "title": "feat(plugins): report the focused workspace's host in reads and change events"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30730": {
-      "state": "open",
-      "ci": "failed",
-      "review": "CHANGES_REQUESTED",
+      "state": "merged",
       "title": "fix(ai-retry): handle invalid_reasoning_effort without a parameter path"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30728": {
       "state": "open",
-      "ci": "failed",
-      "conflict": true,
+      "ci": "ciPassed",
       "discussion": true,
-      "review": "CHANGES_REQUESTED",
+      "review": "APPROVED",
       "title": "fix(global-search): deliver agent session selections after tab mount"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30726": {
       "state": "open",
-      "ci": "failed",
-      "conflict": true,
-      "discussion": true,
-      "review": "CHANGES_REQUESTED",
+      "ci": "ciPassed",
+      "review": "APPROVED",
       "title": "fix(composer): allow New Conversation from an empty focused editor"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30725": {
       "state": "open",
       "ci": "ciPassed",
-      "conflict": true,
       "review": "APPROVED",
       "title": "docs(providers): show how to configure PZERO as an OpenAI-compatible provider"
     },
@@ -241,6 +235,11 @@
       "state": "merged",
       "title": "Add files via upload",
       "mergedAt": "2025-06-28"
+    },
+    "https://github.com/yanglqangela/orca/pull/1": {
+      "state": "merged",
+      "title": "fix(sidebar): keep project removal out of workspace delete actions",
+      "mergedAt": "2026-12-29"
     }
   }
 }

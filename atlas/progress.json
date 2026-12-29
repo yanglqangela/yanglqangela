@@ -2,24 +2,24 @@
   "asOf": "2026-12-29",
   "starsAsOf": "2026-12-29",
   "stars": {
-    "infiniflow/ragflow": 96321,
-    "bytedance/deer-flow": 87245,
-    "react/react-native": 127262,
-    "ant-design/ant-design": 100823,
-    "apache/echarts": 68081,
-    "volcengine/OpenViking": 44223,
+    "infiniflow/ragflow": 96347,
+    "bytedance/deer-flow": 87311,
+    "react/react-native": 127264,
+    "ant-design/ant-design": 100826,
+    "apache/echarts": 68086,
+    "volcengine/OpenViking": 44241,
     "date-fns/date-fns": 36674,
     "tornadoweb/tornado": 22206,
-    "datawhalechina/hello-agents": 91308,
-    "datawhalechina/self-llm": 33045,
-    "datawhalechina/all-in-rag": 13870,
-    "trekhleb/learn-python": 18813,
+    "datawhalechina/hello-agents": 91347,
+    "datawhalechina/self-llm": 33047,
+    "datawhalechina/all-in-rag": 13877,
+    "trekhleb/learn-python": 18815,
     "javascript-tutorial/en.javascript.info": 25560,
-    "stablyai/orca": 220958,
+    "stablyai/orca": 221574,
     "farion1231/cc-switch": 164651,
     "2dust/v2rayN": 123933,
-    "CherryHQ/cherry-studio": 54920,
-    "assafelovic/gpt-researcher": 31387,
+    "CherryHQ/cherry-studio": 54928,
+    "assafelovic/gpt-researcher": 31389,
     "DIYgod/RSSHub": 47850,
     "embeddings-benchmark/mteb": 3562
   },
@@ -33,9 +33,7 @@
       "ci": "skipped"
     },
     "https://github.com/infiniflow/ragflow/pull/23928": {
-      "state": "open",
-      "ci": "passed",
-      "review": "APPROVED"
+      "state": "merged"
     },
     "https://github.com/bytedance/deer-flow/pull/9936": {
       "state": "merged"
@@ -191,6 +189,7 @@
     "https://github.com/CherryHQ/cherry-studio/pull/30726": {
       "state": "open",
       "ci": "ciPassed",
+      "conflict": true,
       "review": "APPROVED",
       "title": "fix(composer): allow New Conversation from an empty focused editor"
     },
@@ -223,6 +222,10 @@
     "https://github.com/CherryHQ/cherry-studio/pull/30729": {
       "state": "merged",
       "title": "fix(web-search): show each fallback notice once per window session"
+    },
+    "https://github.com/infiniflow/ragflow/pull/24390": {
+      "state": "merged",
+      "title": "fix(sdk): raise RAGFlowError for list_models API failures"
     }
   },
   "personal": {

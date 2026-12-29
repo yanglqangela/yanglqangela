@@ -2,26 +2,29 @@
   "asOf": "2026-12-29",
   "starsAsOf": "2026-12-29",
   "stars": {
-    "infiniflow/ragflow": 96463,
-    "bytedance/deer-flow": 87362,
-    "react/react-native": 127268,
-    "ant-design/ant-design": 100829,
-    "apache/echarts": 68100,
-    "volcengine/OpenViking": 44255,
-    "date-fns/date-fns": 36674,
+    "infiniflow/ragflow": 96495,
+    "bytedance/deer-flow": 87402,
+    "react/react-native": 127269,
+    "ant-design/ant-design": 100828,
+    "apache/echarts": 68107,
+    "volcengine/OpenViking": 44258,
+    "date-fns/date-fns": 36673,
     "tornadoweb/tornado": 22205,
-    "datawhalechina/hello-agents": 91368,
+    "datawhalechina/hello-agents": 91374,
     "datawhalechina/self-llm": 33048,
-    "datawhalechina/all-in-rag": 13880,
-    "trekhleb/learn-python": 18815,
+    "datawhalechina/all-in-rag": 13883,
+    "trekhleb/learn-python": 18816,
     "javascript-tutorial/en.javascript.info": 25560,
-    "stablyai/orca": 222283,
-    "farion1231/cc-switch": 164963,
-    "2dust/v2rayN": 124040,
-    "CherryHQ/cherry-studio": 54939,
-    "assafelovic/gpt-researcher": 31391,
-    "DIYgod/RSSHub": 47866,
-    "embeddings-benchmark/mteb": 3562
+    "stablyai/orca": 222477,
+    "farion1231/cc-switch": 164986,
+    "2dust/v2rayN": 124049,
+    "CherryHQ/cherry-studio": 54946,
+    "assafelovic/gpt-researcher": 31392,
+    "DIYgod/RSSHub": 47867,
+    "embeddings-benchmark/mteb": 3562,
+    "chartjs/Chart.js": 67933,
+    "mermaid-js/mermaid": 91690,
+    "langgenius/dify": 163946
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -192,7 +195,7 @@
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30726": {
       "state": "open",
-      "ci": "failed",
+      "ci": "ciPassed",
       "review": "APPROVED",
       "title": "fix(composer): allow New Conversation from an empty focused editor"
     },
@@ -232,7 +235,7 @@
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30959": {
       "state": "open",
-      "ci": "running",
+      "ci": "failed",
       "review": "REVIEW_REQUIRED",
       "title": "fix(ollama): reconcile saved vision support without overriding user settings"
     },
@@ -243,10 +246,28 @@
       "title": "fix(chat): disable the regenerate action while the request is pending"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30956": {
-      "state": "open",
-      "ci": "running",
-      "review": "REVIEW_REQUIRED",
+      "state": "merged",
       "title": "fix(pi-durable): accept gateway IDs and retry hints without changing subagent keys"
+    },
+    "https://github.com/chartjs/Chart.js/pull/12845": {
+      "state": "open",
+      "waiting": 2,
+      "ci": "failed",
+      "review": "REVIEW_REQUIRED",
+      "title": "docs: show how to add a shadow to a line without shadowing its points"
+    },
+    "https://github.com/mermaid-js/mermaid/pull/9611": {
+      "state": "open",
+      "ci": "ciPassed",
+      "title": "fix(xychart): warn when repeated x-axis labels share a position",
+      "botApproved": true
+    },
+    "https://github.com/langgenius/dify/pull/49894": {
+      "state": "open",
+      "waiting": 7,
+      "ci": "missing",
+      "review": "REVIEW_REQUIRED",
+      "title": "refactor(dify-agent): share plugin tool error handling across HTTP and stream responses"
     }
   },
   "personal": {

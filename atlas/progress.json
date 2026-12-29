@@ -2,25 +2,25 @@
   "asOf": "2026-12-29",
   "starsAsOf": "2026-12-29",
   "stars": {
-    "infiniflow/ragflow": 96347,
-    "bytedance/deer-flow": 87311,
-    "react/react-native": 127264,
-    "ant-design/ant-design": 100826,
-    "apache/echarts": 68086,
-    "volcengine/OpenViking": 44241,
+    "infiniflow/ragflow": 96448,
+    "bytedance/deer-flow": 87352,
+    "react/react-native": 127268,
+    "ant-design/ant-design": 100828,
+    "apache/echarts": 68094,
+    "volcengine/OpenViking": 44252,
     "date-fns/date-fns": 36674,
-    "tornadoweb/tornado": 22206,
-    "datawhalechina/hello-agents": 91347,
+    "tornadoweb/tornado": 22205,
+    "datawhalechina/hello-agents": 91364,
     "datawhalechina/self-llm": 33047,
-    "datawhalechina/all-in-rag": 13877,
+    "datawhalechina/all-in-rag": 13880,
     "trekhleb/learn-python": 18815,
     "javascript-tutorial/en.javascript.info": 25560,
-    "stablyai/orca": 221574,
-    "farion1231/cc-switch": 164651,
-    "2dust/v2rayN": 123933,
-    "CherryHQ/cherry-studio": 54928,
-    "assafelovic/gpt-researcher": 31389,
-    "DIYgod/RSSHub": 47850,
+    "stablyai/orca": 222200,
+    "farion1231/cc-switch": 164954,
+    "2dust/v2rayN": 124033,
+    "CherryHQ/cherry-studio": 54938,
+    "assafelovic/gpt-researcher": 31391,
+    "DIYgod/RSSHub": 47866,
     "embeddings-benchmark/mteb": 3562
   },
   "requests": {
@@ -105,7 +105,8 @@
     },
     "https://github.com/stablyai/orca/pull/86191": {
       "state": "open",
-      "waiting": 2
+      "waiting": 2,
+      "ci": "missing"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30645": {
       "state": "merged"
@@ -126,8 +127,8 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6622": {
       "state": "open",
       "waiting": 5,
-      "startupFailure": true,
       "ci": "missing",
+      "startupFailure": true,
       "title": "docs: show repeated inputs per evaluation split in the task overview"
     },
     "https://github.com/stablyai/orca/pull/86359": {
@@ -161,18 +162,20 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6624": {
       "state": "open",
       "waiting": 5,
-      "discussion": true,
       "ci": "missing",
+      "discussion": true,
       "title": "Downsample retrieval queries and optionally limit the corpus"
     },
     "https://github.com/stablyai/orca/pull/88867": {
       "state": "open",
       "waiting": 3,
+      "ci": "missing",
       "title": "feat(plugins): let authors select the files installed from a plugin source"
     },
     "https://github.com/stablyai/orca/pull/88852": {
       "state": "open",
       "waiting": 3,
+      "ci": "missing",
       "title": "feat(plugins): report the focused workspace's host in reads and change events"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30730": {
@@ -183,13 +186,13 @@
       "state": "open",
       "ci": "ciPassed",
       "discussion": true,
+      "botApproved": true,
       "review": "APPROVED",
       "title": "fix(global-search): deliver agent session selections after tab mount"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30726": {
       "state": "open",
-      "ci": "ciPassed",
-      "conflict": true,
+      "ci": "running",
       "review": "APPROVED",
       "title": "fix(composer): allow New Conversation from an empty focused editor"
     },
@@ -226,6 +229,24 @@
     "https://github.com/infiniflow/ragflow/pull/24390": {
       "state": "merged",
       "title": "fix(sdk): raise RAGFlowError for list_models API failures"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30959": {
+      "state": "open",
+      "ci": "running",
+      "review": "REVIEW_REQUIRED",
+      "title": "fix(ollama): reconcile saved vision support without overriding user settings"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30957": {
+      "state": "open",
+      "ci": "ciPassed",
+      "review": "REVIEW_REQUIRED",
+      "title": "fix(chat): disable the regenerate action while the request is pending"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30956": {
+      "state": "open",
+      "ci": "running",
+      "review": "REVIEW_REQUIRED",
+      "title": "fix(pi-durable): accept gateway IDs and retry hints without changing subagent keys"
     }
   },
   "personal": {

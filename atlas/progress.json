@@ -1,25 +1,25 @@
 {
-  "asOf": "2026-12-28",
-  "starsAsOf": "2026-12-28",
+  "asOf": "2026-12-29",
+  "starsAsOf": "2026-12-29",
   "stars": {
-    "infiniflow/ragflow": 96143,
-    "bytedance/deer-flow": 86941,
-    "react/react-native": 127256,
-    "ant-design/ant-design": 100819,
-    "apache/echarts": 68069,
-    "volcengine/OpenViking": 44185,
-    "date-fns/date-fns": 36674,
-    "tornadoweb/tornado": 22208,
-    "datawhalechina/hello-agents": 91239,
+    "infiniflow/ragflow": 96291,
+    "bytedance/deer-flow": 87164,
+    "react/react-native": 127260,
+    "ant-design/ant-design": 100823,
+    "apache/echarts": 68079,
+    "volcengine/OpenViking": 44214,
+    "date-fns/date-fns": 36673,
+    "tornadoweb/tornado": 22206,
+    "datawhalechina/hello-agents": 91286,
     "datawhalechina/self-llm": 33045,
-    "datawhalechina/all-in-rag": 13858,
-    "trekhleb/learn-python": 18810,
+    "datawhalechina/all-in-rag": 13868,
+    "trekhleb/learn-python": 18814,
     "javascript-tutorial/en.javascript.info": 25560,
-    "stablyai/orca": 219080,
+    "stablyai/orca": 220408,
     "farion1231/cc-switch": 164651,
     "2dust/v2rayN": 123933,
-    "CherryHQ/cherry-studio": 54886,
-    "assafelovic/gpt-researcher": 31377,
+    "CherryHQ/cherry-studio": 54913,
+    "assafelovic/gpt-researcher": 31387,
     "DIYgod/RSSHub": 47850,
     "embeddings-benchmark/mteb": 3562
   },
@@ -30,15 +30,11 @@
     },
     "https://github.com/infiniflow/ragflow/pull/23927": {
       "state": "open",
-      "ci": "skipped",
-      "startupFailure": true,
-      "assistantFailure": true
+      "ci": "skipped"
     },
     "https://github.com/infiniflow/ragflow/pull/23928": {
       "state": "open",
-      "ci": "skipped",
-      "startupFailure": true,
-      "assistantFailure": true
+      "ci": "skipped"
     },
     "https://github.com/bytedance/deer-flow/pull/9936": {
       "state": "merged"
@@ -60,7 +56,7 @@
     },
     "https://github.com/ant-design/ant-design/pull/60426": {
       "state": "open",
-      "waiting": 7,
+      "waiting": 6,
       "ci": "running",
       "review": "REVIEW_REQUIRED"
     },
@@ -110,9 +106,7 @@
     },
     "https://github.com/stablyai/orca/pull/86191": {
       "state": "open",
-      "waiting": 2,
-      "ci": "skipped",
-      "conflict": true
+      "waiting": 2
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30645": {
       "state": "merged"
@@ -134,7 +128,6 @@
       "state": "open",
       "waiting": 5,
       "ci": "missing",
-      "startupFailure": true,
       "title": "docs: show repeated inputs per evaluation split in the task overview"
     },
     "https://github.com/stablyai/orca/pull/86359": {
@@ -168,21 +161,74 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6624": {
       "state": "open",
       "waiting": 5,
-      "ci": "missing",
       "discussion": true,
+      "ci": "missing",
       "title": "Downsample retrieval queries and optionally limit the corpus"
     },
     "https://github.com/stablyai/orca/pull/88867": {
       "state": "open",
       "waiting": 3,
-      "ci": "missing",
+      "ci": "skipped",
       "title": "feat(plugins): let authors select the files installed from a plugin source"
     },
     "https://github.com/stablyai/orca/pull/88852": {
       "state": "open",
       "waiting": 3,
-      "ci": "missing",
+      "ci": "skipped",
       "title": "feat(plugins): report the focused workspace's host in reads and change events"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30730": {
+      "state": "open",
+      "ci": "failed",
+      "review": "CHANGES_REQUESTED",
+      "title": "fix(ai-retry): handle invalid_reasoning_effort without a parameter path"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30728": {
+      "state": "open",
+      "ci": "failed",
+      "conflict": true,
+      "discussion": true,
+      "review": "CHANGES_REQUESTED",
+      "title": "fix(global-search): deliver agent session selections after tab mount"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30726": {
+      "state": "open",
+      "ci": "failed",
+      "conflict": true,
+      "discussion": true,
+      "review": "CHANGES_REQUESTED",
+      "title": "fix(composer): allow New Conversation from an empty focused editor"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30725": {
+      "state": "open",
+      "ci": "ciPassed",
+      "conflict": true,
+      "review": "APPROVED",
+      "title": "docs(providers): show how to configure PZERO as an OpenAI-compatible provider"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30733": {
+      "state": "merged",
+      "title": "fix(provider-registry): classify Qwen3 VL Reranker 8B for knowledge base reranking"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30736": {
+      "state": "merged",
+      "title": "docs(website): guide readers from AI tasks to their first actions"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30734": {
+      "state": "merged",
+      "title": "docs(website): link the archived V1 guides from both documentation homepages"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30735": {
+      "state": "merged",
+      "title": "docs(api-gateway): clarify loopback and LAN access for external clients"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30732": {
+      "state": "merged",
+      "title": "fix(cursor): forward default variant parameters on interactive turns"
+    },
+    "https://github.com/CherryHQ/cherry-studio/pull/30729": {
+      "state": "merged",
+      "title": "fix(web-search): show each fallback notice once per window session"
     }
   },
   "personal": {

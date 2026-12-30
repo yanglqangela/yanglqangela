@@ -1,30 +1,38 @@
 {
-  "asOf": "2026-12-29",
-  "starsAsOf": "2026-12-29",
+  "asOf": "2026-12-30",
+  "starsAsOf": "2026-12-30",
   "stars": {
-    "infiniflow/ragflow": 96495,
-    "bytedance/deer-flow": 87402,
-    "react/react-native": 127269,
+    "infiniflow/ragflow": 96701,
+    "bytedance/deer-flow": 87489,
+    "react/react-native": 127265,
     "ant-design/ant-design": 100828,
-    "apache/echarts": 68107,
-    "volcengine/OpenViking": 44258,
-    "date-fns/date-fns": 36673,
-    "tornadoweb/tornado": 22205,
-    "datawhalechina/hello-agents": 91374,
+    "apache/echarts": 68119,
+    "volcengine/OpenViking": 44264,
+    "date-fns/date-fns": 36674,
+    "tornadoweb/tornado": 22199,
+    "datawhalechina/hello-agents": 91389,
     "datawhalechina/self-llm": 33048,
-    "datawhalechina/all-in-rag": 13883,
-    "trekhleb/learn-python": 18816,
-    "javascript-tutorial/en.javascript.info": 25560,
-    "stablyai/orca": 222477,
+    "datawhalechina/all-in-rag": 13885,
+    "trekhleb/learn-python": 18822,
+    "javascript-tutorial/en.javascript.info": 25562,
+    "stablyai/orca": 223189,
     "farion1231/cc-switch": 164986,
     "2dust/v2rayN": 124049,
-    "CherryHQ/cherry-studio": 54946,
-    "assafelovic/gpt-researcher": 31392,
+    "CherryHQ/cherry-studio": 54955,
+    "assafelovic/gpt-researcher": 31393,
     "DIYgod/RSSHub": 47867,
-    "embeddings-benchmark/mteb": 3562,
-    "chartjs/Chart.js": 67933,
-    "mermaid-js/mermaid": 91690,
-    "langgenius/dify": 163946
+    "embeddings-benchmark/mteb": 3565,
+    "chartjs/Chart.js": 67927,
+    "mermaid-js/mermaid": 91699,
+    "langgenius/dify": 163955,
+    "Imbad0202/academic-research-skills": 62138,
+    "KnifeLemon/Filee": 40881,
+    "pcottle/learnGitBranching": 34371,
+    "antvis/G6": 12450,
+    "harry0703/MoneyPrinterTurbo": 151335,
+    "quasarframework/quasar": 27200,
+    "HKUDS/RAG-Anything": 25891,
+    "open-jarvis/OpenJarvis": 24838
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -194,9 +202,7 @@
       "title": "fix(global-search): deliver agent session selections after tab mount"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30726": {
-      "state": "open",
-      "ci": "ciPassed",
-      "review": "APPROVED",
+      "state": "merged",
       "title": "fix(composer): allow New Conversation from an empty focused editor"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30725": {
@@ -240,9 +246,7 @@
       "title": "fix(ollama): reconcile saved vision support without overriding user settings"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30957": {
-      "state": "open",
-      "ci": "ciPassed",
-      "review": "REVIEW_REQUIRED",
+      "state": "merged",
       "title": "fix(chat): disable the regenerate action while the request is pending"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30956": {
@@ -268,6 +272,38 @@
       "ci": "missing",
       "review": "REVIEW_REQUIRED",
       "title": "refactor(dify-agent): share plugin tool error handling across HTTP and stream responses"
+    },
+    "https://github.com/Imbad0202/academic-research-skills/pull/1393": {
+      "state": "merged",
+      "title": "docs: defer pipeline and plan round limits to their Socratic mentors (#1364 items 22 and 23)"
+    },
+    "https://github.com/KnifeLemon/Filee/pull/2654": {
+      "state": "merged",
+      "title": "fix(markdown): style all five alerts in HTML exports"
+    },
+    "https://github.com/pcottle/learnGitBranching/pull/1567": {
+      "state": "merged",
+      "title": "Show the next step when running hint in the level builder"
+    },
+    "https://github.com/antvis/G6/pull/7763": {
+      "state": "open",
+      "title": "docs(site): fix localized case study links on the G6 homepage"
+    },
+    "https://github.com/HKUDS/RAG-Anything/pull/649": {
+      "state": "open",
+      "title": "Show how to set the answer language for text queries"
+    },
+    "https://github.com/open-jarvis/OpenJarvis/pull/1628": {
+      "state": "open",
+      "title": "fix: distinguish installer and source builds in the memory error"
+    },
+    "https://github.com/quasarframework/quasar/pull/18678": {
+      "state": "open",
+      "title": "fix(app-vite): keep overflowing env values as strings"
+    },
+    "https://github.com/harry0703/MoneyPrinterTurbo/pull/2081": {
+      "state": "open",
+      "title": "fix(llm): describe visible scenes in English stock video searches"
     }
   },
   "personal": {

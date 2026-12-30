@@ -2,37 +2,39 @@
   "asOf": "2026-12-30",
   "starsAsOf": "2026-12-30",
   "stars": {
-    "infiniflow/ragflow": 96701,
-    "bytedance/deer-flow": 87489,
-    "react/react-native": 127265,
-    "ant-design/ant-design": 100828,
-    "apache/echarts": 68119,
-    "volcengine/OpenViking": 44264,
-    "date-fns/date-fns": 36674,
+    "infiniflow/ragflow": 96797,
+    "bytedance/deer-flow": 87537,
+    "react/react-native": 127264,
+    "ant-design/ant-design": 100834,
+    "apache/echarts": 68140,
+    "volcengine/OpenViking": 44273,
+    "date-fns/date-fns": 36675,
     "tornadoweb/tornado": 22199,
-    "datawhalechina/hello-agents": 91389,
+    "datawhalechina/hello-agents": 91411,
     "datawhalechina/self-llm": 33048,
-    "datawhalechina/all-in-rag": 13885,
-    "trekhleb/learn-python": 18822,
+    "datawhalechina/all-in-rag": 13886,
+    "trekhleb/learn-python": 18823,
     "javascript-tutorial/en.javascript.info": 25562,
-    "stablyai/orca": 223189,
+    "stablyai/orca": 223680,
     "farion1231/cc-switch": 164986,
     "2dust/v2rayN": 124049,
-    "CherryHQ/cherry-studio": 54955,
-    "assafelovic/gpt-researcher": 31393,
+    "CherryHQ/cherry-studio": 54962,
+    "assafelovic/gpt-researcher": 31394,
     "DIYgod/RSSHub": 47867,
     "embeddings-benchmark/mteb": 3565,
-    "chartjs/Chart.js": 67927,
-    "mermaid-js/mermaid": 91699,
-    "langgenius/dify": 163955,
-    "Imbad0202/academic-research-skills": 62138,
-    "KnifeLemon/Filee": 40881,
-    "pcottle/learnGitBranching": 34371,
+    "chartjs/Chart.js": 67930,
+    "mermaid-js/mermaid": 91704,
+    "langgenius/dify": 163965,
+    "Imbad0202/academic-research-skills": 62153,
+    "KnifeLemon/Filee": 40916,
+    "pcottle/learnGitBranching": 34372,
     "antvis/G6": 12450,
-    "harry0703/MoneyPrinterTurbo": 151335,
+    "harry0703/MoneyPrinterTurbo": 151354,
     "quasarframework/quasar": 27200,
-    "HKUDS/RAG-Anything": 25891,
-    "open-jarvis/OpenJarvis": 24838
+    "HKUDS/RAG-Anything": 25893,
+    "open-jarvis/OpenJarvis": 24852,
+    "cathrynlavery/diagram-design": 84743,
+    "career-ops-hq/career-ops": 91619
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -181,6 +183,7 @@
       "state": "open",
       "waiting": 3,
       "ci": "missing",
+      "conflict": true,
       "title": "feat(plugins): let authors select the files installed from a plugin source"
     },
     "https://github.com/stablyai/orca/pull/88852": {
@@ -196,7 +199,6 @@
     "https://github.com/CherryHQ/cherry-studio/pull/30728": {
       "state": "open",
       "ci": "ciPassed",
-      "discussion": true,
       "botApproved": true,
       "review": "APPROVED",
       "title": "fix(global-search): deliver agent session selections after tab mount"
@@ -240,9 +242,7 @@
       "title": "fix(sdk): raise RAGFlowError for list_models API failures"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30959": {
-      "state": "open",
-      "ci": "failed",
-      "review": "REVIEW_REQUIRED",
+      "state": "merged",
       "title": "fix(ollama): reconcile saved vision support without overriding user settings"
     },
     "https://github.com/CherryHQ/cherry-studio/pull/30957": {
@@ -287,23 +287,49 @@
     },
     "https://github.com/antvis/G6/pull/7763": {
       "state": "open",
+      "waiting": 1,
+      "review": "REVIEW_REQUIRED",
       "title": "docs(site): fix localized case study links on the G6 homepage"
     },
     "https://github.com/HKUDS/RAG-Anything/pull/649": {
       "state": "open",
+      "waiting": 2,
       "title": "Show how to set the answer language for text queries"
     },
     "https://github.com/open-jarvis/OpenJarvis/pull/1628": {
       "state": "open",
+      "waiting": 3,
+      "review": "REVIEW_REQUIRED",
       "title": "fix: distinguish installer and source builds in the memory error"
     },
     "https://github.com/quasarframework/quasar/pull/18678": {
       "state": "open",
+      "waiting": 2,
       "title": "fix(app-vite): keep overflowing env values as strings"
     },
     "https://github.com/harry0703/MoneyPrinterTurbo/pull/2081": {
       "state": "open",
+      "ci": "ciPassed",
       "title": "fix(llm): describe visible scenes in English stock video searches"
+    },
+    "https://github.com/cathrynlavery/diagram-design/pull/717": {
+      "state": "open",
+      "ci": "running",
+      "review": "REVIEW_REQUIRED",
+      "title": "docs(skill): explain which Python to use on Windows"
+    },
+    "https://github.com/KnifeLemon/Filee/pull/2661": {
+      "state": "open",
+      "ci": "running",
+      "startupFailure": true,
+      "review": "REVIEW_REQUIRED",
+      "title": "feat(models): read static COLLADA meshes from SketchUp exports"
+    },
+    "https://github.com/career-ops-hq/career-ops/pull/10561": {
+      "state": "open",
+      "ci": "passed",
+      "review": "REVIEW_REQUIRED",
+      "title": "fix(openai-tailor): include the renderer's phrase list in the system prompt"
     }
   },
   "personal": {

@@ -314,6 +314,22 @@
     "https://github.com/career-ops-hq/career-ops/pull/10561": {
       "state": "merged",
       "title": "fix(openai-tailor): include the renderer's phrase list in the system prompt"
+    },
+    "https://github.com/career-ops-hq/career-ops/pull/10700": {
+      "state": "open",
+      "ci": "passed",
+      "review": "APPROVED",
+      "title": "fix(company-funded): keep euro and pound rounds in the funding list"
+    },
+    "https://github.com/Imbad0202/academic-research-skills/pull/1407": {
+      "state": "merged",
+      "title": "docs: explain how the claim-audit gold set grew from 20 to 25 tuples"
+    },
+    "https://github.com/career-ops-hq/career-ops/pull/10755": {
+      "state": "open",
+      "ci": "running",
+      "review": "REVIEW_REQUIRED",
+      "title": "fix(scan): clean portal filter words consistently with Explore"
     }
   },
   "personal": {

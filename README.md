@@ -49,7 +49,7 @@
 
 ## <img src="./assets/trophy.svg" alt="" width="32" align="absmiddle"> Open Source Contributions
 
-**[29 merged PRs](https://github.com/search?type=pullrequests&q=author%3Ayanglqangela+is%3Apr+is%3Apublic+-user%3Ayanglqangela+is%3Amerged)** · **9 projects**
+**[30 merged PRs](https://github.com/search?type=pullrequests&q=author%3Ayanglqangela+is%3Apr+is%3Apublic+-user%3Ayanglqangela+is%3Amerged)** · **9 projects**
 
 <table>
 <thead><tr><th align="left" width="210">Project</th><th align="left" width="550">PRs</th><th width="130">Status</th></tr></thead>
@@ -76,7 +76,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/Imbad0202/academic-research-skills"><img src="./assets/oss/oss-auto-Imbad0202.academic-research-skills.svg" alt="" width="24" align="absmiddle">&nbsp;<strong>academic-research-skills</strong></a></td>
-<td><a href="https://github.com/Imbad0202/academic-research-skills/pull/1393">#1393</a></td>
+<td><a href="https://github.com/Imbad0202/academic-research-skills/pull/1407">#1407</a> <a href="https://github.com/Imbad0202/academic-research-skills/pull/1393">#1393</a></td>
 <td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
 </tr>
 <tr>
@@ -103,9 +103,9 @@
 </table>
 
 <details>
-<summary><strong>View all contributions</strong> · 61 PRs</summary>
+<summary><strong>View all contributions</strong> · 64 PRs</summary>
 
-**29 projects** &nbsp;·&nbsp; [61 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1) &nbsp;·&nbsp; [29 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=merged) &nbsp;·&nbsp; [32 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=open)
+**29 projects** &nbsp;·&nbsp; [64 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1) &nbsp;·&nbsp; [30 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=merged) &nbsp;·&nbsp; [34 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=open)
 
 <table>
 <thead><tr><th align="left" width="210">Project</th><th align="right" width="124">Stars</th><th align="left" width="600">Pull requests &amp; status</th></tr></thead>
@@ -134,8 +134,10 @@
 <tr>
 <td><a href="https://github.com/career-ops-hq/career-ops"><img src="./assets/oss/oss-auto-career-ops-hq.career-ops.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>career-ops</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,868</strong></td>
-<td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-career-ops-hq.career-ops.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
-<a href="https://github.com/career-ops-hq/career-ops/pull/10561">#10561</a> fix(openai-tailor): include the renderer's phrase list in the system prompt
+<td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-auto-career-ops-hq.career-ops.svg" alt="" width="55" align="absmiddle"> &nbsp; 1 Merged</summary>
+<a href="https://github.com/career-ops-hq/career-ops/pull/10561">#10561</a> fix(openai-tailor): include the renderer's phrase list in the system prompt<br><sub>Merged</sub><br>
+<a href="https://github.com/career-ops-hq/career-ops/pull/10700">#10700</a> fix(company-funded): keep euro and pound rounds in the funding list<br><sub>Open · Approved · Actions passed</sub><br>
+<a href="https://github.com/career-ops-hq/career-ops/pull/10755">#10755</a> fix(scan): clean portal filter words consistently with Explore<br><sub>Open · Review required · Checks pending</sub>
 </details></td>
 </tr>
 <tr>
@@ -150,8 +152,9 @@
 <tr>
 <td><a href="https://github.com/Imbad0202/academic-research-skills"><img src="./assets/oss/oss-auto-Imbad0202.academic-research-skills.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>academic-research-skills</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>62,263</strong></td>
-<td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-Imbad0202.academic-research-skills.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
-<a href="https://github.com/Imbad0202/academic-research-skills/pull/1393">#1393</a> docs: defer pipeline and plan round limits to their Socratic mentors (#1364 items 22 and 23)
+<td><details open><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-auto-Imbad0202.academic-research-skills.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
+<a href="https://github.com/Imbad0202/academic-research-skills/pull/1393">#1393</a> docs: defer pipeline and plan round limits to their Socratic mentors (#1364 items 22 and 23)<br>
+<a href="https://github.com/Imbad0202/academic-research-skills/pull/1407">#1407</a> docs: explain how the claim-audit gold set grew from 20 to 25 tuples
 </details></td>
 </tr>
 <tr>

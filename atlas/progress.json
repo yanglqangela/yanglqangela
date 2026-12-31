@@ -1,40 +1,40 @@
 {
-  "asOf": "2026-12-30",
-  "starsAsOf": "2026-12-30",
+  "asOf": "2026-12-31",
+  "starsAsOf": "2026-12-31",
   "stars": {
-    "infiniflow/ragflow": 97000,
-    "bytedance/deer-flow": 87638,
-    "react/react-native": 127256,
-    "ant-design/ant-design": 100838,
-    "apache/echarts": 68156,
+    "infiniflow/ragflow": 97397,
+    "bytedance/deer-flow": 87965,
+    "react/react-native": 127263,
+    "ant-design/ant-design": 100851,
+    "apache/echarts": 68175,
     "volcengine/OpenViking": 44298,
     "date-fns/date-fns": 36675,
     "tornadoweb/tornado": 22198,
-    "datawhalechina/hello-agents": 91454,
-    "datawhalechina/self-llm": 33051,
-    "datawhalechina/all-in-rag": 13889,
-    "trekhleb/learn-python": 18823,
-    "javascript-tutorial/en.javascript.info": 25562,
-    "stablyai/orca": 224855,
+    "datawhalechina/hello-agents": 91507,
+    "datawhalechina/self-llm": 33052,
+    "datawhalechina/all-in-rag": 13894,
+    "trekhleb/learn-python": 18829,
+    "javascript-tutorial/en.javascript.info": 25564,
+    "stablyai/orca": 227221,
     "farion1231/cc-switch": 165209,
     "2dust/v2rayN": 124124,
-    "CherryHQ/cherry-studio": 54973,
-    "assafelovic/gpt-researcher": 31402,
+    "CherryHQ/cherry-studio": 54999,
+    "assafelovic/gpt-researcher": 31422,
     "DIYgod/RSSHub": 47882,
-    "embeddings-benchmark/mteb": 3565,
-    "chartjs/Chart.js": 67927,
-    "mermaid-js/mermaid": 91708,
-    "langgenius/dify": 163979,
-    "Imbad0202/academic-research-skills": 62200,
-    "KnifeLemon/Filee": 41021,
-    "pcottle/learnGitBranching": 34374,
+    "embeddings-benchmark/mteb": 3569,
+    "chartjs/Chart.js": 67931,
+    "mermaid-js/mermaid": 91724,
+    "langgenius/dify": 164024,
+    "Imbad0202/academic-research-skills": 62263,
+    "KnifeLemon/Filee": 41346,
+    "pcottle/learnGitBranching": 34379,
     "antvis/G6": 12450,
-    "harry0703/MoneyPrinterTurbo": 151420,
-    "quasarframework/quasar": 27199,
-    "HKUDS/RAG-Anything": 25893,
-    "open-jarvis/OpenJarvis": 24904,
-    "cathrynlavery/diagram-design": 84809,
-    "career-ops-hq/career-ops": 91680
+    "harry0703/MoneyPrinterTurbo": 151570,
+    "quasarframework/quasar": 27198,
+    "HKUDS/RAG-Anything": 25895,
+    "open-jarvis/OpenJarvis": 25059,
+    "cathrynlavery/diagram-design": 84935,
+    "career-ops-hq/career-ops": 91868
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -77,12 +77,6 @@
       "waiting": 1,
       "review": "REVIEW_REQUIRED",
       "milestone": "6.2.0"
-    },
-    "https://github.com/volcengine/OpenViking/pull/9928": {
-      "state": "open",
-      "waiting": 4,
-      "cla": true,
-      "review": "REVIEW_REQUIRED"
     },
     "https://github.com/date-fns/date-fns/pull/4712": {
       "state": "open",
@@ -172,13 +166,6 @@
       "state": "merged",
       "title": "fix(voice): keep the local recognizer warm between dictations"
     },
-    "https://github.com/embeddings-benchmark/mteb/pull/6624": {
-      "state": "open",
-      "waiting": 5,
-      "ci": "missing",
-      "discussion": true,
-      "title": "Downsample retrieval queries and optionally limit the corpus"
-    },
     "https://github.com/stablyai/orca/pull/88867": {
       "state": "open",
       "waiting": 3,
@@ -257,7 +244,7 @@
       "state": "open",
       "waiting": 2,
       "ci": "failed",
-      "review": "REVIEW_REQUIRED",
+      "review": "CHANGES_REQUESTED",
       "title": "docs: show how to add a shadow to a line without shadowing its points"
     },
     "https://github.com/mermaid-js/mermaid/pull/9611": {
@@ -292,8 +279,7 @@
       "title": "docs(site): fix localized case study links on the G6 homepage"
     },
     "https://github.com/HKUDS/RAG-Anything/pull/649": {
-      "state": "open",
-      "ci": "passed",
+      "state": "merged",
       "title": "Show how to set the answer language for text queries"
     },
     "https://github.com/open-jarvis/OpenJarvis/pull/1628": {
@@ -326,9 +312,7 @@
       "title": "feat(models): read static COLLADA meshes from SketchUp exports"
     },
     "https://github.com/career-ops-hq/career-ops/pull/10561": {
-      "state": "open",
-      "ci": "passed",
-      "review": "APPROVED",
+      "state": "merged",
       "title": "fix(openai-tailor): include the renderer's phrase list in the system prompt"
     }
   },

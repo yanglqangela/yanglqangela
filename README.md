@@ -49,7 +49,7 @@
 
 ## <img src="./assets/trophy.svg" alt="" width="32" align="absmiddle"> Open Source Contributions
 
-**[27 merged PRs](https://github.com/search?type=pullrequests&q=author%3Ayanglqangela+is%3Apr+is%3Apublic+-user%3Ayanglqangela+is%3Amerged)** · **7 projects**
+**[29 merged PRs](https://github.com/search?type=pullrequests&q=author%3Ayanglqangela+is%3Apr+is%3Apublic+-user%3Ayanglqangela+is%3Amerged)** · **9 projects**
 
 <table>
 <thead><tr><th align="left" width="210">Project</th><th align="left" width="550">PRs</th><th width="130">Status</th></tr></thead>
@@ -62,6 +62,11 @@
 <tr>
 <td><a href="https://github.com/infiniflow/ragflow"><img src="./assets/oss/oss-ragflow.svg" alt="" width="24" align="absmiddle">&nbsp;<strong>RAGFlow</strong></a></td>
 <td><a href="https://github.com/infiniflow/ragflow/pull/24390">#24390</a> <a href="https://github.com/infiniflow/ragflow/pull/23928">#23928</a></td>
+<td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/career-ops-hq/career-ops"><img src="./assets/oss/oss-auto-career-ops-hq.career-ops.svg" alt="" width="24" align="absmiddle">&nbsp;<strong>career-ops</strong></a></td>
+<td><a href="https://github.com/career-ops-hq/career-ops/pull/10561">#10561</a></td>
 <td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
 </tr>
 <tr>
@@ -89,20 +94,25 @@
 <td><a href="https://github.com/pcottle/learnGitBranching/pull/1567">#1567</a></td>
 <td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
 </tr>
+<tr>
+<td><a href="https://github.com/HKUDS/RAG-Anything"><img src="./assets/oss/oss-auto-HKUDS.RAG-Anything.svg" alt="" width="24" align="absmiddle">&nbsp;<strong>RAG-Anything</strong></a></td>
+<td><a href="https://github.com/HKUDS/RAG-Anything/pull/649">#649</a></td>
+<td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
+</tr>
 </tbody>
 </table>
 
 <details>
-<summary><strong>View all contributions</strong> · 63 PRs</summary>
+<summary><strong>View all contributions</strong> · 61 PRs</summary>
 
-**30 projects** &nbsp;·&nbsp; [63 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1) &nbsp;·&nbsp; [27 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=merged) &nbsp;·&nbsp; [36 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=open)
+**29 projects** &nbsp;·&nbsp; [61 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1) &nbsp;·&nbsp; [29 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=merged) &nbsp;·&nbsp; [32 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=open)
 
 <table>
 <thead><tr><th align="left" width="210">Project</th><th align="right" width="124">Stars</th><th align="left" width="600">Pull requests &amp; status</th></tr></thead>
 <tbody>
 <tr>
 <td><a href="https://github.com/stablyai/orca"><img src="./assets/oss/oss-orca.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Orca</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>224,855</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>227,221</strong></td>
 <td><details open><summary><strong>5 PRs</strong> <img src="./assets/oss/gems-oss-orca.svg" alt="" width="85" align="absmiddle"> &nbsp; 2 Merged</summary>
 <a href="https://github.com/stablyai/orca/pull/86359">#86359</a> fix(opencode): apply the chosen model to the build agent when the primary agent is unknown<br><sub>Merged</sub><br>
 <a href="https://github.com/stablyai/orca/pull/86418">#86418</a> fix(dsh): suggest another model when the agent rejects a saved choice<br><sub>Merged</sub><br>
@@ -113,7 +123,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/infiniflow/ragflow"><img src="./assets/oss/oss-ragflow.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>RAGFlow</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>97,000</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>97,397</strong></td>
 <td><details open><summary><strong>4 PRs</strong> <img src="./assets/oss/gems-oss-ragflow.svg" alt="" width="70" align="absmiddle"> &nbsp; 2 Merged</summary>
 <a href="https://github.com/infiniflow/ragflow/pull/23928">#23928</a> Discover models from the Python SDK<br><sub>Merged</sub><br>
 <a href="https://github.com/infiniflow/ragflow/pull/24390">#24390</a> fix(sdk): raise RAGFlowError for list_models API failures<br><sub>Merged</sub><br>
@@ -122,8 +132,15 @@
 </details></td>
 </tr>
 <tr>
+<td><a href="https://github.com/career-ops-hq/career-ops"><img src="./assets/oss/oss-auto-career-ops-hq.career-ops.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>career-ops</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,868</strong></td>
+<td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-career-ops-hq.career-ops.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
+<a href="https://github.com/career-ops-hq/career-ops/pull/10561">#10561</a> fix(openai-tailor): include the renderer's phrase list in the system prompt
+</details></td>
+</tr>
+<tr>
 <td><a href="https://github.com/bytedance/deer-flow"><img src="./assets/oss/oss-deer-flow.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>DeerFlow</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>87,638</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>87,965</strong></td>
 <td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-deer-flow.svg" alt="" width="55" align="absmiddle"> &nbsp; 2 Merged</summary>
 <a href="https://github.com/bytedance/deer-flow/pull/9936">#9936</a> Suggest alternatives when InfoQuest denies access<br><sub>Merged</sub><br>
 <a href="https://github.com/bytedance/deer-flow/pull/9909">#9909</a> Explain how the model reads attachments and views images<br><sub>Merged</sub><br>
@@ -132,14 +149,14 @@
 </tr>
 <tr>
 <td><a href="https://github.com/Imbad0202/academic-research-skills"><img src="./assets/oss/oss-auto-Imbad0202.academic-research-skills.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>academic-research-skills</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>62,200</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>62,263</strong></td>
 <td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-Imbad0202.academic-research-skills.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
 <a href="https://github.com/Imbad0202/academic-research-skills/pull/1393">#1393</a> docs: defer pipeline and plan round limits to their Socratic mentors (#1364 items 22 and 23)
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/CherryHQ/cherry-studio"><img src="./assets/oss/oss-cherry-studio.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Cherry Studio</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>54,973</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>54,999</strong></td>
 <td><details open><summary><strong>20 PRs</strong> <img src="./assets/oss/gems-oss-cherry-studio.svg" alt="" width="310" align="absmiddle"> &nbsp; 18 Merged</summary>
 <a href="https://github.com/CherryHQ/cherry-studio/pull/30645">#30645</a> Classify 403 quota errors from native agents as provider failures<br><sub>Merged</sub><br>
 <a href="https://github.com/CherryHQ/cherry-studio/pull/30471">#30471</a> Pass AiHubMix reasoning options to the chat endpoint<br><sub>Merged</sub><br>
@@ -165,7 +182,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/KnifeLemon/Filee"><img src="./assets/oss/oss-auto-KnifeLemon.Filee.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Filee</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>41,021</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>41,346</strong></td>
 <td><details open><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-auto-KnifeLemon.Filee.svg" alt="" width="40" align="absmiddle"> &nbsp; 1 Merged</summary>
 <a href="https://github.com/KnifeLemon/Filee/pull/2654">#2654</a> fix(markdown): style all five alerts in HTML exports<br><sub>Merged</sub><br>
 <a href="https://github.com/KnifeLemon/Filee/pull/2661">#2661</a> feat(models): read static COLLADA meshes from SketchUp exports<br><sub>Open · Review required · CI passed · Workflow failed to start</sub>
@@ -173,56 +190,56 @@
 </tr>
 <tr>
 <td><a href="https://github.com/pcottle/learnGitBranching"><img src="./assets/oss/oss-auto-pcottle.learnGitBranching.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>learnGitBranching</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>34,374</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>34,379</strong></td>
 <td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-pcottle.learnGitBranching.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
 <a href="https://github.com/pcottle/learnGitBranching/pull/1567">#1567</a> Show the next step when running hint in the level builder
 </details></td>
 </tr>
 <tr>
+<td><a href="https://github.com/HKUDS/RAG-Anything"><img src="./assets/oss/oss-auto-HKUDS.RAG-Anything.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>RAG-Anything</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>25,895</strong></td>
+<td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-HKUDS.RAG-Anything.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
+<a href="https://github.com/HKUDS/RAG-Anything/pull/649">#649</a> Show how to set the answer language for text queries
+</details></td>
+</tr>
+<tr>
 <td><a href="https://github.com/langgenius/dify"><img src="./assets/oss/oss-auto-langgenius.dify.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>dify</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>163,979</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>164,024</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-langgenius.dify.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · Required check missing</summary>
 <a href="https://github.com/langgenius/dify/pull/49894">#49894</a> refactor(dify-agent): share plugin tool error handling across HTTP and stream responses
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/harry0703/MoneyPrinterTurbo"><img src="./assets/oss/oss-auto-harry0703.MoneyPrinterTurbo.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>MoneyPrinterTurbo</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>151,420</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>151,570</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-harry0703.MoneyPrinterTurbo.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI passed</summary>
 <a href="https://github.com/harry0703/MoneyPrinterTurbo/pull/2081">#2081</a> fix(llm): describe visible scenes in English stock video searches
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/react/react-native"><img src="./assets/oss/oss-react-native.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>React Native</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>127,256</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>127,263</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-react-native.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · Check failed</summary>
 <a href="https://github.com/react/react-native/pull/61361">#61361</a> Show pending alerts when an Android app returns to the foreground
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/ant-design/ant-design"><img src="./assets/oss/oss-ant-design.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Ant Design</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>100,838</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>100,851</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-ant-design.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · Checks pending</summary>
 <a href="https://github.com/ant-design/ant-design/pull/60426">#60426</a> Keep the parent filter highlighted while navigating a table submenu
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/mermaid-js/mermaid"><img src="./assets/oss/oss-auto-mermaid-js.mermaid.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>mermaid</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,708</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,724</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-mermaid-js.mermaid.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · Bot review passed · CI passed</summary>
 <a href="https://github.com/mermaid-js/mermaid/pull/9611">#9611</a> fix(xychart): warn when repeated x-axis labels share a position
 </details></td>
 </tr>
 <tr>
-<td><a href="https://github.com/career-ops-hq/career-ops"><img src="./assets/oss/oss-auto-career-ops-hq.career-ops.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>career-ops</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,680</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-career-ops-hq.career-ops.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · Approved · Actions passed</summary>
-<a href="https://github.com/career-ops-hq/career-ops/pull/10561">#10561</a> fix(openai-tailor): include the renderer's phrase list in the system prompt
-</details></td>
-</tr>
-<tr>
 <td><a href="https://github.com/datawhalechina/hello-agents"><img src="./assets/oss/oss-hello-agents.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Hello Agents</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,454</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,507</strong></td>
 <td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-hello-agents.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong></summary>
 <a href="https://github.com/datawhalechina/hello-agents/pull/1123">#1123</a> Handle missing tool arguments<br>
 <a href="https://github.com/datawhalechina/hello-agents/pull/1124">#1124</a> Avoid duplicate NPC messages
@@ -230,30 +247,23 @@
 </tr>
 <tr>
 <td><a href="https://github.com/cathrynlavery/diagram-design"><img src="./assets/oss/oss-auto-cathrynlavery.diagram-design.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>diagram-design</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>84,809</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>84,935</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-cathrynlavery.diagram-design.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI passed</summary>
 <a href="https://github.com/cathrynlavery/diagram-design/pull/717">#717</a> docs(skill): explain which Python to use on Windows
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/apache/echarts"><img src="./assets/oss/oss-echarts.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Apache ECharts</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>68,156</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>68,175</strong></td>
 <td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-echarts.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · Milestone 6.2.0</summary>
 <a href="https://github.com/apache/echarts/pull/22084">#22084</a> Prevent bar overlap across an axis break
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/chartjs/Chart.js"><img src="./assets/oss/oss-auto-chartjs.Chart.js.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Chart.js</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>67,927</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-chartjs.Chart.js.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · Check failed</summary>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>67,931</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-chartjs.Chart.js.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · Changes requested · CI approval needed · Check failed</summary>
 <a href="https://github.com/chartjs/Chart.js/pull/12845">#12845</a> docs: show how to add a shadow to a line without shadowing its points
-</details></td>
-</tr>
-<tr>
-<td><a href="https://github.com/volcengine/OpenViking"><img src="./assets/oss/oss-OpenViking.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>OpenViking</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>44,298</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-OpenViking.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · CLA signed</summary>
-<a href="https://github.com/volcengine/OpenViking/pull/9928">#9928</a> Support CLI path shorthand
 </details></td>
 </tr>
 <tr>
@@ -265,7 +275,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/datawhalechina/self-llm"><img src="./assets/oss/oss-self-llm.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Self-LLM</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>33,051</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>33,052</strong></td>
 <td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-self-llm.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong></summary>
 <a href="https://github.com/datawhalechina/self-llm/pull/548">#548</a> Update Qwen3 deployment<br>
 <a href="https://github.com/datawhalechina/self-llm/pull/549">#549</a> Correct BGE-M3 training input
@@ -273,7 +283,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/assafelovic/gpt-researcher"><img src="./assets/oss/oss-gpt-researcher.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>GPT Researcher</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>31,402</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>31,422</strong></td>
 <td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-gpt-researcher.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
 <a href="https://github.com/assafelovic/gpt-researcher/pull/2670">#2670</a> Retry a timed-out SearXNG search once<br>
 <a href="https://github.com/assafelovic/gpt-researcher/pull/2647">#2647</a> Run provider diagnostics directly from a checkout
@@ -281,28 +291,21 @@
 </tr>
 <tr>
 <td><a href="https://github.com/quasarframework/quasar"><img src="./assets/oss/oss-auto-quasarframework.quasar.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>quasar</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>27,199</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>27,198</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-quasarframework.quasar.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
 <a href="https://github.com/quasarframework/quasar/pull/18678">#18678</a> fix(app-vite): keep overflowing env values as strings
 </details></td>
 </tr>
 <tr>
-<td><a href="https://github.com/HKUDS/RAG-Anything"><img src="./assets/oss/oss-auto-HKUDS.RAG-Anything.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>RAG-Anything</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>25,893</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-HKUDS.RAG-Anything.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · Actions passed</summary>
-<a href="https://github.com/HKUDS/RAG-Anything/pull/649">#649</a> Show how to set the answer language for text queries
-</details></td>
-</tr>
-<tr>
 <td><a href="https://github.com/javascript-tutorial/en.javascript.info"><img src="./assets/oss/oss-en.javascript.info.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>JavaScript.info</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>25,562</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>25,564</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-en.javascript.info.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CLA signed</summary>
 <a href="https://github.com/javascript-tutorial/en.javascript.info/pull/4014">#4014</a> Fix the IndexedDB example
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/open-jarvis/OpenJarvis"><img src="./assets/oss/oss-auto-open-jarvis.OpenJarvis.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>OpenJarvis</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>24,904</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>25,059</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-open-jarvis.OpenJarvis.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
 <a href="https://github.com/open-jarvis/OpenJarvis/pull/1628">#1628</a> fix: distinguish installer and source builds in the memory error
 </details></td>
@@ -316,14 +319,14 @@
 </tr>
 <tr>
 <td><a href="https://github.com/trekhleb/learn-python"><img src="./assets/oss/oss-learn-python.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Learn Python</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>18,823</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>18,829</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-learn-python.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · Required check missing</summary>
 <a href="https://github.com/trekhleb/learn-python/pull/117">#117</a> Add numeric edge cases
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/datawhalechina/all-in-rag"><img src="./assets/oss/oss-all-in-rag.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>All-in-RAG</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>13,889</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>13,894</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-all-in-rag.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong></summary>
 <a href="https://github.com/datawhalechina/all-in-rag/pull/173">#173</a> Preview images in retrieval examples
 </details></td>
@@ -337,16 +340,15 @@
 </tr>
 <tr>
 <td><a href="https://github.com/embeddings-benchmark/mteb"><img src="./assets/oss/oss-auto-embeddings-benchmark.mteb.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>mteb</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>3,565</strong></td>
-<td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-auto-embeddings-benchmark.mteb.svg" alt="" width="40" align="absmiddle"> &nbsp; Mixed status</summary>
-<a href="https://github.com/embeddings-benchmark/mteb/pull/6622">#6622</a> docs: show repeated inputs per evaluation split in the task overview<br><sub>Open · 5 workflows need approval · Required check missing · Workflow failed to start</sub><br>
-<a href="https://github.com/embeddings-benchmark/mteb/pull/6624">#6624</a> Downsample retrieval queries and optionally limit the corpus<br><sub>Open · Open discussion · 5 workflows need approval · Required check missing</sub>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>3,569</strong></td>
+<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-embeddings-benchmark.mteb.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · Required check missing · Workflow failed to start</summary>
+<a href="https://github.com/embeddings-benchmark/mteb/pull/6622">#6622</a> docs: show repeated inputs per evaluation split in the task overview
 </details></td>
 </tr>
 </tbody>
 </table>
 
-<sub>PR status as of 2026-12-30 · Stars on 2026-12-30 · [Explore contributions in 3D](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow)</sub>
+<sub>PR status as of 2026-12-31 · Stars on 2026-12-31 · [Explore contributions in 3D](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow)</sub>
 
 </details>
 

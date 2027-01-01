@@ -3,38 +3,40 @@
   "starsAsOf": "2027-01-01",
   "stars": {
     "infiniflow/ragflow": 97499,
-    "bytedance/deer-flow": 88465,
+    "bytedance/deer-flow": 88480,
     "react/react-native": 127275,
     "ant-design/ant-design": 100862,
     "apache/echarts": 68182,
-    "volcengine/OpenViking": 44347,
+    "volcengine/OpenViking": 44349,
     "date-fns/date-fns": 36676,
     "tornadoweb/tornado": 22199,
-    "datawhalechina/hello-agents": 91546,
+    "datawhalechina/hello-agents": 91548,
     "datawhalechina/self-llm": 33057,
     "datawhalechina/all-in-rag": 13900,
-    "trekhleb/learn-python": 18831,
+    "trekhleb/learn-python": 18832,
     "javascript-tutorial/en.javascript.info": 25567,
-    "stablyai/orca": 228905,
-    "farion1231/cc-switch": 165601,
-    "2dust/v2rayN": 124274,
-    "CherryHQ/cherry-studio": 55040,
+    "stablyai/orca": 228964,
+    "farion1231/cc-switch": 165608,
+    "2dust/v2rayN": 124279,
+    "CherryHQ/cherry-studio": 55041,
     "assafelovic/gpt-researcher": 31433,
     "DIYgod/RSSHub": 47902,
     "embeddings-benchmark/mteb": 3571,
     "chartjs/Chart.js": 67934,
     "mermaid-js/mermaid": 91734,
     "langgenius/dify": 164064,
-    "Imbad0202/academic-research-skills": 62320,
-    "KnifeLemon/Filee": 41594,
-    "pcottle/learnGitBranching": 34378,
+    "Imbad0202/academic-research-skills": 62323,
+    "KnifeLemon/Filee": 41596,
+    "pcottle/learnGitBranching": 34380,
     "antvis/G6": 12450,
-    "harry0703/MoneyPrinterTurbo": 151671,
+    "harry0703/MoneyPrinterTurbo": 151678,
     "quasarframework/quasar": 27199,
-    "HKUDS/RAG-Anything": 25901,
-    "open-jarvis/OpenJarvis": 25233,
-    "cathrynlavery/diagram-design": 85045,
-    "career-ops-hq/career-ops": 92089
+    "HKUDS/RAG-Anything": 25902,
+    "open-jarvis/OpenJarvis": 25238,
+    "cathrynlavery/diagram-design": 85047,
+    "career-ops-hq/career-ops": 92095,
+    "anomalyco/opencode": 238452,
+    "openclaw/openclaw": 397236
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -170,7 +172,6 @@
       "state": "open",
       "waiting": 3,
       "ci": "missing",
-      "conflict": true,
       "title": "feat(plugins): let authors select the files installed from a plugin source"
     },
     "https://github.com/stablyai/orca/pull/88852": {
@@ -329,7 +330,8 @@
     },
     "https://github.com/Imbad0202/academic-research-skills/pull/1416": {
       "state": "open",
-      "ci": "running",
+      "ci": "ciPassed",
+      "discussion": true,
       "title": "fix(adapters): ignore fenced examples when reading Obsidian metadata"
     },
     "https://github.com/harry0703/MoneyPrinterTurbo/pull/2123": {
@@ -341,6 +343,32 @@
       "state": "open",
       "ci": "ciPassed",
       "title": "fix(subtitle): keep Arabic doctor titles with the following name"
+    },
+    "https://github.com/anomalyco/opencode/pull/77957": {
+      "state": "open",
+      "waiting": 4,
+      "ci": "missing",
+      "title": "fix(cli): exit cleanly when the TUI loses the server during startup"
+    },
+    "https://github.com/anomalyco/opencode/pull/77955": {
+      "state": "open",
+      "waiting": 4,
+      "ci": "missing",
+      "title": "fix(core): keep thinking toggles out of effort updates"
+    },
+    "https://github.com/openclaw/openclaw/pull/238395": {
+      "state": "open",
+      "waiting": 3,
+      "ci": "failed",
+      "discussion": true,
+      "title": "docs: explain how to keep an agent's files on an OpenShell device"
+    },
+    "https://github.com/openclaw/openclaw/pull/238393": {
+      "state": "open",
+      "waiting": 3,
+      "ci": "failed",
+      "botApproved": true,
+      "title": "docs: clarify where to configure the model for a session on a paired device"
     }
   },
   "personal": {

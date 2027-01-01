@@ -113,27 +113,27 @@
 </table>
 
 <details>
-<summary><strong>View all contributions</strong> · 67 PRs</summary>
+<summary><strong>View all contributions</strong> · 71 PRs</summary>
 
-**29 projects** &nbsp;·&nbsp; [67 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1) &nbsp;·&nbsp; [32 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=merged) &nbsp;·&nbsp; [35 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=open)
+**31 projects** &nbsp;·&nbsp; [71 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1) &nbsp;·&nbsp; [32 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=merged) &nbsp;·&nbsp; [39 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=open)
 
 <table>
 <thead><tr><th align="left" width="210">Project</th><th align="right" width="124">Stars</th><th align="left" width="600">Pull requests &amp; status</th></tr></thead>
 <tbody>
 <tr>
 <td><a href="https://github.com/stablyai/orca"><img src="./assets/oss/oss-orca.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Orca</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>228,905</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>228,964</strong></td>
 <td><details open><summary><strong>5 PRs</strong> <img src="./assets/oss/gems-oss-orca.svg" alt="" width="85" align="absmiddle"> &nbsp; 2 Merged</summary>
 <a href="https://github.com/stablyai/orca/pull/86359">#86359</a> fix(opencode): apply the chosen model to the build agent when the primary agent is unknown<br><sub>Merged</sub><br>
 <a href="https://github.com/stablyai/orca/pull/86418">#86418</a> fix(dsh): suggest another model when the agent rejects a saved choice<br><sub>Merged</sub><br>
 <a href="https://github.com/stablyai/orca/pull/86191">#86191</a> Keep project removal separate from workspace deletion<br><sub>Open · 2 workflows need approval · Required check missing</sub><br>
-<a href="https://github.com/stablyai/orca/pull/88867">#88867</a> feat(plugins): let authors select the files installed from a plugin source<br><sub>Open · Merge conflict · 3 workflows need approval · Required check missing</sub><br>
+<a href="https://github.com/stablyai/orca/pull/88867">#88867</a> feat(plugins): let authors select the files installed from a plugin source<br><sub>Open · 3 workflows need approval · Required check missing</sub><br>
 <a href="https://github.com/stablyai/orca/pull/88852">#88852</a> feat(plugins): report the focused workspace's host in reads and change events<br><sub>Open · 3 workflows need approval · Required check missing</sub>
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/harry0703/MoneyPrinterTurbo"><img src="./assets/oss/oss-auto-harry0703.MoneyPrinterTurbo.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>MoneyPrinterTurbo</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>151,671</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>151,678</strong></td>
 <td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-auto-harry0703.MoneyPrinterTurbo.svg" alt="" width="55" align="absmiddle"> &nbsp; 1 Merged</summary>
 <a href="https://github.com/harry0703/MoneyPrinterTurbo/pull/2081">#2081</a> fix(llm): describe visible scenes in English stock video searches<br><sub>Merged</sub><br>
 <a href="https://github.com/harry0703/MoneyPrinterTurbo/pull/2123">#2123</a> fix(subtitle): keep Whisper text when a whole segment rounds to zero duration<br><sub>Open · CI passed</sub><br>
@@ -152,7 +152,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/career-ops-hq/career-ops"><img src="./assets/oss/oss-auto-career-ops-hq.career-ops.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>career-ops</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>92,089</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>92,095</strong></td>
 <td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-auto-career-ops-hq.career-ops.svg" alt="" width="55" align="absmiddle"> &nbsp; 1 Merged</summary>
 <a href="https://github.com/career-ops-hq/career-ops/pull/10561">#10561</a> fix(openai-tailor): include the renderer's phrase list in the system prompt<br><sub>Merged</sub><br>
 <a href="https://github.com/career-ops-hq/career-ops/pull/10700">#10700</a> fix(company-funded): keep euro and pound rounds in the funding list<br><sub>Open · Approved · Actions passed</sub><br>
@@ -161,7 +161,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/bytedance/deer-flow"><img src="./assets/oss/oss-deer-flow.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>DeerFlow</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>88,465</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>88,480</strong></td>
 <td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-deer-flow.svg" alt="" width="55" align="absmiddle"> &nbsp; 2 Merged</summary>
 <a href="https://github.com/bytedance/deer-flow/pull/9936">#9936</a> Suggest alternatives when InfoQuest denies access<br><sub>Merged</sub><br>
 <a href="https://github.com/bytedance/deer-flow/pull/9909">#9909</a> Explain how the model reads attachments and views images<br><sub>Merged</sub><br>
@@ -170,23 +170,23 @@
 </tr>
 <tr>
 <td><a href="https://github.com/cathrynlavery/diagram-design"><img src="./assets/oss/oss-auto-cathrynlavery.diagram-design.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>diagram-design</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>85,045</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>85,047</strong></td>
 <td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-cathrynlavery.diagram-design.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
 <a href="https://github.com/cathrynlavery/diagram-design/pull/717">#717</a> docs(skill): explain which Python to use on Windows
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/Imbad0202/academic-research-skills"><img src="./assets/oss/oss-auto-Imbad0202.academic-research-skills.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>academic-research-skills</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>62,320</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>62,323</strong></td>
 <td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-auto-Imbad0202.academic-research-skills.svg" alt="" width="55" align="absmiddle"> &nbsp; 2 Merged</summary>
 <a href="https://github.com/Imbad0202/academic-research-skills/pull/1393">#1393</a> docs: defer pipeline and plan round limits to their Socratic mentors (#1364 items 22 and 23)<br><sub>Merged</sub><br>
 <a href="https://github.com/Imbad0202/academic-research-skills/pull/1407">#1407</a> docs: explain how the claim-audit gold set grew from 20 to 25 tuples<br><sub>Merged</sub><br>
-<a href="https://github.com/Imbad0202/academic-research-skills/pull/1416">#1416</a> fix(adapters): ignore fenced examples when reading Obsidian metadata<br><sub>Open · Checks pending</sub>
+<a href="https://github.com/Imbad0202/academic-research-skills/pull/1416">#1416</a> fix(adapters): ignore fenced examples when reading Obsidian metadata<br><sub>Open · Open discussion · CI passed</sub>
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/CherryHQ/cherry-studio"><img src="./assets/oss/oss-cherry-studio.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Cherry Studio</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>55,040</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>55,041</strong></td>
 <td><details open><summary><strong>20 PRs</strong> <img src="./assets/oss/gems-oss-cherry-studio.svg" alt="" width="310" align="absmiddle"> &nbsp; 18 Merged</summary>
 <a href="https://github.com/CherryHQ/cherry-studio/pull/30645">#30645</a> Classify 403 quota errors from native agents as provider failures<br><sub>Merged</sub><br>
 <a href="https://github.com/CherryHQ/cherry-studio/pull/30471">#30471</a> Pass AiHubMix reasoning options to the chat endpoint<br><sub>Merged</sub><br>
@@ -212,7 +212,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/KnifeLemon/Filee"><img src="./assets/oss/oss-auto-KnifeLemon.Filee.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Filee</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>41,594</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>41,596</strong></td>
 <td><details open><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-auto-KnifeLemon.Filee.svg" alt="" width="40" align="absmiddle"> &nbsp; 1 Merged</summary>
 <a href="https://github.com/KnifeLemon/Filee/pull/2654">#2654</a> fix(markdown): style all five alerts in HTML exports<br><sub>Merged</sub><br>
 <a href="https://github.com/KnifeLemon/Filee/pull/2661">#2661</a> feat(models): read static COLLADA meshes from SketchUp exports<br><sub>Open · Review required · CI passed · Workflow failed to start</sub>
@@ -220,16 +220,32 @@
 </tr>
 <tr>
 <td><a href="https://github.com/pcottle/learnGitBranching"><img src="./assets/oss/oss-auto-pcottle.learnGitBranching.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>learnGitBranching</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>34,378</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>34,380</strong></td>
 <td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-pcottle.learnGitBranching.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
 <a href="https://github.com/pcottle/learnGitBranching/pull/1567">#1567</a> Show the next step when running hint in the level builder
 </details></td>
 </tr>
 <tr>
 <td><a href="https://github.com/HKUDS/RAG-Anything"><img src="./assets/oss/oss-auto-HKUDS.RAG-Anything.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>RAG-Anything</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>25,901</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>25,902</strong></td>
 <td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-HKUDS.RAG-Anything.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
 <a href="https://github.com/HKUDS/RAG-Anything/pull/649">#649</a> Show how to set the answer language for text queries
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/openclaw/openclaw"><img src="./assets/oss/oss-auto-openclaw.openclaw.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>openclaw</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>397,236</strong></td>
+<td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-auto-openclaw.openclaw.svg" alt="" width="40" align="absmiddle"> &nbsp; Mixed status</summary>
+<a href="https://github.com/openclaw/openclaw/pull/238395">#238395</a> docs: explain how to keep an agent's files on an OpenShell device<br><sub>Open · Open discussion · 3 workflows need approval · Check failed</sub><br>
+<a href="https://github.com/openclaw/openclaw/pull/238393">#238393</a> docs: clarify where to configure the model for a session on a paired device<br><sub>Open · Bot review passed · 3 workflows need approval · Check failed</sub>
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/anomalyco/opencode"><img src="./assets/oss/oss-auto-anomalyco.opencode.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>opencode</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>238,452</strong></td>
+<td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-auto-anomalyco.opencode.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · Required check missing</summary>
+<a href="https://github.com/anomalyco/opencode/pull/77957">#77957</a> fix(cli): exit cleanly when the TUI loses the server during startup<br>
+<a href="https://github.com/anomalyco/opencode/pull/77955">#77955</a> fix(core): keep thinking toggles out of effort updates
 </details></td>
 </tr>
 <tr>
@@ -262,7 +278,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/datawhalechina/hello-agents"><img src="./assets/oss/oss-hello-agents.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Hello Agents</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,546</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>91,548</strong></td>
 <td><details><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-hello-agents.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong></summary>
 <a href="https://github.com/datawhalechina/hello-agents/pull/1123">#1123</a> Handle missing tool arguments<br>
 <a href="https://github.com/datawhalechina/hello-agents/pull/1124">#1124</a> Avoid duplicate NPC messages
@@ -321,7 +337,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/open-jarvis/OpenJarvis"><img src="./assets/oss/oss-auto-open-jarvis.OpenJarvis.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>OpenJarvis</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>25,233</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>25,238</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-open-jarvis.OpenJarvis.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
 <a href="https://github.com/open-jarvis/OpenJarvis/pull/1628">#1628</a> fix: distinguish installer and source builds in the memory error
 </details></td>
@@ -335,7 +351,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/trekhleb/learn-python"><img src="./assets/oss/oss-learn-python.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>Learn Python</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>18,831</strong></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>18,832</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-learn-python.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · Required check missing</summary>
 <a href="https://github.com/trekhleb/learn-python/pull/117">#117</a> Add numeric edge cases
 </details></td>

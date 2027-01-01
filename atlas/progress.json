@@ -2,41 +2,47 @@
   "asOf": "2027-01-01",
   "starsAsOf": "2027-01-01",
   "stars": {
-    "infiniflow/ragflow": 97499,
-    "bytedance/deer-flow": 88480,
-    "react/react-native": 127275,
-    "ant-design/ant-design": 100862,
-    "apache/echarts": 68182,
+    "infiniflow/ragflow": 97508,
+    "bytedance/deer-flow": 88517,
+    "react/react-native": 127277,
+    "ant-design/ant-design": 100864,
+    "apache/echarts": 68183,
     "volcengine/OpenViking": 44349,
-    "date-fns/date-fns": 36676,
-    "tornadoweb/tornado": 22199,
-    "datawhalechina/hello-agents": 91548,
+    "date-fns/date-fns": 36679,
+    "tornadoweb/tornado": 22200,
+    "datawhalechina/hello-agents": 91553,
     "datawhalechina/self-llm": 33057,
     "datawhalechina/all-in-rag": 13900,
-    "trekhleb/learn-python": 18832,
+    "trekhleb/learn-python": 18834,
     "javascript-tutorial/en.javascript.info": 25567,
-    "stablyai/orca": 228964,
+    "stablyai/orca": 229275,
     "farion1231/cc-switch": 165608,
     "2dust/v2rayN": 124279,
-    "CherryHQ/cherry-studio": 55041,
-    "assafelovic/gpt-researcher": 31433,
+    "CherryHQ/cherry-studio": 55047,
+    "assafelovic/gpt-researcher": 31435,
     "DIYgod/RSSHub": 47902,
     "embeddings-benchmark/mteb": 3571,
-    "chartjs/Chart.js": 67934,
-    "mermaid-js/mermaid": 91734,
-    "langgenius/dify": 164064,
-    "Imbad0202/academic-research-skills": 62323,
-    "KnifeLemon/Filee": 41596,
+    "chartjs/Chart.js": 67936,
+    "mermaid-js/mermaid": 91737,
+    "langgenius/dify": 164071,
+    "Imbad0202/academic-research-skills": 62342,
+    "KnifeLemon/Filee": 41648,
     "pcottle/learnGitBranching": 34380,
     "antvis/G6": 12450,
-    "harry0703/MoneyPrinterTurbo": 151678,
+    "harry0703/MoneyPrinterTurbo": 151697,
     "quasarframework/quasar": 27199,
-    "HKUDS/RAG-Anything": 25902,
-    "open-jarvis/OpenJarvis": 25238,
-    "cathrynlavery/diagram-design": 85047,
-    "career-ops-hq/career-ops": 92095,
-    "anomalyco/opencode": 238452,
-    "openclaw/openclaw": 397236
+    "HKUDS/RAG-Anything": 25901,
+    "open-jarvis/OpenJarvis": 25265,
+    "cathrynlavery/diagram-design": 85063,
+    "career-ops-hq/career-ops": 92149,
+    "anomalyco/opencode": 238533,
+    "openclaw/openclaw": 397237,
+    "avelino/awesome-go": 203317,
+    "affaan-m/ECC": 332934,
+    "NousResearch/hermes-agent": 278691,
+    "ohmyzsh/ohmyzsh": 191903,
+    "nextlevelbuilder/ui-ux-pro-max-skill": 177724,
+    "Shubhamsaboo/awesome-llm-apps": 150222
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -136,8 +142,8 @@
     "https://github.com/embeddings-benchmark/mteb/pull/6622": {
       "state": "open",
       "waiting": 5,
-      "ci": "missing",
       "startupFailure": true,
+      "ci": "missing",
       "title": "docs: show repeated inputs per evaluation split in the task overview"
     },
     "https://github.com/stablyai/orca/pull/86359": {
@@ -187,7 +193,6 @@
     "https://github.com/CherryHQ/cherry-studio/pull/30728": {
       "state": "open",
       "ci": "ciPassed",
-      "botApproved": true,
       "review": "APPROVED",
       "title": "fix(global-search): deliver agent session selections after tab mount"
     },
@@ -250,14 +255,13 @@
     "https://github.com/mermaid-js/mermaid/pull/9611": {
       "state": "open",
       "ci": "ciPassed",
-      "title": "fix(xychart): warn when repeated x-axis labels share a position",
-      "botApproved": true
+      "title": "fix(xychart): warn when repeated x-axis labels share a position"
     },
     "https://github.com/langgenius/dify/pull/49894": {
       "state": "open",
       "waiting": 7,
-      "ci": "missing",
       "review": "REVIEW_REQUIRED",
+      "ci": "missing",
       "title": "refactor(dify-agent): share plugin tool error handling across HTTP and stream responses"
     },
     "https://github.com/Imbad0202/academic-research-skills/pull/1393": {
@@ -325,13 +329,11 @@
     "https://github.com/career-ops-hq/career-ops/pull/10755": {
       "state": "open",
       "ci": "passed",
-      "review": "REVIEW_REQUIRED",
+      "review": "APPROVED",
       "title": "fix(scan): clean portal filter words consistently with Explore"
     },
     "https://github.com/Imbad0202/academic-research-skills/pull/1416": {
-      "state": "open",
-      "ci": "ciPassed",
-      "discussion": true,
+      "state": "merged",
       "title": "fix(adapters): ignore fenced examples when reading Obsidian metadata"
     },
     "https://github.com/harry0703/MoneyPrinterTurbo/pull/2123": {
@@ -360,15 +362,50 @@
       "state": "open",
       "waiting": 3,
       "ci": "failed",
-      "discussion": true,
       "title": "docs: explain how to keep an agent's files on an OpenShell device"
     },
     "https://github.com/openclaw/openclaw/pull/238393": {
       "state": "open",
       "waiting": 3,
       "ci": "failed",
-      "botApproved": true,
       "title": "docs: clarify where to configure the model for a session on a paired device"
+    },
+    "https://github.com/avelino/awesome-go/pull/7091": {
+      "state": "open",
+      "ci": "passed",
+      "title": "fix(mcp): resolve GitHub file links inside listed package directories"
+    },
+    "https://github.com/NousResearch/hermes-agent/pull/181478": {
+      "state": "open",
+      "waiting": 5,
+      "title": "fix(desktop): nest branches of intermediate compression segments under the visible chat"
+    },
+    "https://github.com/NousResearch/hermes-agent/pull/181476": {
+      "state": "open",
+      "waiting": 5,
+      "title": "fix(desktop): keep custom model IDs visible when grouping variants"
+    },
+    "https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1797": {
+      "state": "open",
+      "waiting": 1,
+      "title": "fix(release-radar): read UTF-8 manifests with a byte order mark"
+    },
+    "https://github.com/ohmyzsh/ohmyzsh/pull/14452": {
+      "state": "open",
+      "waiting": 2,
+      "review": "REVIEW_REQUIRED",
+      "title": "fix(installer): preserve literal install paths in .zshrc"
+    },
+    "https://github.com/affaan-m/ECC/pull/4681": {
+      "state": "open",
+      "waiting": 1,
+      "startupFailure": true,
+      "title": "fix(hooks): fall back to transcript costs for malformed harness cache values"
+    },
+    "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/pull/969": {
+      "state": "open",
+      "waiting": 3,
+      "title": "fix(design-system): keep persisted CSS consistent with existing tokens.json"
     }
   },
   "personal": {

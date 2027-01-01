@@ -1,40 +1,40 @@
 {
-  "asOf": "2026-12-31",
-  "starsAsOf": "2026-12-31",
+  "asOf": "2027-01-01",
+  "starsAsOf": "2027-01-01",
   "stars": {
-    "infiniflow/ragflow": 97397,
-    "bytedance/deer-flow": 87965,
-    "react/react-native": 127263,
-    "ant-design/ant-design": 100851,
-    "apache/echarts": 68175,
+    "infiniflow/ragflow": 97486,
+    "bytedance/deer-flow": 88393,
+    "react/react-native": 127273,
+    "ant-design/ant-design": 100863,
+    "apache/echarts": 68181,
     "volcengine/OpenViking": 44298,
-    "date-fns/date-fns": 36675,
-    "tornadoweb/tornado": 22198,
-    "datawhalechina/hello-agents": 91507,
-    "datawhalechina/self-llm": 33052,
-    "datawhalechina/all-in-rag": 13894,
-    "trekhleb/learn-python": 18829,
-    "javascript-tutorial/en.javascript.info": 25564,
-    "stablyai/orca": 227221,
+    "date-fns/date-fns": 36676,
+    "tornadoweb/tornado": 22199,
+    "datawhalechina/hello-agents": 91538,
+    "datawhalechina/self-llm": 33055,
+    "datawhalechina/all-in-rag": 13898,
+    "trekhleb/learn-python": 18830,
+    "javascript-tutorial/en.javascript.info": 25566,
+    "stablyai/orca": 228633,
     "farion1231/cc-switch": 165209,
     "2dust/v2rayN": 124124,
-    "CherryHQ/cherry-studio": 54999,
-    "assafelovic/gpt-researcher": 31422,
+    "CherryHQ/cherry-studio": 55029,
+    "assafelovic/gpt-researcher": 31432,
     "DIYgod/RSSHub": 47882,
-    "embeddings-benchmark/mteb": 3569,
-    "chartjs/Chart.js": 67931,
-    "mermaid-js/mermaid": 91724,
-    "langgenius/dify": 164024,
-    "Imbad0202/academic-research-skills": 62263,
-    "KnifeLemon/Filee": 41346,
+    "embeddings-benchmark/mteb": 3571,
+    "chartjs/Chart.js": 67936,
+    "mermaid-js/mermaid": 91732,
+    "langgenius/dify": 164060,
+    "Imbad0202/academic-research-skills": 62310,
+    "KnifeLemon/Filee": 41558,
     "pcottle/learnGitBranching": 34379,
     "antvis/G6": 12450,
-    "harry0703/MoneyPrinterTurbo": 151570,
-    "quasarframework/quasar": 27198,
-    "HKUDS/RAG-Anything": 25895,
-    "open-jarvis/OpenJarvis": 25059,
-    "cathrynlavery/diagram-design": 84935,
-    "career-ops-hq/career-ops": 91868
+    "harry0703/MoneyPrinterTurbo": 151657,
+    "quasarframework/quasar": 27199,
+    "HKUDS/RAG-Anything": 25900,
+    "open-jarvis/OpenJarvis": 25202,
+    "cathrynlavery/diagram-design": 85025,
+    "career-ops-hq/career-ops": 92053
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -294,14 +294,11 @@
       "title": "fix(app-vite): keep overflowing env values as strings"
     },
     "https://github.com/harry0703/MoneyPrinterTurbo/pull/2081": {
-      "state": "open",
-      "ci": "ciPassed",
+      "state": "merged",
       "title": "fix(llm): describe visible scenes in English stock video searches"
     },
     "https://github.com/cathrynlavery/diagram-design/pull/717": {
-      "state": "open",
-      "ci": "ciPassed",
-      "review": "REVIEW_REQUIRED",
+      "state": "merged",
       "title": "docs(skill): explain which Python to use on Windows"
     },
     "https://github.com/KnifeLemon/Filee/pull/2661": {
@@ -330,6 +327,11 @@
       "ci": "running",
       "review": "REVIEW_REQUIRED",
       "title": "fix(scan): clean portal filter words consistently with Explore"
+    },
+    "https://github.com/Imbad0202/academic-research-skills/pull/1416": {
+      "state": "open",
+      "ci": "running",
+      "title": "fix(adapters): ignore fenced examples when reading Obsidian metadata"
     }
   },
   "personal": {

@@ -2,39 +2,39 @@
   "asOf": "2027-01-01",
   "starsAsOf": "2027-01-01",
   "stars": {
-    "infiniflow/ragflow": 97486,
-    "bytedance/deer-flow": 88393,
-    "react/react-native": 127273,
-    "ant-design/ant-design": 100863,
-    "apache/echarts": 68181,
-    "volcengine/OpenViking": 44298,
+    "infiniflow/ragflow": 97499,
+    "bytedance/deer-flow": 88465,
+    "react/react-native": 127275,
+    "ant-design/ant-design": 100862,
+    "apache/echarts": 68182,
+    "volcengine/OpenViking": 44347,
     "date-fns/date-fns": 36676,
     "tornadoweb/tornado": 22199,
-    "datawhalechina/hello-agents": 91538,
-    "datawhalechina/self-llm": 33055,
-    "datawhalechina/all-in-rag": 13898,
-    "trekhleb/learn-python": 18830,
-    "javascript-tutorial/en.javascript.info": 25566,
-    "stablyai/orca": 228633,
-    "farion1231/cc-switch": 165209,
-    "2dust/v2rayN": 124124,
-    "CherryHQ/cherry-studio": 55029,
-    "assafelovic/gpt-researcher": 31432,
-    "DIYgod/RSSHub": 47882,
+    "datawhalechina/hello-agents": 91546,
+    "datawhalechina/self-llm": 33057,
+    "datawhalechina/all-in-rag": 13900,
+    "trekhleb/learn-python": 18831,
+    "javascript-tutorial/en.javascript.info": 25567,
+    "stablyai/orca": 228905,
+    "farion1231/cc-switch": 165601,
+    "2dust/v2rayN": 124274,
+    "CherryHQ/cherry-studio": 55040,
+    "assafelovic/gpt-researcher": 31433,
+    "DIYgod/RSSHub": 47902,
     "embeddings-benchmark/mteb": 3571,
-    "chartjs/Chart.js": 67936,
-    "mermaid-js/mermaid": 91732,
-    "langgenius/dify": 164060,
-    "Imbad0202/academic-research-skills": 62310,
-    "KnifeLemon/Filee": 41558,
-    "pcottle/learnGitBranching": 34379,
+    "chartjs/Chart.js": 67934,
+    "mermaid-js/mermaid": 91734,
+    "langgenius/dify": 164064,
+    "Imbad0202/academic-research-skills": 62320,
+    "KnifeLemon/Filee": 41594,
+    "pcottle/learnGitBranching": 34378,
     "antvis/G6": 12450,
-    "harry0703/MoneyPrinterTurbo": 151657,
+    "harry0703/MoneyPrinterTurbo": 151671,
     "quasarframework/quasar": 27199,
-    "HKUDS/RAG-Anything": 25900,
-    "open-jarvis/OpenJarvis": 25202,
-    "cathrynlavery/diagram-design": 85025,
-    "career-ops-hq/career-ops": 92053
+    "HKUDS/RAG-Anything": 25901,
+    "open-jarvis/OpenJarvis": 25233,
+    "cathrynlavery/diagram-design": 85045,
+    "career-ops-hq/career-ops": 92089
   },
   "requests": {
     "https://github.com/infiniflow/ragflow/pull/23926": {
@@ -242,7 +242,6 @@
     },
     "https://github.com/chartjs/Chart.js/pull/12845": {
       "state": "open",
-      "waiting": 2,
       "ci": "failed",
       "review": "CHANGES_REQUESTED",
       "title": "docs: show how to add a shadow to a line without shadowing its points"
@@ -324,7 +323,7 @@
     },
     "https://github.com/career-ops-hq/career-ops/pull/10755": {
       "state": "open",
-      "ci": "running",
+      "ci": "passed",
       "review": "REVIEW_REQUIRED",
       "title": "fix(scan): clean portal filter words consistently with Explore"
     },
@@ -332,6 +331,16 @@
       "state": "open",
       "ci": "running",
       "title": "fix(adapters): ignore fenced examples when reading Obsidian metadata"
+    },
+    "https://github.com/harry0703/MoneyPrinterTurbo/pull/2123": {
+      "state": "open",
+      "ci": "ciPassed",
+      "title": "fix(subtitle): keep Whisper text when a whole segment rounds to zero duration"
+    },
+    "https://github.com/harry0703/MoneyPrinterTurbo/pull/2122": {
+      "state": "open",
+      "ci": "ciPassed",
+      "title": "fix(subtitle): keep Arabic doctor titles with the following name"
     }
   },
   "personal": {

@@ -49,7 +49,7 @@
 
 ## <img src="./assets/trophy.svg" alt="" width="32" align="absmiddle"> Open Source Contributions
 
-**[33 merged PRs](https://github.com/search?type=pullrequests&q=author%3Ayanglqangela+is%3Apr+is%3Apublic+-user%3Ayanglqangela+is%3Amerged)** · **11 projects**
+**[35 merged PRs](https://github.com/search?type=pullrequests&q=author%3Ayanglqangela+is%3Apr+is%3Apublic+-user%3Ayanglqangela+is%3Amerged)** · **13 projects**
 
 <table>
 <thead><tr><th align="left" width="210">Project</th><th align="left" width="550">PRs</th><th width="130">Status</th></tr></thead>
@@ -60,8 +60,18 @@
 <td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
 </tr>
 <tr>
+<td><a href="https://github.com/avelino/awesome-go"><img src="./assets/oss/oss-auto-avelino.awesome-go.svg" alt="" width="24" align="absmiddle">&nbsp;<strong>awesome-go</strong></a></td>
+<td><a href="https://github.com/avelino/awesome-go/pull/7091">#7091</a></td>
+<td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
+</tr>
+<tr>
 <td><a href="https://github.com/harry0703/MoneyPrinterTurbo"><img src="./assets/oss/oss-auto-harry0703.MoneyPrinterTurbo.svg" alt="" width="24" align="absmiddle">&nbsp;<strong>MoneyPrinterTurbo</strong></a></td>
 <td><a href="https://github.com/harry0703/MoneyPrinterTurbo/pull/2081">#2081</a></td>
+<td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Shubhamsaboo/awesome-llm-apps"><img src="./assets/oss/oss-auto-Shubhamsaboo.awesome-llm-apps.svg" alt="" width="24" align="absmiddle">&nbsp;<strong>awesome-llm-apps</strong></a></td>
+<td><a href="https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1797">#1797</a></td>
 <td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
 </tr>
 <tr>
@@ -115,7 +125,7 @@
 <details>
 <summary><strong>View all contributions</strong> · 78 PRs</summary>
 
-**37 projects** &nbsp;·&nbsp; [78 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1) &nbsp;·&nbsp; [33 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=merged) &nbsp;·&nbsp; [45 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=open)
+**37 projects** &nbsp;·&nbsp; [78 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1) &nbsp;·&nbsp; [35 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=merged) &nbsp;·&nbsp; [43 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-orca&list=1&status=open)
 
 <table>
 <thead><tr><th align="left" width="210">Project</th><th align="right" width="124">Stars</th><th align="left" width="600">Pull requests &amp; status</th></tr></thead>
@@ -132,12 +142,26 @@
 </details></td>
 </tr>
 <tr>
+<td><a href="https://github.com/avelino/awesome-go"><img src="./assets/oss/oss-auto-avelino.awesome-go.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>awesome-go</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>203,317</strong></td>
+<td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-avelino.awesome-go.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
+<a href="https://github.com/avelino/awesome-go/pull/7091">#7091</a> fix(mcp): resolve GitHub file links inside listed package directories
+</details></td>
+</tr>
+<tr>
 <td><a href="https://github.com/harry0703/MoneyPrinterTurbo"><img src="./assets/oss/oss-auto-harry0703.MoneyPrinterTurbo.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>MoneyPrinterTurbo</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>151,697</strong></td>
 <td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-auto-harry0703.MoneyPrinterTurbo.svg" alt="" width="55" align="absmiddle"> &nbsp; 1 Merged</summary>
 <a href="https://github.com/harry0703/MoneyPrinterTurbo/pull/2081">#2081</a> fix(llm): describe visible scenes in English stock video searches<br><sub>Merged</sub><br>
 <a href="https://github.com/harry0703/MoneyPrinterTurbo/pull/2123">#2123</a> fix(subtitle): keep Whisper text when a whole segment rounds to zero duration<br><sub>Open · CI passed</sub><br>
 <a href="https://github.com/harry0703/MoneyPrinterTurbo/pull/2122">#2122</a> fix(subtitle): keep Arabic doctor titles with the following name<br><sub>Open · CI passed</sub>
+</details></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Shubhamsaboo/awesome-llm-apps"><img src="./assets/oss/oss-auto-Shubhamsaboo.awesome-llm-apps.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>awesome-llm-apps</strong></a></td>
+<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>150,222</strong></td>
+<td><details open><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-Shubhamsaboo.awesome-llm-apps.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
+<a href="https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1797">#1797</a> fix(release-radar): read UTF-8 manifests with a byte order mark
 </details></td>
 </tr>
 <tr>
@@ -264,13 +288,6 @@
 </details></td>
 </tr>
 <tr>
-<td><a href="https://github.com/avelino/awesome-go"><img src="./assets/oss/oss-auto-avelino.awesome-go.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>awesome-go</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>203,317</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-avelino.awesome-go.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · Actions passed</summary>
-<a href="https://github.com/avelino/awesome-go/pull/7091">#7091</a> fix(mcp): resolve GitHub file links inside listed package directories
-</details></td>
-</tr>
-<tr>
 <td><a href="https://github.com/ohmyzsh/ohmyzsh"><img src="./assets/oss/oss-auto-ohmyzsh.ohmyzsh.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>ohmyzsh</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>191,903</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-ohmyzsh.ohmyzsh.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
@@ -289,13 +306,6 @@
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>164,071</strong></td>
 <td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-langgenius.dify.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed · Required check missing</summary>
 <a href="https://github.com/langgenius/dify/pull/49894">#49894</a> refactor(dify-agent): share plugin tool error handling across HTTP and stream responses
-</details></td>
-</tr>
-<tr>
-<td><a href="https://github.com/Shubhamsaboo/awesome-llm-apps"><img src="./assets/oss/oss-auto-Shubhamsaboo.awesome-llm-apps.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>awesome-llm-apps</strong></a></td>
-<td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>150,222</strong></td>
-<td><details><summary><strong>1 PR</strong> <img src="./assets/oss/gems-oss-auto-Shubhamsaboo.awesome-llm-apps.svg" alt="" width="25" align="absmiddle"> &nbsp; <img src="./assets/oss/state-open.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Open</strong> · CI approval needed</summary>
-<a href="https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1797">#1797</a> fix(release-radar): read UTF-8 manifests with a byte order mark
 </details></td>
 </tr>
 <tr>
@@ -423,7 +433,7 @@
 </tbody>
 </table>
 
-<sub>PR status as of 2027-01-01 · Stars on 2027-01-01 · [Explore contributions in 3D](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow)</sub>
+<sub>PR status as of 2027-01-02 · Stars on 2027-01-01 · [Explore contributions in 3D](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-ragflow)</sub>
 
 </details>
 

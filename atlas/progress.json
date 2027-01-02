@@ -1,5 +1,5 @@
 {
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "starsAsOf": "2027-01-01",
   "stars": {
     "infiniflow/ragflow": 97508,
@@ -371,8 +371,7 @@
       "title": "docs: clarify where to configure the model for a session on a paired device"
     },
     "https://github.com/avelino/awesome-go/pull/7091": {
-      "state": "open",
-      "ci": "passed",
+      "state": "merged",
       "title": "fix(mcp): resolve GitHub file links inside listed package directories"
     },
     "https://github.com/NousResearch/hermes-agent/pull/181478": {
@@ -386,8 +385,7 @@
       "title": "fix(desktop): keep custom model IDs visible when grouping variants"
     },
     "https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1797": {
-      "state": "open",
-      "waiting": 1,
+      "state": "merged",
       "title": "fix(release-radar): read UTF-8 manifests with a byte order mark"
     },
     "https://github.com/ohmyzsh/ohmyzsh/pull/14452": {

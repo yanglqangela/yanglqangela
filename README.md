@@ -49,14 +49,14 @@
 
 ## <img src="./assets/trophy.svg" alt="" width="32" align="absmiddle"> Open Source Contributions
 
-**[37 merged PRs](https://github.com/search?type=pullrequests&q=author%3Ayanglqangela+is%3Apr+is%3Apublic+-user%3Ayanglqangela+is%3Amerged)** · **14 projects**
+**[38 merged PRs](https://github.com/search?type=pullrequests&q=author%3Ayanglqangela+is%3Apr+is%3Apublic+-user%3Ayanglqangela+is%3Amerged)** · **14 projects**
 
 <table>
 <thead><tr><th align="left" width="210">Project</th><th align="left" width="550">PRs</th><th width="130">Status</th></tr></thead>
 <tbody>
 <tr>
 <td><a href="https://github.com/openclaw/openclaw"><img src="./assets/oss/oss-auto-openclaw.openclaw.svg" alt="" width="24" align="absmiddle">&nbsp;<strong>openclaw</strong></a></td>
-<td><a href="https://github.com/openclaw/openclaw/pull/238395">#238395</a> <a href="https://github.com/openclaw/openclaw/pull/238393">#238393</a></td>
+<td><a href="https://github.com/openclaw/openclaw/pull/239199">#239199</a> <a href="https://github.com/openclaw/openclaw/pull/238395">#238395</a> <a href="https://github.com/openclaw/openclaw/pull/238393">#238393</a></td>
 <td align="center"><img src="./assets/oss/state-merged.svg" alt="" width="16" align="absmiddle">&nbsp;<strong>Merged</strong></td>
 </tr>
 <tr>
@@ -128,9 +128,9 @@
 </table>
 
 <details>
-<summary><strong>View all contributions</strong> · 78 PRs</summary>
+<summary><strong>View all contributions</strong> · 79 PRs</summary>
 
-**37 projects** &nbsp;·&nbsp; [78 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-auto-openclaw.openclaw&list=1) &nbsp;·&nbsp; [37 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-auto-openclaw.openclaw&list=1&status=merged) &nbsp;·&nbsp; [41 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-auto-openclaw.openclaw&list=1&status=open)
+**37 projects** &nbsp;·&nbsp; [79 PRs](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-auto-openclaw.openclaw&list=1) &nbsp;·&nbsp; [38 merged](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-auto-openclaw.openclaw&list=1&status=merged) &nbsp;·&nbsp; [41 open](https://yanglqangela.github.io/yanglqangela/#mode=open&focus=oss-auto-openclaw.openclaw&list=1&status=open)
 
 <table>
 <thead><tr><th align="left" width="210">Project</th><th align="right" width="124">Stars</th><th align="left" width="600">Pull requests &amp; status</th></tr></thead>
@@ -138,9 +138,10 @@
 <tr>
 <td><a href="https://github.com/openclaw/openclaw"><img src="./assets/oss/oss-auto-openclaw.openclaw.svg" alt="" width="30" align="absmiddle">&nbsp;<strong>openclaw</strong></a></td>
 <td align="right"><img src="./assets/oss/star.svg" alt="" width="17" align="absmiddle">&nbsp;<strong>397,237</strong></td>
-<td><details open><summary><strong>2 PRs</strong> <img src="./assets/oss/gems-oss-auto-openclaw.openclaw.svg" alt="" width="40" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
+<td><details open><summary><strong>3 PRs</strong> <img src="./assets/oss/gems-oss-auto-openclaw.openclaw.svg" alt="" width="55" align="absmiddle"> &nbsp; <img src="./assets/oss/state-merged.svg" alt="" width="15" align="absmiddle">&nbsp;<strong>Merged</strong></summary>
 <a href="https://github.com/openclaw/openclaw/pull/238395">#238395</a> docs: explain how to keep an agent's files on an OpenShell device<br>
-<a href="https://github.com/openclaw/openclaw/pull/238393">#238393</a> docs: clarify where to configure the model for a session on a paired device
+<a href="https://github.com/openclaw/openclaw/pull/238393">#238393</a> docs: clarify where to configure the model for a session on a paired device<br>
+<a href="https://github.com/openclaw/openclaw/pull/239199">#239199</a> fix: keep Bash tab completion working with a custom IFS
 </details></td>
 </tr>
 <tr>

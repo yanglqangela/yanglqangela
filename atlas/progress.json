@@ -400,6 +400,10 @@
       "state": "open",
       "waiting": 3,
       "title": "fix(design-system): keep persisted CSS consistent with existing tokens.json"
+    },
+    "https://github.com/openclaw/openclaw/pull/239199": {
+      "state": "merged",
+      "title": "fix: keep Bash tab completion working with a custom IFS"
     }
   },
   "personal": {

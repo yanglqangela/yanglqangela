@@ -359,15 +359,11 @@
       "title": "fix(core): keep thinking toggles out of effort updates"
     },
     "https://github.com/openclaw/openclaw/pull/238395": {
-      "state": "open",
-      "waiting": 3,
-      "ci": "failed",
+      "state": "merged",
       "title": "docs: explain how to keep an agent's files on an OpenShell device"
     },
     "https://github.com/openclaw/openclaw/pull/238393": {
-      "state": "open",
-      "waiting": 3,
-      "ci": "failed",
+      "state": "merged",
       "title": "docs: clarify where to configure the model for a session on a paired device"
     },
     "https://github.com/avelino/awesome-go/pull/7091": {
